@@ -57,7 +57,7 @@
 .memoria .meta{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:13px;margin:16px 0;padding:12px 0;border-block:1px solid var(--line)}
 .memoria .meta dt{color:var(--dim)}
 .memoria .meta dd{margin:0}
-.memoria .txt p{color:var(--dim);font-size:15px;line-height:1.6;max-width:52ch}
+.memoria .txt p{color:var(--dim);font-size:15px;line-height:1.6;max-width:52ch;white-space:pre-line}
 .memoria .go{margin-top:18px;background:rgba(169,100,247,.16);border:1px solid var(--lilac);box-shadow:0 0 14px rgba(169,100,247,.28);color:var(--silver);padding:10px 20px;font-family:"Chakra Petch",sans-serif;letter-spacing:.14em;font-size:12px;cursor:pointer;transition:border-color .25s,background-color .25s,color .25s,box-shadow .25s}
 .memoria .go:hover:not([disabled]){border-color:#fff;background:rgba(169,100,247,.28);box-shadow:0 0 18px rgba(169,100,247,.45);color:#fff}
 .memoria .go[disabled]{background:none;border-color:var(--line);box-shadow:none;color:var(--muted);cursor:not-allowed}

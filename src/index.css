@@ -4147,7 +4147,8 @@
   background: linear-gradient(170deg, #17235e 0%, #3d2a85 48%, #b87fb0 100%);
 }
 
-.memoria-dich-page .poster img {
+.memoria-dich-page .poster img,
+.memoria-dich-page .poster video {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -4155,6 +4156,12 @@
   display: block;
   opacity: 0.85;
   filter: contrast(1.04) brightness(0.88);
+}
+
+.memoria-dich-page .frame.image-only .poster img,
+.memoria-dich-page .frame.image-only .poster video {
+  opacity: 1;
+  filter: none;
 }
 
 .memoria-dich-page .poster::after {
@@ -4168,6 +4175,15 @@
     rgba(7, 6, 15, 0.78) 100%
   );
   pointer-events: none;
+}
+
+.memoria-dich-page .frame.image-only .poster::after {
+  background: linear-gradient(
+    180deg,
+    rgba(10, 8, 23, 0.08) 0%,
+    transparent 50%,
+    rgba(7, 6, 15, 0.28) 100%
+  );
 }
 
 .memoria-dich-page .moon {

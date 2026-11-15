@@ -1,45 +1,32 @@
-/* Kể bên người — trang nghe audio kèm script.
-   Dữ liệu các đoạn nằm trong /ke-ben-nguoi/tracks.json (xem README.md). */
-
-/* true: đoạn chưa có file âm thanh (src: null) sẽ phát một tiếng nền thử để kiểm tra giao diện.
-   Đặt false khi chạy thật: đoạn chưa có file sẽ mờ đi và không bấm được. */
-export const DEMO_TONE = true;
-
-export type LocalizedString = string | { vi?: string; en?: string; [k: string]: string | undefined };
-export type LocalizedScript =
-  | string[]
-  | { vi?: string[]; en?: string[]; [k: string]: string[] | undefined };
-
 export interface BysTrack {
-  name: LocalizedString;
-  desc: LocalizedString;
+  name: string | { vi?: string; en?: string };
+  desc?: string | { vi?: string; en?: string };
   dur: number;
   src: string | null;
   bg?: string | null;
-  thumb: string | null;
-  script: LocalizedScript;
+  thumb?: string | null;
+  script: string[] | { vi?: string[]; en?: string[] };
 }
 
 export interface MountedBys {
   unmount: () => void;
 }
 
-function resolveBysAsset(p: string | null | undefined): string | null {
-  if (!p) return null;
-  if (
-    p.startsWith('/') ||
-    p.startsWith('http://') ||
-    p.startsWith('https://') ||
-    p.startsWith('data:')
-  ) {
-    return p;
-  }
-  return '/ke-ben-nguoi/' + p.replace(/^\.?\//, '');
+export interface MountBysOptions {
+  onExit?: () => void;
+}
+
+const DEMO_TONE = true;
+
+function resolveBysAsset(path?: string | null): string {
+  if (!path) return '';
+  if (/^https?:\/\//i.test(path) || path.startsWith('/')) return path;
+  return `/ke-ben-nguoi/${path.replace(/^\/+/, '')}`;
 }
 
 export function mountByYourSide(
   root: HTMLElement,
-  options?: { onExit?: () => void }
+  options: MountBysOptions = {}
 ): MountedBys {
   if (!root) {
     return { unmount: () => {} };
@@ -74,49 +61,49 @@ export function mountByYourSide(
 </main>
 <audio id="au" preload="auto" playsinline></audio>`;
 
-  let disposed = false;
-  let cleanupInner: (() => void) | null = null;
+  let cancelled = false;
+  let cleanupFn: (() => void) | null = null;
 
   fetch('/ke-ben-nguoi/tracks.json', { cache: 'no-cache' })
     .then((r) => {
       if (!r.ok) throw new Error(String(r.status));
-      return r.json();
+      return r.json() as Promise<{ tracks: BysTrack[] }>;
     })
-    .then((d: { tracks: BysTrack[] }) => {
-      if (disposed) return;
-      cleanupInner = bysStart(root, d.tracks || [], options?.onExit);
+    .then((d) => {
+      if (cancelled) return;
+      cleanupFn = startBysInstance(root, d.tracks || [], options);
     })
     .catch((e) => {
-      if (disposed) return;
-      const r = root.querySelector<HTMLElement>('#rows');
+      if (cancelled) return;
+      const r = root.querySelector('#rows');
       if (r) {
         r.innerHTML =
-          '<div class="empty">> không tải được tracks.json. Hãy mở trang qua máy chủ (không mở trực tiếp file).</div>';
+          '<div class="empty">&gt; không tải được tracks.json.</div>';
       }
       console.error(e);
     });
 
   return {
     unmount: () => {
-      disposed = true;
-      if (cleanupInner) {
-        cleanupInner();
-        cleanupInner = null;
+      cancelled = true;
+      if (cleanupFn) {
+        cleanupFn();
+        cleanupFn = null;
       }
     },
   };
 }
 
-function bysStart(
+function startBysInstance(
   root: HTMLElement,
   TR: BysTrack[],
-  onExit?: () => void
+  options: MountBysOptions
 ): () => void {
   const $ = <T extends HTMLElement = HTMLElement>(s: string): T =>
     root.querySelector(s) as T;
   const reduce = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-  const UI: Record<'vi' | 'en', Record<string, string>> = {
+  const UI: Record<string, Record<string, string>> = {
     vi: {
       title: 'Kể bên người',
       search: '> tìm đoạn...',
@@ -151,31 +138,39 @@ function bysStart(
     },
   };
 
-  function lang(): 'vi' | 'en' {
-    const raw = (document.documentElement.lang || 'vi').slice(0, 2).toLowerCase();
-    return raw === 'en' ? 'en' : 'vi';
+  function getLang(): 'vi' | 'en' {
+    return (document.documentElement.lang || 'vi').slice(0, 2) === 'en'
+      ? 'en'
+      : 'vi';
   }
 
   function U(k: string): string {
-    const d = UI[lang()] || UI.vi;
-    return d[k] !== undefined ? d[k] : UI.vi[k];
+    const d = UI[getLang()] || UI.vi;
+    return d[k] !== undefined ? d[k] : UI.vi[k] || '';
   }
 
-  function T(v: LocalizedString): string {
+  function T(v: unknown): string {
     if (v == null) return '';
     if (typeof v === 'string') return v;
-    const l = lang();
-    return v[l] || v.vi || v[Object.keys(v)[0]] || '';
+    if (typeof v === 'object' && !Array.isArray(v)) {
+      const rec = v as Record<string, string>;
+      const l = getLang();
+      return rec[l] || rec.vi || rec[Object.keys(rec)[0]] || '';
+    }
+    return '';
   }
 
-  function TScript(v: LocalizedScript): string[] {
+  function TArr(v: unknown): string[] {
     if (v == null) return [];
-    if (Array.isArray(v)) return v;
-    const l = lang();
-    return v[l] || v.vi || v[Object.keys(v)[0]] || [];
+    if (Array.isArray(v)) return v.map(String);
+    if (typeof v === 'object') {
+      const rec = v as Record<string, string[]>;
+      const l = getLang();
+      return rec[l] || rec.vi || rec[Object.keys(rec)[0]] || [];
+    }
+    return [];
   }
 
-  /* ===== danh sách ===== */
   let played: Record<number, number> = {};
   try {
     played = JSON.parse(localStorage.getItem('bys-played') || '{}');
@@ -195,26 +190,41 @@ function bysStart(
   const rowsEl = $('#rows');
   let rowEls: HTMLButtonElement[] = [];
   const bgImgEl = $<HTMLImageElement>('#bgimg');
-  const defaultBgSrc = bgImgEl ? bgImgEl.src : '/ke-ben-nguoi/assets/byyourside.jpg';
+  const defaultBgSrc = bgImgEl
+    ? bgImgEl.src
+    : '/ke-ben-nguoi/assets/byyourside.jpg';
 
   function applyBgFocus(idx: number) {
-    // Focal tuning so the character always sits in the bright right area (~70% screen width) on phone/tablet
     const FOCUS: {
       desk: string;
       tab: string;
       mob: string;
       shiftTab: string;
     }[] = [
-      // 0: Galactic Harmony (character at x=27%)
+      // 0: Galactic Harmony
       { desk: '36% 22%', tab: '0% 22%', mob: '3% 22%', shiftTab: '-16vw' },
-      // 1: Spring Letter (Xavier at x=62%, MC at x=38%)
+      // 1: Spring Letter
       { desk: '52% 35%', tab: '50% 34%', mob: '54% 34%', shiftTab: '0px' },
-      // 2: Shining Traces (character at x=34%)
+      // 2: Shining Traces
       { desk: '42% 24%', tab: '0% 24%', mob: '14% 24%', shiftTab: '-8vw' },
-      // 3: Shining Light (character at x=53%)
+      // 3: Shining Light
       { desk: '50% 38%', tab: '32% 38%', mob: '43% 38%', shiftTab: '0px' },
-      // 4: Heartfelt Guide (character at x=48%)
+      // 4: Heartfelt Guide
       { desk: '48% 28%', tab: '21% 28%', mob: '35% 26%', shiftTab: '0px' },
+      // 5: Heartfelt Code
+      { desk: '50% 28%', tab: '28% 28%', mob: '40% 28%', shiftTab: '0px' },
+      // 6: Warm Wishes
+      { desk: '50% 28%', tab: '30% 28%', mob: '42% 28%', shiftTab: '0px' },
+      // 7: Succumb
+      { desk: '50% 28%', tab: '30% 28%', mob: '42% 28%', shiftTab: '0px' },
+      // 8: Seeker of Light
+      { desk: '50% 28%', tab: '30% 28%', mob: '42% 28%', shiftTab: '0px' },
+      // 9: Winter's Sun
+      { desk: '50% 28%', tab: '30% 28%', mob: '42% 28%', shiftTab: '0px' },
+      // 10: Kind Words
+      { desk: '50% 28%', tab: '30% 28%', mob: '42% 28%', shiftTab: '0px' },
+      // 11: Planned Crush
+      { desk: '50% 28%', tab: '30% 28%', mob: '42% 28%', shiftTab: '0px' },
     ];
     const def = {
       desk: '68% 28%',
@@ -230,12 +240,14 @@ function bysStart(
   }
 
   if (bgImgEl) {
-    document.documentElement.style.setProperty('--img', 'url("' + defaultBgSrc + '")');
+    document.documentElement.style.setProperty(
+      '--img',
+      'url("' + defaultBgSrc + '")'
+    );
     root.style.setProperty('--img', 'url("' + defaultBgSrc + '")');
     applyBgFocus(-1);
   }
 
-  // Preload per-track background images for smooth transitions
   TR.forEach((t) => {
     const bgUrl = resolveBysAsset(t.bg || t.thumb);
     if (bgUrl) {
@@ -251,6 +263,13 @@ function bysStart(
     [35, 24, 100],
     [53, 38, 100],
     [48, 28, 100],
+    [50, 28, 100],
+    [50, 28, 100],
+    [50, 28, 100],
+    [50, 28, 100],
+    [50, 28, 100],
+    [50, 28, 100],
+    [50, 28, 100],
   ];
 
   let cur = -1;
@@ -277,7 +296,13 @@ function bysStart(
       const c = THUMBS[i % THUMBS.length];
       const thumbUrl = resolveBysAsset(t.thumb || t.bg);
       const ts = thumbUrl
-        ? "--bi:url('" + thumbUrl + "');--bs:cover;--bp:" + c[0] + '% ' + c[1] + '%'
+        ? "--bi:url('" +
+          thumbUrl +
+          "');--bs:cover;--bp:" +
+          c[0] +
+          '% ' +
+          c[1] +
+          '%'
         : '--bs:' + c[2] + '%;--bp:' + c[0] + '% ' + c[1] + '%';
       b.type = 'button';
       b.className = 'row' + (played[i] ? ' done' : '');
@@ -340,7 +365,6 @@ function bysStart(
   };
   qEl.addEventListener('input', onQInput);
 
-  /* ===== đa ngôn ngữ: đọc <html lang>; khi đổi ngôn ngữ, gọi document.dispatchEvent(new Event('langchange')) ===== */
   function nextPlayable(idx: number, d: number): number {
     const n = TR.length;
     if (!n) return -1;
@@ -367,27 +391,14 @@ function bysStart(
     });
   }
 
-  const onLangChange = () => {
-    applyUI();
-    buildRows(qEl.value, cur);
-    if (cur >= 0) {
-      $('#ntitle').textContent = T(TR[cur].name);
-      buildScript();
-    }
-  };
-  document.addEventListener('langchange', onLangChange);
-  applyUI();
-  buildRows();
-
-  /* ===== âm thanh ===== */
+  const auEl = $<HTMLAudioElement>('#au');
   let AC: AudioContext | null = null;
   let master: GainNode | null = null;
   let an: AnalyserNode | null = null;
   let FD: Uint8Array<ArrayBuffer> | null = null;
   let TD: Uint8Array<ArrayBuffer> | null = null;
-  const au = $<HTMLAudioElement>('#au');
   let fileEl = false;
-  let synth: AudioScheduledSourceNode[] | null = null;
+  let synth: Array<OscillatorNode | AudioBufferSourceNode> | null = null;
   const vol = 1.0;
 
   function ctx(): AudioContext {
@@ -402,8 +413,8 @@ function bysStart(
       an = AC.createAnalyser();
       an.fftSize = 256;
       an.smoothingTimeConstant = 0.7;
-      FD = new Uint8Array(new ArrayBuffer(an.frequencyBinCount));
-      TD = new Uint8Array(new ArrayBuffer(an.fftSize));
+      FD = new Uint8Array(an.frequencyBinCount);
+      TD = new Uint8Array(an.fftSize);
       master.connect(an);
       an.connect(AC.destination);
     }
@@ -432,7 +443,6 @@ function bysStart(
     o1.connect(g);
     o2.connect(g);
     g.connect(master);
-
     const buf = c.createBuffer(1, c.sampleRate * 2, c.sampleRate);
     const d = buf.getChannelData(0);
     let lp = 0;
@@ -458,8 +468,7 @@ function bysStart(
     ns.connect(bp);
     bp.connect(ng);
     ng.connect(master);
-
-    const all: AudioScheduledSourceNode[] = [o1, o2, lfo, ns, l2];
+    const all = [o1, o2, lfo, ns, l2];
     all.forEach((n) => n.start());
     synth = all;
   }
@@ -485,28 +494,48 @@ function bysStart(
     master.gain.linearRampToValueAtTime(v, t + s);
   }
 
-  /* ===== trạng thái phát ===== */
   function curTime(): number {
-    return fileEl ? au.currentTime : sT;
+    return fileEl ? auEl.currentTime : sT;
   }
+
   function curDur(): number {
-    if (fileEl && isFinite(au.duration) && au.duration > 0) return au.duration;
-    return TR[cur].dur > 0 ? TR[cur].dur : 40;
+    return fileEl && isFinite(auEl.duration) && auEl.duration > 0
+      ? auEl.duration
+      : TR[cur] && TR[cur].dur > 0
+      ? TR[cur].dur
+      : 40;
   }
+
   const IC = {
     play: '<svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>',
     pause: '<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',
   };
 
-  const tcurEl = $<HTMLElement>('#tcur');
-  const tdurEl = $<HTMLElement>('#tdur');
-  const fillEl = $<HTMLElement>('#fill');
-  const knobEl = $<HTMLElement>('#knob');
-  const pulseEl = $<HTMLElement>('#pulse');
-  const stageEl = $<HTMLElement>('#stage');
-  const sweepEl = $<HTMLElement>('#sweep');
-  const ntitleEl = $<HTMLElement>('#ntitle');
-  const bplayEl = $<HTMLButtonElement>('#bplay');
+  const tcurEl = $('#tcur');
+  const tdurEl = $('#tdur');
+  const fillEl = $('#fill');
+  const knobEl = $('#knob');
+  const pulseEl = $('#pulse');
+  const stageEl = $('#stage');
+  const sweepEl = $('#sweep');
+  const ntitleEl = $('#ntitle');
+  const bplayEl = $('#bplay');
+  const sbody = $('#sbody');
+
+  let amp = 0;
+  let rafId = 0;
+  let isRafRunning = false;
+  let lastFormattedSec = -1;
+  let lastPercent = -1;
+  let isScrubbing = false;
+
+  function ensureRaf() {
+    if (!isRafRunning) {
+      isRafRunning = true;
+      last = performance.now();
+      rafId = requestAnimationFrame(frame);
+    }
+  }
 
   function setPlaying(p: boolean) {
     playing = p;
@@ -514,12 +543,12 @@ function bysStart(
     if (p) {
       last = performance.now();
       if (fileEl) {
-        au.muted = false;
-        au.volume = 1.0;
-        const playPromise = au.play();
-        if (playPromise !== undefined) {
-          playPromise.catch((err) => {
-            console.warn('Audio playback error:', err);
+        auEl.muted = false;
+        auEl.volume = 1.0;
+        const pr = auEl.play();
+        if (pr !== undefined) {
+          pr.catch((e) => {
+            console.warn('Audio play error:', e);
           });
         }
       } else {
@@ -527,14 +556,53 @@ function bysStart(
       }
       ensureRaf();
     } else {
-      if (fileEl) au.pause();
+      if (fileEl) auEl.pause();
       fade(0, 0.3);
+    }
+  }
+
+  function buildScript() {
+    sbody.innerHTML = '';
+    if (cur < 0 || !TR[cur]) return;
+    const descText = T(TR[cur].desc);
+    if (descText) {
+      const d = document.createElement('div');
+      d.className = 'desc-lead';
+      d.textContent = descText;
+      sbody.appendChild(d);
+    }
+    TArr(TR[cur].script).forEach((t) => {
+      const p = document.createElement('p');
+      p.textContent = t;
+      sbody.appendChild(p);
+    });
+    sbody.scrollTop = 0;
+  }
+
+  function setBarH() {
+    const uiEl = root.querySelector<HTMLElement>('.ui');
+    const barEl = $('#bar');
+    if (uiEl && barEl) {
+      uiEl.style.setProperty('--barh', barEl.offsetHeight + 'px');
+    }
+  }
+
+  function stopAll() {
+    synthStop();
+    if (fileEl) {
+      auEl.pause();
+    }
+    playing = false;
+    fade(0, 0.2);
+    if (!isScrubbing) {
+      cancelAnimationFrame(rafId);
+      isRafRunning = false;
     }
   }
 
   function select(idx: number) {
     let i = idx;
-    if (i < 0) i = TR.length-1;
+    if (i < 0) i = TR.length - 1;
     if (i >= TR.length) i = 0;
     i = nextPlayable(i, cur < 0 || i >= cur ? 1 : -1);
     if (i < 0) return;
@@ -544,13 +612,15 @@ function bysStart(
     sT = 0;
     lastFormattedSec = -1;
     lastPercent = -1;
-    const trackBg = resolveBysAsset(TR[i].bg || TR[i].thumb) || defaultBgSrc;
-    if (bgImgEl && bgImgEl.src !== trackBg) {
-      bgImgEl.src = trackBg;
+
+    const tBg = resolveBysAsset(TR[i].bg || TR[i].thumb) || defaultBgSrc;
+    if (bgImgEl && tBg && bgImgEl.src !== tBg) bgImgEl.src = tBg;
+    if (tBg) {
+      document.documentElement.style.setProperty('--img', 'url("' + tBg + '")');
+      root.style.setProperty('--img', 'url("' + tBg + '")');
     }
-    document.documentElement.style.setProperty('--img', 'url("' + trackBg + '")');
-    root.style.setProperty('--img', 'url("' + trackBg + '")');
     applyBgFocus(i);
+
     stageEl.classList.add('play');
     sweepEl.classList.remove('go');
     void sweepEl.offsetWidth;
@@ -559,44 +629,36 @@ function bysStart(
     buildScript();
     setBarH();
     tdurEl.textContent = fmt(curDur());
-    const resolvedSrc = resolveBysAsset(TR[i].src);
-    if (resolvedSrc) {
+
+    const srcUrl = resolveBysAsset(TR[i].src);
+    if (srcUrl) {
       fileEl = true;
       synthStop();
-      au.src = resolvedSrc;
-      au.muted = false;
-      au.volume = 1.0;
-      attachFile();
+      auEl.src = srcUrl;
+      auEl.muted = false;
+      auEl.volume = 1.0;
     } else {
       fileEl = false;
-      au.pause();
+      auEl.pause();
       synthStart(i);
     }
     setPlaying(true);
-  }
-
-  function stopAll() {
-    synthStop();
-    if (fileEl) {
-      au.pause();
-    }
-    playing = false;
-    fade(0, 0.2);
-    if (!isScrubbing) {
-      window.cancelAnimationFrame(rafId);
-      isRafRunning = false;
-    }
   }
 
   function back() {
     stopAll();
     const lc = cur;
     cur = -1;
-    if (bgImgEl && bgImgEl.src !== defaultBgSrc) {
+    if (bgImgEl && defaultBgSrc && bgImgEl.src !== defaultBgSrc) {
       bgImgEl.src = defaultBgSrc;
     }
-    document.documentElement.style.setProperty('--img', 'url("' + defaultBgSrc + '")');
-    root.style.setProperty('--img', 'url("' + defaultBgSrc + '")');
+    if (defaultBgSrc) {
+      document.documentElement.style.setProperty(
+        '--img',
+        'url("' + defaultBgSrc + '")'
+      );
+      root.style.setProperty('--img', 'url("' + defaultBgSrc + '")');
+    }
     applyBgFocus(-1);
     stageEl.classList.remove('play');
     buildRows(qEl.value, lc);
@@ -613,14 +675,6 @@ function bysStart(
     }
   }
 
-  function attachFile() {
-    // Native HTML5 audio playback ensures sound is clear, never silenced by CORS, and plays at 100% volume
-    if (au) {
-      au.muted = false;
-      au.volume = 1.0;
-    }
-  }
-
   function onEnd() {
     markPlayed();
     if (auto) select(cur + 1);
@@ -629,26 +683,17 @@ function bysStart(
 
   const onAudioEnded = () => onEnd();
   const onAudioError = () => {
-    console.warn('Không tải được file âm thanh:', au.src);
+    console.warn('Không tải được file âm thanh:', auEl.src);
     setPlaying(false);
   };
-  au.addEventListener('ended', onAudioEnded);
-  au.addEventListener('error', onAudioError);
-
-  /* ===== vòng lặp ===== */
-  let amp = 0;
-  let rafId = 0;
-  let isRafRunning = false;
-  let lastFormattedSec = -1;
-  let lastPercent = -1;
-
-  function ensureRaf() {
-    if (!isRafRunning) {
-      isRafRunning = true;
-      last = performance.now();
-      rafId = window.requestAnimationFrame(frame);
+  const onLoadedMetadata = () => {
+    if (cur >= 0) {
+      tdurEl.textContent = fmt(curDur());
     }
-  }
+  };
+  auEl.addEventListener('ended', onAudioEnded);
+  auEl.addEventListener('error', onAudioError);
+  auEl.addEventListener('loadedmetadata', onLoadedMetadata);
 
   function frame(now: number) {
     if (cur >= 0) {
@@ -664,18 +709,18 @@ function bysStart(
       if (cur >= 0) {
         if (!isScrubbing) {
           const t = curTime();
-          const durNow = curDur();
+          const dNow = curDur();
           const sec = Math.floor(t);
           if (sec !== lastFormattedSec) {
             lastFormattedSec = sec;
             tcurEl.textContent = fmt(t);
           }
-          const p = durNow ? Math.min(1, t / durNow) : 0;
+          const p = dNow ? Math.min(1, t / dNow) : 0;
           if (Math.abs(p - lastPercent) > 0.0008) {
             lastPercent = p;
-            const pctStr = (p * 100).toFixed(2) + '%';
-            fillEl.style.width = pctStr;
-            knobEl.style.left = pctStr;
+            const pct = (p * 100).toFixed(2) + '%';
+            fillEl.style.width = pct;
+            knobEl.style.left = pct;
           }
         }
         if (curTime() > 8) markPlayed();
@@ -693,69 +738,41 @@ function bysStart(
         } else {
           amp *= 0.88;
         }
-        pulseEl.style.opacity = String(reduce ? 0 : (0.18 + amp * 0.6) * (playing ? 1 : 0));
+        pulseEl.style.opacity = String(
+          reduce ? 0 : (0.18 + amp * 0.6) * (playing ? 1 : 0)
+        );
       }
     }
     if (playing || isScrubbing || amp > 0.01) {
-      rafId = window.requestAnimationFrame(frame);
+      rafId = requestAnimationFrame(frame);
     } else {
       isRafRunning = false;
     }
   }
 
-  /* ===== script nằm bên trái, không khung ===== */
-  const sbody = $('#sbody');
-  function buildScript() {
-    sbody.innerHTML = '';
-    const descText = T(TR[cur].desc);
-    if (descText) {
-      const descBlock = document.createElement('div');
-      descBlock.className = 'desc-lead';
-      descBlock.textContent = descText;
-      sbody.appendChild(descBlock);
-    }
-    TScript(TR[cur].script).forEach((t) => {
-      const p = document.createElement('p');
-      p.textContent = t;
-      sbody.appendChild(p);
-    });
-    sbody.scrollTop = 0;
-  }
-
-  function setBarH() {
-    const uiEl = $('.ui');
-    const barEl = $('#bar');
-    if (uiEl && barEl) {
-      uiEl.style.setProperty('--barh', barEl.offsetHeight + 'px');
-    }
-  }
-
   function showScript(o: boolean) {
-    $('#stage').classList.toggle('noscript', !o);
-    $('#bscript').classList.toggle('on', o);
-    $('#bscript').setAttribute('aria-pressed', String(o));
+    stageEl.classList.toggle('noscript', !o);
+    const bscriptEl = $('#bscript');
+    bscriptEl.classList.toggle('on', o);
+    bscriptEl.setAttribute('aria-pressed', String(o));
   }
 
   $('#bscript').addEventListener('click', () => {
-    showScript($('#stage').classList.contains('noscript'));
+    showScript(stageEl.classList.contains('noscript'));
   });
   window.addEventListener('resize', setBarH);
   showScript(true);
   setBarH();
 
-  /* ===== điều khiển ===== */
-  $('#bplay').innerHTML = IC.play;
-  $('#bplay').addEventListener('click', () => {
+  bplayEl.innerHTML = IC.play;
+  bplayEl.addEventListener('click', () => {
     if (cur < 0) return;
     if (!playing && !fileEl && sT >= curDur()) sT = 0;
     setPlaying(!playing);
   });
   $('#bprev').addEventListener('click', () => {
-    if (curTime() > 4) {
-      seekTo(0);
-    } else {
-      select(cur - 1);
-    }
+    if (curTime() > 4) seekTo(0);
+    else select(cur - 1);
   });
   $('#bnext').addEventListener('click', () => {
     select(cur + 1);
@@ -765,62 +782,57 @@ function bysStart(
     const pl = TR.map((_, i) => i).filter(
       (i) => i !== cur && (DEMO_TONE || TR[i].src)
     );
-    if (pl.length) {
-      select(pl[Math.floor(Math.random() * pl.length)]);
-    }
+    if (pl.length) select(pl[Math.floor(Math.random() * pl.length)]);
   });
 
-  let isScrubbing = false;
-
+  const seekEl = $('#seek');
   function seekTo(t: number) {
     if (cur < 0) return;
     const dur = curDur();
-    const clamped = Math.max(0, Math.min(dur, t));
+    const cl = Math.max(0, Math.min(dur, t));
     if (fileEl) {
       try {
-        au.currentTime = clamped;
-      } catch (err) {
-        console.warn('Error setting currentTime:', err);
+        auEl.currentTime = cl;
+      } catch {
+        // ignore
       }
-      au.muted = false;
-      au.volume = 1.0;
-      if (playing && au.paused) {
-        au.play().catch(() => {});
+      auEl.muted = false;
+      auEl.volume = 1.0;
+      if (playing && auEl.paused) {
+        auEl.play().catch(() => {});
       }
     } else {
-      sT = clamped;
+      sT = cl;
     }
-    const p = dur > 0 ? clamped / dur : 0;
-    const pctStr = (p * 100).toFixed(2) + '%';
-    fillEl.style.width = pctStr;
-    knobEl.style.left = pctStr;
-    tcurEl.textContent = fmt(clamped);
+    const p = dur > 0 ? cl / dur : 0;
+    const pct = (p * 100).toFixed(2) + '%';
+    fillEl.style.width = pct;
+    knobEl.style.left = pct;
+    tcurEl.textContent = fmt(cl);
     lastPercent = p;
-    lastFormattedSec = Math.floor(clamped);
+    lastFormattedSec = Math.floor(cl);
   }
-
-  const seekEl = $('#seek');
 
   function getTimeFromPointer(e: PointerEvent): number {
     const r = seekEl.getBoundingClientRect();
     if (!r.width) return 0;
-    const fraction = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
-    return fraction * curDur();
+    const fr = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+    return fr * curDur();
   }
 
   function updateScrubVisual(t: number) {
     const dur = curDur();
-    const clamped = Math.max(0, Math.min(dur, t));
-    const p = dur > 0 ? clamped / dur : 0;
-    const pctStr = (p * 100).toFixed(2) + '%';
-    fillEl.style.width = pctStr;
-    knobEl.style.left = pctStr;
-    tcurEl.textContent = fmt(clamped);
+    const cl = Math.max(0, Math.min(dur, t));
+    const p = dur > 0 ? cl / dur : 0;
+    const pct = (p * 100).toFixed(2) + '%';
+    fillEl.style.width = pct;
+    knobEl.style.left = pct;
+    tcurEl.textContent = fmt(cl);
     lastPercent = p;
-    lastFormattedSec = Math.floor(clamped);
+    lastFormattedSec = Math.floor(cl);
   }
 
-  const onPointerDown = (e: PointerEvent) => {
+  seekEl.addEventListener('pointerdown', (e: PointerEvent) => {
     if (cur < 0) return;
     isScrubbing = true;
     seekEl.classList.add('scrubbing');
@@ -833,10 +845,10 @@ function bysStart(
     updateScrubVisual(t);
     seekTo(t);
     ensureRaf();
-  };
+  });
 
   let lastScrubSeek = 0;
-  const onPointerMove = (e: PointerEvent) => {
+  seekEl.addEventListener('pointermove', (e: PointerEvent) => {
     if (!isScrubbing) return;
     const t = getTimeFromPointer(e);
     updateScrubVisual(t);
@@ -845,7 +857,7 @@ function bysStart(
       if (now - lastScrubSeek > 75) {
         lastScrubSeek = now;
         try {
-          au.currentTime = t;
+          auEl.currentTime = t;
         } catch {
           // ignore
         }
@@ -853,9 +865,9 @@ function bysStart(
     } else {
       sT = t;
     }
-  };
+  });
 
-  const onPointerUp = (e: PointerEvent) => {
+  function endScrub(e: PointerEvent) {
     if (!isScrubbing) return;
     isScrubbing = false;
     seekEl.classList.remove('scrubbing');
@@ -866,54 +878,56 @@ function bysStart(
     }
     const t = getTimeFromPointer(e);
     seekTo(t);
-  };
+  }
 
-  seekEl.addEventListener('pointerdown', onPointerDown);
-  seekEl.addEventListener('pointermove', onPointerMove);
-  seekEl.addEventListener('pointerup', onPointerUp);
-  seekEl.addEventListener('pointercancel', onPointerUp);
+  seekEl.addEventListener('pointerup', endScrub);
+  seekEl.addEventListener('pointercancel', endScrub);
 
   const onWindowKeyDown = (e: KeyboardEvent) => {
-    const target = e.target as HTMLInputElement | null;
-    if (target && target.tagName === 'INPUT' && target.type !== 'range') return;
-    if (e.key === 'Escape') {
-      if (cur >= 0) {
-        e.stopPropagation();
-        e.preventDefault();
-        back();
-      } else if (onExit) {
-        e.stopPropagation();
-        e.preventDefault();
-        onExit();
+    const target = e.target as HTMLElement | null;
+    if (target && target.tagName === 'INPUT' && (target as HTMLInputElement).type !== 'range') {
+      return;
+    }
+    if (cur < 0) {
+      if (e.key === 'Escape' && options.onExit) {
+        options.onExit();
       }
       return;
     }
-    if (cur < 0) return;
     if (e.key === ' ') {
       e.preventDefault();
-      $('#bplay').click();
+      bplayEl.click();
     } else if (e.key === 'ArrowRight') {
       seekTo(curTime() + 5);
     } else if (e.key === 'ArrowLeft') {
       seekTo(curTime() - 5);
+    } else if (e.key === 'Escape') {
+      back();
     }
   };
-  window.addEventListener('keydown', onWindowKeyDown, { capture: true });
+  window.addEventListener('keydown', onWindowKeyDown);
+
+  const onLangChange = () => {
+    applyUI();
+    buildRows(qEl.value, cur);
+    if (cur >= 0 && TR[cur]) {
+      ntitleEl.textContent = T(TR[cur].name);
+      buildScript();
+    }
+  };
+  document.addEventListener('langchange', onLangChange);
+
+  applyUI();
+  buildRows();
 
   return () => {
-    window.cancelAnimationFrame(rafId);
-    window.removeEventListener('resize', setBarH);
-    window.removeEventListener('keydown', onWindowKeyDown, { capture: true });
-    document.removeEventListener('langchange', onLangChange);
-    rowsEl.removeEventListener('keydown', onRowsKeyDown);
-    qEl.removeEventListener('input', onQInput);
-    seekEl.removeEventListener('pointerdown', onPointerDown);
-    seekEl.removeEventListener('pointermove', onPointerMove);
-    seekEl.removeEventListener('pointerup', onPointerUp);
-    seekEl.removeEventListener('pointercancel', onPointerUp);
-    au.removeEventListener('ended', onAudioEnded);
-    au.removeEventListener('error', onAudioError);
     stopAll();
+    window.removeEventListener('resize', setBarH);
+    window.removeEventListener('keydown', onWindowKeyDown);
+    document.removeEventListener('langchange', onLangChange);
+    auEl.removeEventListener('ended', onAudioEnded);
+    auEl.removeEventListener('error', onAudioError);
+    auEl.removeEventListener('loadedmetadata', onLoadedMetadata);
     if (AC) {
       AC.close().catch(() => {});
       AC = null;

@@ -1,0 +1,1514 @@
+{
+  "id": "mem_09",
+  "title": "Săn Đêm",
+  "titleEn": "Nocturnal Hunt",
+  "stars": 4,
+  "accent": "#9d7bff",
+  "bgImage": "/assets/aistudio/Nocturnal_Hunt_86e343ca.webp",
+  "poster": "/assets/aistudio/Nocturnal_Hunt_86e343ca.webp",
+  "youtube": "",
+  "totalChapters": 5,
+  "nodes": [
+    {
+      "id": "start",
+      "title": "START",
+      "titleEn": "START",
+      "next": [
+        "ep1"
+      ],
+      "x": 75,
+      "y": 0,
+      "w": 150,
+      "h": 30,
+      "kind": "start",
+      "hasBg": false,
+      "translated": false,
+      "end": false
+    },
+    {
+      "id": "ep1",
+      "title": "Episode · 1",
+      "titleEn": "Episode · 1",
+      "next": [
+        "ep2"
+      ],
+      "x": 75,
+      "y": 58,
+      "w": 150,
+      "h": 34,
+      "hasBg": false,
+      "translated": true,
+      "end": false
+    },
+    {
+      "id": "ep2",
+      "title": "Episode · 2",
+      "titleEn": "Episode · 2",
+      "next": [
+        "ep3"
+      ],
+      "x": 75,
+      "y": 120,
+      "w": 150,
+      "h": 34,
+      "hasBg": false,
+      "translated": true,
+      "end": false
+    },
+    {
+      "id": "ep3",
+      "title": "Episode · 3",
+      "titleEn": "Episode · 3",
+      "next": [
+        "k1"
+      ],
+      "x": 50,
+      "y": 182,
+      "w": 200,
+      "h": 60,
+      "hasBg": true,
+      "translated": true,
+      "end": false
+    },
+    {
+      "id": "k1",
+      "title": "Kindled · 1",
+      "titleEn": "Kindled · 1",
+      "next": [
+        "end"
+      ],
+      "x": 75,
+      "y": 270,
+      "w": 150,
+      "h": 34,
+      "hasBg": false,
+      "translated": true,
+      "end": false
+    },
+    {
+      "id": "end",
+      "title": "END",
+      "titleEn": "END",
+      "next": [],
+      "x": 75,
+      "y": 332,
+      "w": 150,
+      "h": 34,
+      "hasBg": false,
+      "translated": true,
+      "end": true
+    }
+  ],
+  "chapters": {
+    "ep1": {
+      "title": "EPISODE · 1",
+      "titleEn": "EPISODE · 1",
+      "lines": [
+        [
+          "TÔI",
+          "(Hình này… quen quá. Mấy hôm trước khi dùng điện thoại Xavier để đặt vé, anh ấy cũng nhận đúng cái ảnh này.)",
+          ""
+        ],
+        [
+          "TÔI",
+          "(Mà lúc đó anh ấy bảo chỉ là thư rác…)",
+          ""
+        ],
+        [
+          "",
+          "Tôi liếc nhìn Xavier, ghi nhớ hình ảnh, rồi tiếp tục lướt xem danh mục sản phẩm.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Anh muốn qua chỗ tủ trưng bày đó xem một chút. Em có muốn anh mua nước không?",
+          ""
+        ],
+        [
+          "TÔI",
+          "À có, tất nhiên rồi.",
+          ""
+        ],
+        [
+          "",
+          "Khi Xavier vừa rời đi, tôi nhanh chóng lấy điện thoại mình mở danh bạ ra và mô tả bức ảnh cho Nero.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Nero, giúp tôi chuyện này được không? Tôi muốn điều tra về thứ này.",
+          ""
+        ],
+        [
+          "",
+          "Nero vừa gửi lại tin nhắn “OK” thì nhiều người bất ngờ hô lên.",
+          ""
+        ],
+        [
+          "",
+          "Một người đàn ông khả nghi loạng choạng chạy về phía lối ra. Bất ngờ bị mấy con Bunbun màu đen bay đến đập trúng sau đầu.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Đứng lại!",
+          ""
+        ],
+        [
+          "",
+          "Xavier đuổi theo hắn. Tôi vội vơ lấy túi rồi cũng chạy theo.",
+          ""
+        ],
+        [
+          "NGƯỜI ĐÀN ÔNG KHẢ NGHI",
+          "Đ-Đừng tới gần!",
+          ""
+        ],
+        [
+          "",
+          "Tôi ép hắn chạy vào một con hẻm. Ở đầu bên kia, Xavier đứng trên một mái nhà thấp nhảy xuống và từ từ áp sát phía sau.",
+          ""
+        ],
+        [
+          "",
+          "Người đàn ông giơ hai tay trước ngực. Hắn nắm chặt một món vũ khí pha lê, ánh sáng của nó lấp loé từ giữa các ngón tay.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Tôi sẽ đưa ông đến trung tâm giam giữ gần nhất.",
+          ""
+        ],
+        [
+          "",
+          "Mấy viên cảnh sát gần đó nhanh chóng tiến tới, còng tay và áp giải người đàn ông đi. Còn Xavier thì cẩn thận nhét món vũ khí kỳ lạ kia vào túi áo mình.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Xavier, anh biết người đó à?",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Không có.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Còn thứ hắn đang cầm thì sao—",
+          ""
+        ],
+        [
+          "",
+          "Điện thoại tôi rung lên. Màn hình hiện đầy những thông tin mà Nero vừa tìm được từ web đen. Tiêu đề nào cũng giật gân hơn cái trước đó.",
+          ""
+        ],
+        [
+          "TÔI",
+          "“Noct tan rã?! Tổ chức Tenebra chính thức sụp đổ!”… “Lumiere tiêu diệt trụ sở chính của Noct”…",
+          ""
+        ],
+        [
+          "",
+          "Tính xác thực của những bài đăng này vẫn còn đặt dấu chấm hỏi. Nhưng điểm chung là chúng đều hướng đến cùng một điều rằng giữa tổ chức Tenebra và Lumiere tồn tại một mối thù sâu đậm.",
+          ""
+        ],
+        [
+          "",
+          "Có bài còn khẳng định lệnh truy nã 100 triệu là do đích thân thủ lĩnh Noct ban ra, chỉ để truy lùng Lumiere.",
+          ""
+        ],
+        [
+          "TÔI",
+          "…",
+          ""
+        ],
+        [
+          "",
+          "Tôi xoay màn hình điện thoại về phía Xavier.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Vậy anh định giải thích thế nào đây, “ngài Lumiere”?",
+          ""
+        ],
+        [
+          "",
+          "Xavier không đáp. Ánh mắt anh lảng đi, tránh ánh nhìn của tôi. Anh đá nhẹ chiếc lon lăn lóc từ trận ẩu đả ban nãy sang một bên như thể để tránh né cả câu hỏi lẫn sự im lặng giữa hai đứa.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Mình ra chỗ vắng người hơn chút nhé.",
+          ""
+        ]
+      ]
+    },
+    "ep2": {
+      "title": "EPISODE · 2",
+      "titleEn": "EPISODE · 2",
+      "lines": [
+        [
+          "",
+          "[Philo]",
+          ""
+        ],
+        [
+          "",
+          "Vừa bước vào trong, Xavier lập tức ném món vũ khí kỳ lạ kia cho Jeremiah.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Tầm trấn áp và cường độ đều không ổn định. Có lẽ chỉ là bản thử nghiệm từ đám người đó. Cậu xem thử đi.",
+          ""
+        ],
+        [
+          "JEREMIAH",
+          "Lại nữa hả? Tôi mở tiệm hoa chứ có phải bãi phế liệu đâu.",
+          ""
+        ],
+        [
+          "JEREMIAH",
+          "Lần trước là một cái mỏ neo ổn định năng lượng giả. Trước đó nữa thì thiết bị nổ thu nhỏ. Còn lần này là gì đây? Nhìn như một dạng ức chế.",
+          ""
+        ],
+        [
+          "JEREMIAH",
+          "Đúng là bọn Tenebrae xứng danh buôn lậu vũ khí Protocore. Lần nào cũng để lại đầy thứ bất ngờ thế này.",
+          ""
+        ],
+        [
+          "TÔI",
+          "(Anh ta đang nói đến Noct sao? Jeremiah cũng biết chuyện này à?)",
+          ""
+        ],
+        [
+          "",
+          "Chưa kịp hỏi gì, Jeremiah đã dúi cho tôi và Xavier mỗi người một cây kéo tỉa cành hoa.",
+          ""
+        ],
+        [
+          "JEREMIAH",
+          "Được rồi. Tôi sẽ giúp Xavier, nhưng không thể bỏ mặc đám hoa mới trồng được.",
+          ""
+        ],
+        [
+          "JEREMIAH",
+          "Trông cậy vào hai người đấy.",
+          ""
+        ],
+        [
+          "",
+          "Jeremiah đi khuất. Tôi vẫn đang loay hoay với hàng loạt câu hỏi trong đầu thì thấy Xavier đang cầm một bó hoa anh thảo trên tay, xoay xoay nghịch nhẹ.",
+          ""
+        ],
+        [
+          "",
+          "Tôi tiến lại gần, cắt một cành hoa rồi giơ thẳng lên chạm vào cằm anh.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Em đang phỏng vấn anh đấy à?",
+          ""
+        ],
+        [
+          "TÔI",
+          "Không. Đây là thẩm vấn.",
+          ""
+        ],
+        [
+          "",
+          "Tôi nhìn anh không chớp mắt. Mọi chuyện kỳ quặc xảy ra gần đây, cả những biểu hiện lạ của Xavier, tất cả đang khiến tôi tin vào một điều:",
+          ""
+        ],
+        [
+          "",
+          "Anh ấy đang giấu tôi điều gì đó. Và nó không phải là chuyện nhỏ.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Những tai nạn mà anh gặp gần đây… không đơn giản chỉ là xui rủi, đúng không? Noct đang cố giết anh.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Chúng đâu chạm trúng sợi tóc nào của anh.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Nhưng có rất nhiều tổ chức xem Lumiere là mối đe dọa. Em chưa bao giờ thấy anh căng thẳng như vậy.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Có thể là vì bọn họ làm rách hai cái áo khoác với một đôi giày của anh? Còn chẳng thèm gửi lời xin lỗi nào cả.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Ngưng giả nai!",
+          ""
+        ],
+        [
+          "XAVIER",
+          "…Được rồi.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Tại sao Noct lại nhắm vào anh? Họ có thù với Lumiere, chứ không phải Xavier của Hiệp hội Thợ săn.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Hơn nữa mấy năm gần đây đầy rẫy những kẻ mạo danh Lumiere. Không có lý do gì để chúng đột nhiên tấn công anh cả.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Anh có nhờ Jeremiah lần theo một lô hàng Protocore nguy hiểm. Rồi anh ghé qua khu đó và cho toàn bộ nổ tung.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Đúng kiểu Lumiere hay làm!",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Mà gần đây anh mới biết trình độ kỹ thuật của Jeremiah không được tốt. Noct đã lần ra thông tin thiết bị, rồi truy ngược về bọn anh.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Vậy đáng lẽ chúng phải nghi ngờ anh ấy trước chứ?",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Anh có cho cậu ấy mượn máy tính. Còn anh đặt máy mới giao tận nơi về Hiệp hội, người nhận là “XVR”.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Nói đơn giản ra, danh tính của anh bị lộ rồi.",
+          ""
+        ],
+        [
+          "",
+          "Dù trong đầu tôi lúc này có hàng tá câu hỏi hiện ra, nhưng rồi lại chỉ thốt lên một câu đầy thật lòng.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Hai người đúng là bảo mật thông tin kém thật.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Chỉ có một người thôi",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Anh đã mắng Jeremiah rồi.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Thế bây giờ phải làm gì? Noct sẽ không tha đâu. Chúng sẽ đeo bám đến khi đạt được mục đích.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Xem ra tụi mình phải tạm biệt cuộc sống yên ổn một thời gian rồi.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Đừng lo. Mọi chuyện sẽ sớm kết thúc thôi.",
+          ""
+        ],
+        [
+          "TÔI",
+          "?",
+          ""
+        ],
+        [
+          "",
+          "Xavier cúi xuống, cầm hai cành hoa vừa cắt xong, so chiều dài một cách tỉ mỉ rồi nhẹ nhàng đặt cành dài hơn vào chiếc bình bên cạnh.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Anh đã nhờ Jeremiah tung một khoản tiền thưởng cực lớn lên web đen với nội dung truy nã Lumiere, kèm theo một mẩu tin mật.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "“Năm ngày nữa, Lumiere sẽ xuất hiện ở Grand Center.”",
+          ""
+        ],
+        [
+          "TÔI",
+          "Anh làm vậy chẳng phải khiến Noct có thêm thời gian bố trí mai phục sao?",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Những kẻ hoạt động trong bóng tối luôn chờ đối phương lộ sơ hở. Khi đó, chúng sẽ ra tay hành động.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Sau loạt thất bại vừa rồi, chúng đã khá mất kiên nhẫn. Chúng sẽ không bỏ qua cơ hội lần này đâu.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Một khi tất cả đã kéo đến, anh sẽ kiểm soát tình hình, rồi gọi các Thợ săn khác trong Hiệp hội đến bắt gọn.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Nghe thì đúng là liều lĩnh nhưng cũng thông minh thật. Mà… khoan đã. Anh định âm thầm tự xử lý hết mà không nói gì với em sao?",
+          ""
+        ],
+        [
+          "",
+          "Tôi đập mạnh kéo xuống bàn. Xavier im lặng vài giây. Rồi anh giơ ra với tôi bó hoa anh thảo anh vừa cắm xong.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Nhìn mấy bông hoa này giống như mấy chú thỏ đang vểnh tai lên ha em.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Còn muốn đánh trống lảng bằng mấy thứ đáng yêu đó à?",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Anh không cố tình giấu em. Chỉ nghĩ chuyện này xử lý nhanh thôi, nên thấy không cần nói ra.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Anh đã dành thời gian khá lâu để cắm mấy bông hoa này đấy, Amber. Nếu em không thích thì anh gỡ ra vậy...",
+          ""
+        ],
+        [
+          "TÔI",
+          "...Cắm cũng cắm xong rồi. Lúc về tụi mình cắm lại vào bình ở nhà là được.",
+          ""
+        ],
+        [
+          "",
+          "Tôi ôm lấy bó “hoa thỏ con” vào lòng.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Nhưng mà tại sao lại là năm ngày nữa? Có hơi vội quá không?",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Trùng hợp hôm đó anh có nhiệm vụ tác chiến. Anh không muốn lãng phí ngày nghỉ của mình.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Sau khi nói với em chừng này rồi, anh thật sự nghĩ em sẽ để anh làm chuyện này một mình à?",
+          ""
+        ],
+        [
+          "XAVIER",
+          "…Cũng không hẳn.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Anh vẫn hy vọng em sẽ không dính vào.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Vì chuyện này nguy hiểm hơn nhiều so với những gì anh kể, đúng không?",
+          ""
+        ],
+        [
+          "XAVIER",
+          "…",
+          ""
+        ],
+        [
+          "",
+          "Không gian lặng đi một thoáng. Rồi tiếng bước chân vang lên, phá vỡ bầu không khí nén chặt. Jeremiah bước nhanh về phía chúng tôi, mang theo một chiếc hộp dài.",
+          ""
+        ],
+        [
+          "JEREMIAH",
+          "Có kết quả rồi. Lần này Noct đã phát minh ra thứ gì đó hoàn toàn mới.",
+          ""
+        ],
+        [
+          "",
+          "Bên trong hộp là một thiết bị ức chế năng lượng, được niêm phong trong hộp thạch anh chuyên dụng, ánh sáng xanh nhạt phát ra lấp lánh.",
+          ""
+        ],
+        [
+          "JEREMIAH",
+          "Bộ ức chế này có lõi Protocore đặc biệt, có khả năng hạn chế mức độ Evol của một Evolver trong phạm vi khoảng một mét.",
+          ""
+        ],
+        [
+          "JEREMIAH",
+          "Cậu còn nhớ lúc nó được dùng lên người cậu không?",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Kích hoạt kiếm ánh sáng chậm hơn nửa giây, nhưng cường độ năng lượng thì không bị ảnh hưởng.",
+          ""
+        ],
+        [
+          "JEREMIAH",
+          "Nếu Noct tiếp tục nghiên cứu, không chừng bọn chúng sẽ phát triển thiết bị thiết kế riêng để khắc chế cậu thật đấy.",
+          ""
+        ],
+        [
+          "JEREMIAH",
+          "Tin đã được lan ra rồi. Năm ngày nữa—",
+          ""
+        ],
+        [
+          "",
+          "Tôi gõ nhẹ hai lần lên mặt bàn.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Không cần nói nhỏ đâu. Anh ấy kể hết với tôi rồi.",
+          ""
+        ],
+        [
+          "JEREMIAH",
+          "Haha… Tôi biết ngay mà. Vốn dĩ đâu có lý do gì để giấu cậu.",
+          ""
+        ],
+        [
+          "",
+          "Khi mọi thứ đã rõ ràng, tôi ngẫm lại từ đầu đến cuối rồi lên tiếng.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Xavier, anh thực sự làm Lumiere lộ diện chỉ để dụ Noct ra mặt thôi sao?",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Đúng rồi.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Vậy thì để em đóng giả Lumiere cho!",
+          ""
+        ],
+        [
+          "XAVIER",
+          "?",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Không được!",
+          ""
+        ],
+        [
+          "TÔI",
+          "Em thấy cách này hiệu quả đấy chứ.",
+          ""
+        ],
+        [
+          "",
+          "Tôi đặt tay lên vai anh, vỗ nhẹ một cái trấn an.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Em sẽ làm mồi nhử, khiến một phần người bên Noct dồn sự chú ý vào mình.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Như vậy, anh sẽ dễ dàng thâm nhập vào Grand Center và tóm kẻ chủ mưu hơn. Còn hơn để anh một mình ôm hết mọi việc, đúng không?",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Cho dù Noct không còn mạnh như trước, nhưng những kẻ được cử đi truy lùng Lumiere chắc chắn không phải loại dễ đối phó đâu.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Nói gì thì nói, câu trả lời vẫn là không.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Anh đang đánh giá thấp em đấy.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Em biết anh không hề nghĩ như vậy.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Anh hiểu. Em lo cho anh và muốn chia sẻ cái khó khăn.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Nhưng như thế cũng có nghĩa em hiểu vì sao anh lại không muốn em cùng anh đối mặt với nguy hiểm.",
+          ""
+        ],
+        [
+          "TÔI",
+          "…Vậy nếu người gặp nguy hiểm là em thì sao? Anh sẽ để em một mình à?",
+          ""
+        ],
+        [
+          "XAVIER",
+          "…",
+          ""
+        ],
+        [
+          "JEREMIAH",
+          "Khụ.",
+          ""
+        ],
+        [
+          "",
+          "Jeremiah hắng giọng. Ánh mắt anh ấy nhìn qua nhìn lại giữa hai chúng tôi, rồi bước lại gần tôi một bước.",
+          ""
+        ],
+        [
+          "JEREMIAH",
+          "Thật ra, tôi đồng ý với cô ấy. Một mình đối đầu với Noct bây giờ là quá liều Xavier à.",
+          ""
+        ],
+        [
+          "JEREMIAH",
+          "Việc cậu không thể hạ gục chúng từ lần trước đã nói lên tất cả, đây không phải dạng đối thủ có thể dễ dàng giải quyết.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "…",
+          ""
+        ],
+        [
+          "JEREMIAH",
+          "Tức giận cũng không thay đổi được gì đâu. Lần này tôi nghiêng về phía Amber.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "…Lumiere là đàn ông, mà chúng ta chênh lệch dáng người với chiều cao khá nhiều. Em định cải trang kiểu gì?",
+          ""
+        ],
+        [
+          "",
+          "…Có phải anh ấy lung lay rồi không?",
+          ""
+        ],
+        [
+          "TÔI",
+          "Rất ít người thực sự từng nhìn thấy Lumiere. Chỉ cần em xuất hiện đúng thời điểm, đúng địa điểm, rồi mượn Evol của anh một chút…",
+          ""
+        ],
+        [
+          "TÔI",
+          "Như thế đủ để đánh lừa phần lớn người của Noct rồi.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Còn ngoại hình hay tăng chiều cao, đổi trang phục là chuyện nhỏ.",
+          ""
+        ],
+        [
+          "",
+          "Xavier lại rơi vào im lặng. Rồi cuối cùng, anh khẽ thở dài, lắc đầu bất lực.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Chỉ lần này thôi đấy. Em đừng mong có lần sau.",
+          ""
+        ],
+        [
+          "",
+          "Ngày tiến hành nhiệm vụ đang cận kề. Vậy nên, Xavier chính thức bắt đầu khóa huấn luyện đặc biệt “Đóng giả Lumiere” dành riêng cho tôi.",
+          ""
+        ],
+        [
+          "",
+          "Để thực hiện kế hoạch, bọn tôi mượn tạm một số thiết bị từ chỗ Jeremiah mà không hỏi trước.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Chiếc nhẫn này có thể tạm thời hấp thụ năng lượng Evol cấp Elementum. Nhờ đó em có thể sử dụng Evol của người khác trong thời gian ngắn.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Với mức độ cộng hưởng hiện tại giữa hai ta, em có thể mượn Evol của anh tối đa hai mươi phút. Quá thời gian đó chiếc nhẫn sẽ quá tải.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Nếu tình huống xấu đi, em bắt buộc phải kéo dài thời gian hơn thì sao…?",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Nó sẽ phát nổ.",
+          ""
+        ],
+        [
+          "TÔI",
+          "...",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Biết sợ rồi à?",
+          ""
+        ],
+        [
+          "",
+          "Anh nắm lấy tay tôi. Một luồng sáng lóe lên, thanh kiếm ánh sáng xuất hiện trong lòng bàn tay tôi. Giọng Xavier bình tĩnh vang lên từ phía sau lưng.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Giờ nhìn kỹ nhé.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Sau khi tạo được kiếm ánh sáng, em phải giữ tập trung.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Thanh kiếm này không có trọng lượng. Hãy xem nó như một phần cơ thể mình, nó sẽ phản ứng nhanh như là một phần của em vậy. Tấn công cũng sẽ linh hoạt hơn.",
+          ""
+        ],
+        [
+          "",
+          "Cảm giác anh đứng phía sau biến mất. Tôi quay lại, Xavier đã ở đầu bên kia khu huấn luyện.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Cố bắt kịp anh đi.",
+          ""
+        ],
+        [
+          "",
+          "Tôi nhìn chằm chằm vào vị trí của anh rồi lao theo. Xavier di chuyển nhanh đến mức gần như chỉ còn là vệt trắng mờ trong tầm mắt.",
+          ""
+        ],
+        [
+          "",
+          "Khi mũi kiếm của tôi sắp chạm vào anh, hình bóng ấy đã biến mất.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Bên này. Tập trung. Giữ chặt thanh kiếm.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Đừng dùng những đòn đánh theo khuôn mẫu. Đối thủ sẽ đọc vị được em đấy.",
+          ""
+        ],
+        [
+          "",
+          "Chỉ có một mình Xavier, nhưng tôi có cảm giác như bị cả một đội quân đuổi theo cùng lúc.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Đằng sau.",
+          ""
+        ],
+        [
+          "",
+          "Từng đòn đánh nhẹ như gió chạm vào tay, vào chân, vào lưng tôi. Nhưng hễ tôi quay lại, anh đã biến mất như chưa từng ở đó.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Nếu không muốn bị anh đánh trúng, em phải học cách di chuyển linh hoạt hơn.",
+          ""
+        ],
+        [
+          "",
+          "Ngày thứ n trong chuỗi huấn luyện cường độ cao, sau khi Xavier tiếp tục nhắm vào tay tôi lần thứ n+1...",
+          ""
+        ],
+        [
+          "TÔI",
+          "Em nhanh hơn!",
+          ""
+        ],
+        [
+          "",
+          "Lưỡi kiếm trong tay tôi cuối cùng cũng chạm được vào tay áo anh. Tôi thở phào nhẹ nhõm, mồ hôi ướt đẫm trán.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Tốt.",
+          ""
+        ],
+        [
+          "",
+          "Anh thu hồi Evol, rồi kéo tay áo tôi lên. Cánh tay tôi chi chít những vết bầm, vết trầy, đều là \"chiến tích\" từ mấy ngày tập luyện.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Ái, ái, nhẹ tay thôi chứ...",
+          ""
+        ],
+        [
+          "TÔI",
+          "Lúc đầu anh còn không muốn em đóng giả Lumiere, vậy mà lúc huấn luyện thì lại đánh không nương tay chút nào. Bộ anh đang cố làm em nản lòng đấy à?",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Nhưng nó không có tác dụng với em.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Em đã không chịu nghe lời anh, thì chỉ còn cách dốc hết sức để đảm bảo em an toàn thôi.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Và chỉ cho em tất cả những gì anh biết.",
+          ""
+        ],
+        [
+          "",
+          "Tôi cười nhẹ, rồi đưa khăn lên thấm mồ hôi.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Vậy nghỉ mười phút đi. Rồi mình tập tiếp.",
+          ""
+        ],
+        [
+          "",
+          "Phần luyện chiến đấu coi như xong. Giờ chỉ còn phần cuối cùng là ngoại hình.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Xavier, anh xem mấy bộ đồ này đi? Giúp em chọn cái nào giống Lumiere nhất ấy.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Với cái mặt nạ Lumiere anh tặng hôm trước nữa, cuối cùng cũng có dịp dùng rồi.",
+          ""
+        ],
+        [
+          "",
+          "Xavier cầm điện thoại, lướt qua từng tấm ảnh. Sắc mặt anh càng lúc càng tối sầm lại.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Này anh! Đừng có xóa hết! Em đã mất bao lâu mới sưu tầm được đống này đó!",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Mấy bộ này không ổn. Dù chỉ là kiếm ánh sáng cấp cơ bản của em cũng có thể cắt toạc hết.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Cái mặt nạ anh đưa em thì giữ nguyên. Còn về trang phục...",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Để anh lo.",
+          ""
+        ],
+        [
+          "",
+          "Ba ngày sau.",
+          ""
+        ],
+        [
+          "",
+          "Dưới màn đêm bao phủ, tôi lái xe cùng Xavier, len lỏi qua một con hẻm vắng. Bên kia lối vào là Grand Center, một trong những khu vực sầm uất nhất thành phố.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Ôn lại kế hoạch một lần nữa đi.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Em sẽ cải trang thành Lumiere và đứng phục kích trên nóc tòa nhà đối diện Grand Center. Như vậy sẽ thu hút được càng nhiều thành viên Noct càng tốt.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Còn anh sẽ lợi dụng lúc bọn chúng hỗn loạn để lẻn vào căn phòng sang trọng ở tầng mười sáu. Nhiệm vụ của anh là bắt được thủ lĩnh Noct cùng tay chân thân cận của hắn.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Đây là lần thứ bảy anh bắt em nhắc lại trong ngày rồi đó.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Luôn giữ tỉnh táo. Nếu có chuyện gì xảy ra, rút ngay lập tức. Jeremiah sẽ chờ ở điểm rút lui.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Câu đó phải để em nói mới đúng. Nhìn em đi anh với Jeremiah gần như biến bộ đồ này thành giáp chống đạn rồi còn gì. Có thể xảy ra chuyện gì được chứ!",
+          ""
+        ],
+        [
+          "",
+          "Nhờ sự \"thuyết phục\" đầy kiên quyết của Xavier, Jeremiah đã phải dốc toàn lực để may cho tôi một bộ đồ Lumiere gần như bất khả chiến bại.",
+          ""
+        ],
+        [
+          "",
+          "Tôi không biết nó làm bằng gì, nhưng ngay cả khi thử nghiệm bằng vũ khí nâng cấp từ chỗ Simone, bộ đồ vẫn hoàn toàn nguyên vẹn.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Còn anh thì sao? Noct có thể đã chuẩn bị cách khắc chế Evol của anh, mà đến giờ anh vẫn chưa chuẩn bị gì...",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Anh sẽ ra tay trước khi chúng kịp phản ứng. Ứng biến là điểm mạnh của anh.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Hóa trang càng đơn giản, càng dễ đánh lừa Noct.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Điều em nên lo là có bao nhiêu dân thường sẽ xuất hiện quanh khu đó.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Muốn luyện lại mấy câu thoại kinh điển của Lumiere lần cuối không?",
+          ""
+        ],
+        [
+          "TÔI",
+          "Được chứ, được chú. Mấy câu cửa miệng ấy cũng vài năm rồi, nên được cập nhật thêm rồi đấy.",
+          ""
+        ],
+        [
+          "",
+          "Sau khi kiểm tra hết trang bị, Xavier lấy chiếc nhẫn chứa Evol của anh và cẩn thận đeo vào tay tôi.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Em không có nhiều thời gian đâu. Đi đi. Và nhớ cẩn thận.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Em có mười lăm phút. Sau đó anh sẽ tìm em.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Rồi, em biết mà. Anh cũng phải cẩn thận. Mười lăm phút nữa gặp lại.",
+          ""
+        ]
+      ]
+    },
+    "ep3": {
+      "title": "EPISODE · 3",
+      "titleEn": "EPISODE · 3",
+      "lines": [
+        [
+          "NGƯỜI QUA ĐƯỜNG",
+          "Có ai đó trên nóc tòa nhà kia... Là Lumiere sao?!",
+          ""
+        ],
+        [
+          "NGƯỜI QUA ĐƯỜNG KHÁC",
+          "Đúng rồi! Cầm cả thanh kiếm ánh sáng nữa kìa!",
+          ""
+        ],
+        [
+          "",
+          "Xavier liếc nhanh về phía hình bóng đang đứng giữa ánh sáng trên tầng thượng đối diện, rồi quay đi, tiến về khách sạn. Anh chọn hướng ngược dòng người đang xôn xao kéo đến.",
+          ""
+        ],
+        [
+          "",
+          "Chỉ vài giây, anh đã nhận ra vài người mặc vest với ánh mắt cảnh giác ẩn dưới vỏ bọc doanh nhân.",
+          ""
+        ],
+        [
+          "THÀNH VIÊN NOCT A",
+          "Cậu, báo cáo ngay cho Boss. Những người còn lại, theo tôi!",
+          ""
+        ],
+        [
+          "THÀNH VIÊN NOCT B",
+          "Rõ!",
+          ""
+        ],
+        [
+          "",
+          "Hắn ta vội vã vào thang máy, rút điện thoại ra. Không hề hay biết phía sau có một bóng người.",
+          ""
+        ],
+        [
+          "THÀNH VIÊN NOCT B",
+          "Alo? Alo? Sao không bắt được tín hiệu vậy trời—?",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Trong thang máy thì sóng yếu là chuyện bình thường.",
+          ""
+        ],
+        [
+          "THÀNH VIÊN NOCT B",
+          "?!",
+          ""
+        ],
+        [
+          "",
+          "Hắn ta mất nhận thức gục xuống. Xavier tháo cà vạt của hắn, dùng nó trói tay, rồi lấy súng từ thắt lưng.",
+          ""
+        ],
+        [
+          "THANG MÁY",
+          "Tầng mười sáu.",
+          ""
+        ],
+        [
+          "",
+          "Anh vác hắn ném vào cầu thang thoát hiểm, khóa trái cửa lại từ bên ngoài. Sau đó, Xavier giả vờ tập tễnh chạy vào hành lang.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Lumiere đang bên đó! Tch, hầu hết người của ta đều bị thương cả rồi…",
+          ""
+        ],
+        [
+          "THÀNH VIÊN NOCT",
+          "Gì cơ?! Hắn thật sự đến đây sao?!",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Còn đứng đó làm gì! Mau đi giúp họ đi!",
+          ""
+        ],
+        [
+          "THÀNH VIÊN NOCT",
+          "Cả đội, theo tôi!",
+          ""
+        ],
+        [
+          "",
+          "Cả nhóm vội vã dồn vào thang máy. Một tia sáng lóe lên từ đầu ngón tay Xavier, phóng vào khe giữa cánh cửa thang trước khi nó khép lại.",
+          ""
+        ],
+        [
+          "",
+          "Chỉ vài giây sau, tiếng hét vang lên từ bên trong. Sự hỗn loạn lan xuống dưới như sóng vỡ.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "(Sau này trả tiền đền khách sạn vậy.)",
+          ""
+        ],
+        [
+          "",
+          "Anh rảo bước về phía căn suite cao cấp ở cuối hành lang. Một vài tên còn sót lại lập tức rút vũ khí, nhưng chỉ vài phát súng, Xavier đã khiến tất cả chúng buông tay.",
+          ""
+        ],
+        [
+          "",
+          "Viên đạn cuối cùng bắn vỡ khóa cửa. Anh đẩy cửa bước vào.",
+          ""
+        ],
+        [
+          "",
+          "Ở giữa căn phòng sang trọng, một người đàn ông ngồi trên xe lăn. Hai người nhìn thẳng vào mắt nhau.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Lâu rồi không gặp.",
+          ""
+        ]
+      ]
+    },
+    "k1": {
+      "title": "KINDLED · 1",
+      "titleEn": "KINDLED · 1",
+      "lines": [
+        [
+          "TÔI",
+          "Jeremiah! Tôi xử lý xong bên này rồi. Xavier có nói gì không?",
+          ""
+        ],
+        [
+          "",
+          "Sau khi dụ được toàn bộ thành viên Noct vào bẫy do Hiệp hội giăng sẵn và thay trang phục, tôi lập tức liên lạc với Jeremiah.",
+          ""
+        ],
+        [
+          "JEREMIAH",
+          "Còn khoảng hai phút nữa. Giờ chắc cậu ta đang hoàn tất phần còn lại. Đừng lo.",
+          ""
+        ],
+        [
+          "TÔI",
+          "…!",
+          ""
+        ],
+        [
+          "",
+          "Một tấm kính ở tầng trên bất ngờ vỡ tung, khiến đám đông bên dưới hoảng hốt. Mọi người vội né sang hai bên để tránh những mảnh thủy tinh rơi lả tả.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Jeremiah! Tầng nào bị vỡ kính vậy?!",
+          ""
+        ],
+        [
+          "JEREMIAH",
+          "Chờ chút... Là tầng mười sáu!",
+          ""
+        ],
+        [
+          "",
+          "Đó là nơi tên thủ lĩnh Noct đang ẩn náu. Xavier chắc chắn đang ở đó!",
+          ""
+        ],
+        [
+          "TÔI",
+          "Xavier có thể đang gặp nguy hiểm. Tôi phải lên đó!",
+          ""
+        ],
+        [
+          "JEREMIAH",
+          "Đừng liều lĩnh! Để tôi kiểm tr—",
+          ""
+        ],
+        [
+          "",
+          "Tôi lập tức tắt mic tai nghe, rồi lao về phía sảnh khách sạn.",
+          ""
+        ],
+        [
+          "",
+          "Thang máy bị trục trặc, thang bộ thì chật kín người. Tôi đưa thẻ nhận diện cho nhân viên, chen lên được thang máy khẩn cấp.",
+          ""
+        ],
+        [
+          "",
+          "Vừa rẽ vào hành lang, tôi suýt vấp ngã. Trên sàn là hai, ba tên tay chân của Noct đang bất tỉnh.",
+          ""
+        ],
+        [
+          "",
+          "Cánh cửa phòng suite mở toang, một bầu không khí lặng ngắt đầy bất thường trùm lên mọi thứ.",
+          ""
+        ],
+        [
+          "TÔI",
+          "(Mùi thuốc súng... và máu...)",
+          ""
+        ],
+        [
+          "",
+          "Cảm giác bất an càng lúc càng rõ. Tôi siết chặt vũ khí trong tay, tim đập mạnh, tiến lại gần cánh cửa một cách thận trọng.",
+          ""
+        ],
+        [
+          "TÔI",
+          "…!",
+          ""
+        ],
+        [
+          "",
+          "Căn phòng trông như vừa trải qua một trận chiến ác liệt. Cả bức tường kính bị phá hỏng, rèm cửa bay phần phật trong gió.",
+          ""
+        ],
+        [
+          "",
+          "Một người đàn ông ngồi gục trong chiếc xe lăn, máu me bê bết. Tôi từ từ tiến lại gần, cúi xuống kiểm tra.",
+          ""
+        ],
+        [
+          "TÔI",
+          "…Vẫn còn thở.",
+          ""
+        ],
+        [
+          "",
+          "Đúng lúc ấy, tôi nghe thấy giọng nói quen thuộc vọng ra từ phía sau cánh cửa phòng tắm.",
+          ""
+        ],
+        [
+          "",
+          "Trái tim như muốn nhảy khỏi lồng ngực, tôi vội lao về phía đó.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Ai—",
+          ""
+        ],
+        [
+          "TÔI",
+          "Xavier!",
+          ""
+        ],
+        [
+          "",
+          "Phòng tắm tối om. Nước vẫn chảy vào bồn, thấm ướt áo anh, cuốn theo vết máu loang lổ trên sàn.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "…Em đến rồi.",
+          ""
+        ],
+        [
+          "",
+          "Khi nhìn rõ tôi, ánh lạnh lùng trong mắt anh lập tức tan biến. Anh định đưa tay ra chạm vào tôi, nhưng rồi lại rụt về ngay lập tức.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Chỉ là vết xước thôi. Với cả máu đó... không phải của anh.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Anh nghĩ em sẽ tin sao?",
+          ""
+        ],
+        [
+          "",
+          "Tôi thở dài, gạt qua mọi câu hỏi trong đầu. Cẩn thận tháo băng quấn loang máu trên tay anh, rồi nhẹ nhàng băng lại.",
+          ""
+        ],
+        [
+          "",
+          "Sau khi kiểm tra kỹ, thấy không có thương tích nghiêm trọng nào khác, tôi mới thật sự nhẹ nhõm.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Noct phục kích anh à? Em biết ngay là chúng có quân bài tẩy.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Thấy chưa… Nếu anh cứ một mình liều lĩnh, không biết chuyện gì đã xảy ra rồi.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Ừm.",
+          ""
+        ],
+        [
+          "",
+          "Anh dựa đầu lên vai tôi.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "May mà luôn có em ở đây.",
+          ""
+        ]
+      ]
+    },
+    "end": {
+      "title": "END",
+      "titleEn": "END",
+      "lines": [
+        [
+          "",
+          "Hôm sau, tôi nhận được tin nhắn từ Simone, tất cả thành viên của Noct đều đã bị bắt giữ.",
+          ""
+        ],
+        [
+          "",
+          "Tại căn suite trong Grand Center, họ còn thu giữ một loại vũ khí Protocore cực kỳ nguy hiểm.",
+          ""
+        ],
+        [
+          "SIMONE",
+          "Bọn tôi vẫn đang phân tích cấu trúc của nó...",
+          ""
+        ],
+        [
+          "SIMONE",
+          "Nhưng nhìn sơ bộ, nó có khả năng hấp thụ năng lượng Evol, chuyển hóa, rồi phản đòn lại với sức mạnh tương đương.",
+          ""
+        ],
+        [
+          "SIMONE",
+          "Nghĩa là Evol càng mạnh, Evolver càng dễ bị áp chế.",
+          ""
+        ],
+        [
+          "SIMONE",
+          "May là nó vẫn chỉ là bản thử nghiệm. Nếu Noct tiếp tục phát triển công nghệ này, tình hình sẽ rất nghiêm trọng.",
+          ""
+        ],
+        [
+          "TÔI",
+          "(Ra là thứ đó khiến Xavier bị thương…)",
+          ""
+        ],
+        [
+          "",
+          "Xavier đang nằm dài trên sofa, chơi điện thoại bằng tay bị thương. Tôi khẽ giật lấy.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Bệnh nhân thì không được nghịch điện thoại. Đang xem gì đấy?",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Đang chiêm ngưỡng thần thái uy nghiêm và duyên dáng của Lumiere tối qua thôi mà.",
+          ""
+        ],
+        [
+          "",
+          "Tôi liếc qua màn hình. Đúng như anh nói, toàn là bài đăng, ảnh và clip về “Lumiere xuất hiện”.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Có gì đâu mà xem mãi…",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Anh bỏ lỡ màn trình diễn rực rỡ ấy, nên phải xem bù thôi.",
+          ""
+        ],
+        [
+          "",
+          "Anh bấm \"thích\" vào bài đăng đang viral nhất. Tôi cũng ngồi cạnh xem cùng.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Em thấy vẫn chưa đủ ngầu. Thiếu… kiểu Bang! Vút! Ầm! ấy, anh hiểu không?",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Nhưng em ngầu thật mà.",
+          ""
+        ],
+        [
+          "",
+          "Anh tranh thủ choàng tay ôm tôi, cả hai dần tựa sát nhau trong tư thế thoải mái hơn.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Hôm qua lúc em mở cửa không phải có một tiếng “bang” sao? Rồi em “vút” lao vào, anh “ầm” bước ra khỏi bồn tắm.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Quá là ngầu luôn. Anh cũng yên tâm phần nào",
+          ""
+        ],
+        [
+          "TÔI",
+          "Thật sao? Vậy lần sau em sẽ—",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Không nha.",
+          ""
+        ],
+        [
+          "",
+          "Anh vuốt nhẹ chỗ bầm vẫn còn nguyên trên cổ tay tôi.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Trừ khi có kẻ nào treo giải thưởng hơn trăm triệu, còn không chẳng ai dám động đến Lumiere nữa đâu.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Anh dám chắc từ giờ em chỉ thấy Xavier trong thời gian tới thôi, lại còn lâu thật lâu nữa.",
+          ""
+        ]
+      ]
+    }
+  }
+}

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { SiteHeader } from './SiteHeader';
 import { FANFIC_LIST, type FanficItem } from '../data/fanficData';
 
@@ -11,53 +11,14 @@ interface FanficPageProps {
   onBackHome: () => void;
 }
 
-const HEIGHT_FACTORS = [1, 0.95, 0.98, 0.93, 0.97];
-
 function pad2(n: number): string {
   return String(n).padStart(2, '0');
 }
 
-function getSpineWidth(ch: number): number {
-  return Math.round(Math.min(74, Math.max(46, 40 + ch * 0.7)));
-}
-
-function FallbackCoverSvg({ item, index }: { item: FanficItem; index: number }) {
-  return (
-    <svg viewBox="0 0 300 500" preserveAspectRatio="xMidYMid slice">
-      <rect width="300" height="500" fill="#130f26" />
-      <rect
-        x="12"
-        y="12"
-        width="276"
-        height="476"
-        fill="none"
-        stroke={item.c}
-        strokeOpacity=".55"
-      />
-      <text
-        x="150"
-        y="48"
-        textAnchor="middle"
-        fontFamily="Chakra Petch,sans-serif"
-        fontSize="10"
-        letterSpacing="4"
-        fill={item.c}
-      >
-        {`FANFIC // ${pad2(index + 1)}`}
-      </text>
-      <text
-        x="150"
-        y="245"
-        textAnchor="middle"
-        fontFamily="Chakra Petch,sans-serif"
-        fontSize="22"
-        fontWeight="600"
-        fill="#ece8f8"
-      >
-        {item.t}
-      </text>
-    </svg>
-  );
+function storySlugForItem(item: FanficItem, idx: number): string {
+  const cleanUrl = item.url.replace(/^[#/]+|[#/]+$/g, '').toLowerCase();
+  const leafId = cleanUrl.replace(/^fanfic\//, '') || `truyen-${idx + 1}`;
+  return `fanfic/${leafId}`;
 }
 
 export const FanficPage: React.FC<FanficPageProps> = ({
@@ -67,198 +28,39 @@ export const FanficPage: React.FC<FanficPageProps> = ({
   onToggleLang,
   onBackHome,
 }) => {
-  const rootRef = useRef<HTMLDivElement | null>(null);
-  const stageRef = useRef<HTMLDivElement | null>(null);
-  const shelfRef = useRef<HTMLDivElement | null>(null);
-  const firstBookRef = useRef<HTMLButtonElement | null>(null);
-  const toastTimerRef = useRef<number | null>(null);
-
-  const [canHover, setCanHover] = useState<boolean>(() => {
-    if (typeof window === 'undefined' || !window.matchMedia) return true;
-    return window.matchMedia('(hover: hover)').matches;
+  const [search, setSearch] = useState('');
+  const [selectedIdx, setSelectedIdx] = useState<number>(() => {
+    if (!activeStorySlug) return 0;
+    const hit = FANFIC_LIST.findIndex(
+      (s, i) => storySlugForItem(s, i) === activeStorySlug
+    );
+    return hit >= 0 ? hit : 0;
   });
 
-  const [hov, setHov] = useState<number>(-1);
-  const [pin, setPin] = useState<number>(-1);
-  const [bookHeightPx, setBookHeightPx] = useState<number>(380);
-  const [renderedCovers, setRenderedCovers] = useState<Record<number, boolean>>({ 0: true });
-  const [canScrollPrev, setCanScrollPrev] = useState<boolean>(false);
-  const [canScrollNext, setCanScrollNext] = useState<boolean>(true);
-  const [toastMsg, setToastMsg] = useState<string>('');
-  const [toastVisible, setToastVisible] = useState<boolean>(false);
-
-  // Preload lightweight WebP covers when entering FanficPage so pulling any book is instantaneous
   useEffect(() => {
-    FANFIC_LIST.forEach((f) => {
-      if (!f.img) return;
-      const img = new Image();
-      img.decoding = 'async';
-      img.src = f.img;
-    });
-  }, []);
-
-  const activeIdx = pin >= 0 ? pin : hov;
-
-  const activeStory = useMemo(() => {
-    if (!activeStorySlug) return null;
-    const cleanTarget = activeStorySlug.replace(/^\/+|\/+$/g, '').toLowerCase();
-    return (
-      FANFIC_LIST.find((f) => {
-        const cleanUrl = f.url.replace(/^\/+|\/+$/g, '').toLowerCase();
-        return cleanUrl === cleanTarget || cleanUrl === `fanfic/${cleanTarget}`;
-      }) ?? null
+    if (!activeStorySlug) return;
+    const hit = FANFIC_LIST.findIndex(
+      (s, i) => storySlugForItem(s, i) === activeStorySlug
     );
+    if (hit >= 0) setSelectedIdx(hit);
   }, [activeStorySlug]);
 
-  const showToast = useCallback((msg: string) => {
-    setToastMsg(msg);
-    setToastVisible(true);
-    if (toastTimerRef.current !== null) {
-      window.clearTimeout(toastTimerRef.current);
-    }
-    toastTimerRef.current = window.setTimeout(() => {
-      setToastVisible(false);
-    }, 2200);
-  }, []);
-
-  // Lazy cover initialization when a book is pulled out for the first time
-  useEffect(() => {
-    if (activeIdx >= 0 && !renderedCovers[activeIdx]) {
-      setRenderedCovers((prev) => ({ ...prev, [activeIdx]: true }));
-    }
-  }, [activeIdx, renderedCovers]);
-
-  const updateArrows = useCallback(() => {
-    const sh = shelfRef.current;
-    if (!sh) return;
-    setCanScrollPrev(sh.scrollLeft >= 4);
-    setCanScrollNext(sh.scrollLeft + sh.clientWidth < sh.scrollWidth - 4);
-  }, []);
-
-  const measure = useCallback(() => {
-    const rootEl = rootRef.current;
-    const stageEl = stageRef.current;
-    if (!rootEl || !stageEl) return;
-
-    const availStageH = stageEl.clientHeight;
-    const maxFromStage = availStageH - 134;
-    const halfViewport = window.innerHeight * 0.5;
-    const computedH = Math.round(
-      Math.max(210, Math.min(470, halfViewport, maxFromStage > 180 ? maxFromStage : halfViewport))
+  const filtered = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return FANFIC_LIST.map((item, idx) => ({ item, idx })).filter(
+      ({ item, idx }) =>
+        !q ||
+        item.t.toLowerCase().includes(q) ||
+        (item.sub && item.sub.toLowerCase().includes(q)) ||
+        (item.au && item.au.toLowerCase().includes(q)) ||
+        pad2(idx + 1).includes(q)
     );
+  }, [search]);
 
-    rootEl.style.setProperty('--h', `${computedH}px`);
-    if (firstBookRef.current && firstBookRef.current.offsetHeight > 0) {
-      setBookHeightPx(firstBookRef.current.offsetHeight);
-    } else {
-      setBookHeightPx(computedH);
-    }
-  }, []);
+  const currentStory = FANFIC_LIST[selectedIdx] || FANFIC_LIST[0];
 
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const mq = window.matchMedia('(hover: hover)');
-    const onMqChange = (e: MediaQueryListEvent) => setCanHover(e.matches);
-    mq.addEventListener?.('change', onMqChange);
-    return () => mq.removeEventListener?.('change', onMqChange);
-  }, []);
-
-  useEffect(() => {
-    measure();
-    updateArrows();
-    const raf = window.requestAnimationFrame(() => {
-      measure();
-      updateArrows();
-    });
-
-    const onResize = () => {
-      measure();
-      updateArrows();
-    };
-    window.addEventListener('resize', onResize);
-    return () => {
-      window.cancelAnimationFrame(raf);
-      window.removeEventListener('resize', onResize);
-    };
-  }, [measure, updateArrows, activeStory]);
-
-  useEffect(() => {
-    if (activeStory) return;
-    const reduce =
-      typeof window !== 'undefined' &&
-      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) return;
-
-    setHov(0);
-    const t = window.setTimeout(() => {
-      setHov((prev) => (pin < 0 && prev === 0 ? -1 : prev));
-    }, 1800);
-
-    return () => window.clearTimeout(t);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeStory]);
-
-  useEffect(() => {
-    if (activeStory) return;
-
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        if (pin >= 0 || hov >= 0) {
-          e.stopPropagation();
-          setPin(-1);
-          setHov(-1);
-        }
-      }
-    };
-
-    const onDocClick = (e: MouseEvent) => {
-      if (pin < 0) return;
-      const target = e.target as HTMLElement | null;
-      if (target && !target.closest('.book, .info')) {
-        setPin(-1);
-      }
-    };
-
-    window.addEventListener('keydown', onKeyDown, true);
-    document.addEventListener('click', onDocClick);
-    return () => {
-      window.removeEventListener('keydown', onKeyDown, true);
-      document.removeEventListener('click', onDocClick);
-    };
-  }, [pin, hov, activeStory]);
-
-  useEffect(() => {
-    return () => {
-      if (toastTimerRef.current !== null) {
-        window.clearTimeout(toastTimerRef.current);
-      }
-    };
-  }, []);
-
-  const handleScrollShelf = (dir: -1 | 1) => {
-    const sh = shelfRef.current;
-    if (!sh) return;
-    sh.scrollBy({ left: dir * sh.clientWidth * 0.7, behavior: 'smooth' });
-  };
-
-  const handleOpenStory = (item: FanficItem) => {
-    if (!item.url) return;
-    if (/^https?:\/\//i.test(item.url)) {
-      window.location.href = item.url;
-      return;
-    }
-    showToast(
-      lang === 'VI' ? `Mở trang đọc: ${item.url}` : `Opening story: ${item.url}`
-    );
-    onNavigate(item.url);
-  };
-
-  const activeBook = activeIdx >= 0 ? FANFIC_LIST[activeIdx] : null;
-  const activeSpineWidth = activeBook ? getSpineWidth(activeBook.ch) : 54;
-  const coverWidth = bookHeightPx * 0.6;
-
-  const breadcrumbs = useMemo(() => {
-    const items = [
+  const breadcrumbs = useMemo(
+    () => [
       {
         label: lang === 'VI' ? 'TSDT' : 'MOONSTRIDE',
         title: lang === 'VI' ? 'Quay về trang chủ' : 'Back to Home',
@@ -269,281 +71,135 @@ export const FanficPage: React.FC<FanficPageProps> = ({
         title: lang === 'VI' ? 'Quay lại Triển lãm' : 'Back to Gallery',
         onClick: () => onNavigate('gallery'),
       },
-    ];
-
-    if (activeStory) {
-      items.push({
-        label: 'FANFIC',
-        title: lang === 'VI' ? 'Quay lại kệ sách Fanfic' : 'Back to Fanfic shelf',
-        onClick: () => onNavigate('fanfic'),
-      });
-      items.push({
-        label: activeStory.t.toUpperCase(),
-        title: activeStory.t,
-        onClick: undefined as unknown as () => void,
-      });
-    } else {
-      items.push({
+      {
         label: 'FANFIC',
         title: 'Fanfic',
-        onClick: undefined as unknown as () => void,
-      });
-    }
-    return items;
-  }, [lang, onBackHome, onNavigate, activeStory]);
-
-  const activeStoryIndex = activeStory ? FANFIC_LIST.indexOf(activeStory) : -1;
+      },
+    ],
+    [lang, onBackHome, onNavigate]
+  );
 
   return (
-    <div id="page-fanfic" ref={rootRef} className="fanfic-shelf">
-      <div className="moon" aria-hidden="true" />
-
+    <div
+      id="page-fanfic"
+      className="cyber-events-scroll relative z-20 flex h-full w-full flex-col overflow-y-auto overflow-x-hidden bg-[var(--void)] text-[var(--text-1)]"
+    >
       <SiteHeader
         breadcrumbs={breadcrumbs}
         langLabel={lang}
         onToggleLang={onToggleLang}
       />
 
-      {activeStory ? (
-        <div className="stage" style={{ padding: '24px 5vw' }}>
-          <div
-            style={{
-              maxWidth: '760px',
-              width: '100%',
-              margin: '0 auto',
-              border: '1px solid var(--line)',
-              background: 'rgba(14, 11, 28, 0.85)',
-              padding: 'clamp(20px, 4vw, 36px)',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '20px',
-            }}
-          >
-            <div
-              style={{
-                display: 'flex',
-                gap: '24px',
-                alignItems: 'center',
-                flexWrap: 'wrap',
-              }}
-            >
-              <div
-                style={{
-                  width: '120px',
-                  aspectRatio: '3 / 5',
-                  flexShrink: 0,
-                  borderRadius: '2px 5px 5px 2px',
-                  overflow: 'hidden',
-                  border: `1px solid ${activeStory.c}`,
-                }}
-              >
-                {activeStory.img ? (
-                  <img
-                    src={activeStory.img}
-                    alt={`Bìa ${activeStory.t}`}
-                    style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-                  />
-                ) : (
-                  <FallbackCoverSvg
-                    item={activeStory}
-                    index={activeStoryIndex >= 0 ? activeStoryIndex : 0}
-                  />
-                )}
-              </div>
-
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', flex: '1 1 220px' }}>
-                <span className="hud" style={{ color: activeStory.c }}>
-                  {`FANFIC // ${pad2((activeStoryIndex >= 0 ? activeStoryIndex : 0) + 1)}`}
-                </span>
-                <h1
-                  style={{
-                    margin: 0,
-                    fontFamily: '"Chakra Petch", sans-serif',
-                    fontSize: 'clamp(24px, 3.5vw, 34px)',
-                    fontWeight: 600,
-                    color: 'var(--silver)',
-                  }}
-                >
-                  {activeStory.t}
-                </h1>
-                {activeStory.sub && (
-                  <div style={{ color: 'var(--vio)', fontSize: '15px' }}>{activeStory.sub}</div>
-                )}
-                <div className="hud" style={{ marginTop: '4px' }}>
-                  {activeStory.done
-                    ? lang === 'VI'
-                      ? 'HOÀN THÀNH'
-                      : 'COMPLETED'
-                    : lang === 'VI'
-                      ? 'ĐANG VIẾT'
-                      : 'ONGOING'}{' '}
-                  · {activeStory.ch} {lang === 'VI' ? 'CHƯƠNG' : 'CHAPTERS'}
-                </div>
-                <div style={{ marginTop: '12px' }}>
-                  <button
-                    type="button"
-                    className="back"
-                    onClick={() => onNavigate('fanfic')}
-                  >
-                    {lang === 'VI' ? '← QUAY LẠI KỆ SÁCH' : '← BACK TO SHELF'}
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
+      <div className="mx-auto flex w-full max-w-[1300px] flex-1 flex-col gap-5 px-4 py-6 sm:px-8">
+        <div className="flex items-baseline justify-between border-b border-[var(--line)] pb-3">
+          <h1 className="font-['Chakra_Petch'] text-2xl font-semibold tracking-wider text-[var(--text-1)] sm:text-3xl">
+            Fanfic
+          </h1>
+          <span className="hud-mono-text text-xs text-[var(--lilac)]">
+            &gt; {filtered.length}/{FANFIC_LIST.length}{' '}
+            {lang === 'VI' ? 'TÁC PHẨM' : 'WORKS'}
+          </span>
         </div>
-      ) : (
-        <>
-          <div className="top">
-            <div>
-              <h1>Fanfic</h1>
-            </div>
-            <div className="arrows">
-              <button
-                type="button"
-                className="ar"
-                id="ff-pv"
-                disabled={!canScrollPrev}
-                onClick={() => handleScrollShelf(-1)}
-                aria-label={lang === 'VI' ? 'Cuộn trái' : 'Scroll left'}
-              >
-                ←
-              </button>
-              <button
-                type="button"
-                className="ar"
-                id="ff-nx"
-                disabled={!canScrollNext}
-                onClick={() => handleScrollShelf(1)}
-                aria-label={lang === 'VI' ? 'Cuộn phải' : 'Scroll right'}
-              >
-                →
-              </button>
-            </div>
-          </div>
 
-          <div className="stage" ref={stageRef}>
-            <div
-              className="shelf"
-              id="ff-shelf"
-              ref={shelfRef}
-              onScroll={updateArrows}
-              onMouseLeave={() => {
-                if (canHover) setHov(-1);
-              }}
-            >
-              <div className="row" id="ff-row">
-                {FANFIC_LIST.map((f, i) => {
-                  const w = getSpineWidth(f.ch);
-                  const k = HEIGHT_FACTORS[i % 5];
-                  const isAct = i === activeIdx;
-                  const dx =
-                    activeIdx < 0 || isAct
-                      ? '0px'
-                      : `${(i < activeIdx ? -1 : 1) * (coverWidth / 2 - activeSpineWidth / 2 + 8)}px`;
-                  const isRendered = Boolean(renderedCovers[i]);
-
-                  return (
-                    <button
-                      key={`${f.url}-${i}`}
-                      ref={i === 0 ? firstBookRef : undefined}
-                      type="button"
-                      className={`book${isAct ? ' act' : ''}`}
-                      data-i={i}
-                      style={
-                        {
-                          '--c': f.c,
-                          '--w': `${w}px`,
-                          '--k': k,
-                          '--dx': dx,
-                          zIndex: isAct ? 6 : 1,
-                        } as React.CSSProperties
-                      }
-                      aria-label={`${f.t} – ${f.done ? 'hoàn' : 'đang viết'}, ${f.ch} chương`}
-                      onClick={() => {
-                        setPin((prev) => (prev === i ? -1 : i));
-                      }}
-                      onFocus={() => {
-                        if (pin < 0) setHov(i);
-                      }}
-                      onMouseEnter={() => {
-                        if (canHover) setHov(i);
-                      }}
-                    >
-                      <div className="spine">
-                        <span className="tt">{f.t}</span>
-                      </div>
-                      <div className="cover">
-                        {isRendered && (
-                          <>
-                            <div className="art">
-                              {f.img ? (
-                                <img
-                                  src={f.img}
-                                  alt={`Bìa ${f.t}`}
-                                  loading="lazy"
-                                />
-                              ) : (
-                                <FallbackCoverSvg item={f} index={i} />
-                              )}
-                              <div className="hinge" />
-                            </div>
-                            <div className="pages" />
-                          </>
-                        )}
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
+        <div className="grid flex-1 min-h-0 grid-cols-1 gap-5 md:grid-cols-[340px_1fr]">
+          <section className="flex flex-col border border-[var(--line)] bg-[var(--deep)]/90">
+            <div className="border-b border-[var(--line)] p-3">
+              <input
+                type="search"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder={
+                  lang === 'VI' ? '> tìm truyện...' : '> search stories...'
+                }
+                className="w-full border-b border-[var(--line)] bg-transparent px-1 py-1.5 text-sm text-[var(--text-1)] outline-none focus:border-[var(--violet)]"
+              />
             </div>
 
-            <div className="floor" />
-
-            <div className="info" id="ff-info">
-              {activeBook ? (
-                <>
-                  <span className="n">{pad2(activeIdx + 1)}</span>
-                  <span className="t">{activeBook.t}</span>
+            <div className="flex-1 overflow-y-auto divide-y divide-[var(--line)]/40">
+              {filtered.map(({ item, idx }) => {
+                const isActive = idx === selectedIdx;
+                return (
                   <button
+                    key={idx}
                     type="button"
-                    className="go is-disabled"
-                    disabled
-                    aria-disabled="true"
-                    tabIndex={-1}
+                    onClick={() => {
+                      setSelectedIdx(idx);
+                      onNavigate(storySlugForItem(item, idx));
+                    }}
+                    className={`flex w-full items-center gap-3 px-4 py-3 text-left transition-colors ${
+                      isActive
+                        ? 'border-l-2 border-[var(--violet)] bg-[var(--violet)]/18 text-[var(--text-1)]'
+                        : 'text-[var(--text-2)] hover:bg-[var(--violet)]/10'
+                    }`}
                   >
-                    &gt; {lang === 'VI' ? 'ĐỌC TRUYỆN' : 'READ STORY'}
+                    <span className="font-['Chakra_Petch'] text-xs text-[var(--lilac)]">
+                      {pad2(idx + 1)}
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <div className="truncate font-medium">{item.t}</div>
+                      {item.sub && (
+                        <div className="truncate text-xs text-[var(--text-2)]/75">
+                          {item.sub}
+                        </div>
+                      )}
+                    </div>
+                    <span className="font-['Chakra_Petch'] text-xs text-[var(--lilac)]">
+                      {item.ch} ch
+                    </span>
                   </button>
-                  {pin >= 0 && (
-                    <button
-                      type="button"
-                      className="back"
-                      onClick={() => {
-                        setPin(-1);
-                        setHov(-1);
-                      }}
-                    >
-                      {lang === 'VI' ? 'CẤT LẠI' : 'PUT BACK'}
-                    </button>
-                  )}
-                </>
-              ) : (
-                <span className="m hud">
-                  &gt; {FANFIC_LIST.length}{' '}
-                  {lang === 'VI' ? 'fanfic trên kệ' : 'fanfics on shelf'}
-                </span>
-              )}
+                );
+              })}
             </div>
-          </div>
-        </>
-      )}
+          </section>
 
-      <div
-        id="ff-toast"
-        className="hud ff-toast"
-        style={{ opacity: toastVisible ? 1 : 0 }}
-      >
-        {toastMsg}
+          {currentStory && (
+            <section className="flex flex-col gap-6 border border-[var(--line)] bg-[var(--deep)]/90 p-5 sm:flex-row sm:items-stretch">
+              {currentStory.img && (
+                <div className="relative aspect-[3/4] w-full max-w-[280px] shrink-0 overflow-hidden border border-[var(--line)] bg-[var(--void)]">
+                  <img
+                    src={currentStory.img}
+                    alt={currentStory.t}
+                    className="h-full w-full object-cover"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              )}
+              <div className="flex flex-1 flex-col justify-center">
+                <h2 className="font-['Chakra_Petch'] text-2xl font-semibold text-[var(--text-1)] sm:text-3xl">
+                  {currentStory.t}
+                </h2>
+                {currentStory.sub && (
+                  <div className="mt-1 text-sm text-[var(--lilac)]">
+                    {currentStory.sub}
+                  </div>
+                )}
+                <dl className="my-4 grid grid-cols-[auto_1fr] gap-x-5 gap-y-2 border-y border-[var(--line)] py-3 text-sm">
+                  <dt className="text-[var(--text-2)]">
+                    {lang === 'VI' ? 'Tác giả / Dịch' : 'Author / Translator'}
+                  </dt>
+                  <dd>{currentStory.au || 'Trăng Soi Dặm Trường'}</dd>
+                  <dt className="text-[var(--text-2)]">
+                    {lang === 'VI' ? 'Số chương' : 'Chapters'}
+                  </dt>
+                  <dd>{currentStory.ch}</dd>
+                  <dt className="text-[var(--text-2)]">
+                    {lang === 'VI' ? 'Trạng thái' : 'Status'}
+                  </dt>
+                  <dd>
+                    {currentStory.done
+                      ? lang === 'VI'
+                        ? 'Đã hoàn thành'
+                        : 'Completed'
+                      : lang === 'VI'
+                      ? 'Đang tiến hành'
+                      : 'Ongoing'}
+                  </dd>
+                </dl>
+              </div>
+            </section>
+          )}
+        </div>
       </div>
     </div>
   );

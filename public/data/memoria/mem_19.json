@@ -1,0 +1,1587 @@
+{
+  "id": "mem_19",
+  "title": "Thánh Địa Sao Rơi",
+  "titleEn": "Starfall Sanctuary",
+  "stars": 5,
+  "accent": "#9d7bff",
+  "bgImage": "https://res.cloudinary.com/trangsoidamtruong/video/upload/so_0,f_webp,q_auto,w_720/v1794748318/starfall-sanctuary.webp",
+  "poster": "https://res.cloudinary.com/trangsoidamtruong/video/upload/so_0,f_webp,q_auto,w_720/v1794748318/starfall-sanctuary.webp",
+  "youtube": "",
+  "totalChapters": 8,
+  "nodes": [
+    {
+      "id": "start",
+      "title": "START",
+      "titleEn": "START",
+      "next": [
+        "ep1"
+      ],
+      "x": 75,
+      "y": 0,
+      "w": 150,
+      "h": 30,
+      "kind": "start",
+      "hasBg": false,
+      "translated": false,
+      "end": false
+    },
+    {
+      "id": "ep1",
+      "title": "Episode · 1",
+      "titleEn": "Episode · 1",
+      "next": [
+        "ep2"
+      ],
+      "x": 75,
+      "y": 58,
+      "w": 150,
+      "h": 34,
+      "hasBg": false,
+      "translated": true,
+      "end": false
+    },
+    {
+      "id": "ep2",
+      "title": "Episode · 2",
+      "titleEn": "Episode · 2",
+      "next": [
+        "ep3"
+      ],
+      "x": 75,
+      "y": 120,
+      "w": 150,
+      "h": 34,
+      "hasBg": false,
+      "translated": true,
+      "end": false
+    },
+    {
+      "id": "ep3",
+      "title": "Episode · 3",
+      "titleEn": "Episode · 3",
+      "next": [
+        "ep4"
+      ],
+      "x": 75,
+      "y": 182,
+      "w": 150,
+      "h": 34,
+      "hasBg": false,
+      "translated": true,
+      "end": false
+    },
+    {
+      "id": "ep4",
+      "title": "Episode · 4",
+      "titleEn": "Episode · 4",
+      "next": [
+        "k1"
+      ],
+      "x": 50,
+      "y": 244,
+      "w": 200,
+      "h": 60,
+      "hasBg": true,
+      "translated": true,
+      "end": false
+    },
+    {
+      "id": "k1",
+      "title": "Kindled · 1",
+      "titleEn": "Kindled · 1",
+      "next": [
+        "k2"
+      ],
+      "x": 75,
+      "y": 332,
+      "w": 150,
+      "h": 34,
+      "hasBg": false,
+      "translated": true,
+      "end": false
+    },
+    {
+      "id": "k2",
+      "title": "Kindled · 2",
+      "titleEn": "Kindled · 2",
+      "next": [
+        "k3"
+      ],
+      "x": 75,
+      "y": 394,
+      "w": 150,
+      "h": 34,
+      "hasBg": false,
+      "translated": true,
+      "end": false
+    },
+    {
+      "id": "k3",
+      "title": "Kindled · 3",
+      "titleEn": "Kindled · 3",
+      "next": [
+        "end"
+      ],
+      "x": 75,
+      "y": 456,
+      "w": 150,
+      "h": 34,
+      "hasBg": false,
+      "translated": true,
+      "end": false
+    },
+    {
+      "id": "end",
+      "title": "END",
+      "titleEn": "END",
+      "next": [],
+      "x": 75,
+      "y": 518,
+      "w": 150,
+      "h": 34,
+      "hasBg": false,
+      "translated": true,
+      "end": true
+    }
+  ],
+  "chapters": {
+    "ep1": {
+      "title": "EPISODE · 1",
+      "titleEn": "EPISODE · 1",
+      "lines": [
+        [
+          "",
+          "Ngay giữa lòng một khu công nghiệp đã bị bỏ hoang từ lâu, ánh nắng lấp lánh nhảy múa trên mặt hồ xanh trong vắt như pha lê. Những gợn sóng óng ánh lan ra, chạm nhẹ vào bờ đá vắng lặng.",
+          ""
+        ],
+        [
+          "",
+          "Tôi bước dọc theo bờ hồ, mắt không rời khỏi các chỉ số năng lượng thời gian thực hiển thị trên đồng hồ.",
+          ""
+        ],
+        [
+          "TÔI",
+          "(Mức năng lượng trong dị điểm không gian này vẫn giữ ổn định. Nhìn chung có vẻ an toàn.)",
+          ""
+        ],
+        [
+          "",
+          "[Cuộc gọi]",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Mọi thứ bên em thế nào rồi?",
+          ""
+        ],
+        [
+          "TÔI",
+          "Trông vẫn bình thường. Nếu không biết nơi đây từng là khu công nghiệp, em còn tưởng mình đang tới một nơi cho buổi dã ngoại lí tưởng cơ.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Phía anh cũng ổn. Nơi này trông giống như... một lớp học ấy.",
+          ""
+        ],
+        [
+          "",
+          "Hiệp hội từng điều tra không ít dị điểm với đủ loại môi trường và cấu trúc khác nhau. Nhưng đây là lần đầu tiên tôi nghe Xavier nói có nơi biến thành lớp học thật sự.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Không biết đến bao giờ tụi mình mới có thời gian đi chơi thật sự đây…",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Có một chỗ gần đây không mấy ai biết đến. Đợi khi những dao động ở Đường hầm Không Gian lắng xuống, anh sẽ dẫn em tới đó.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "À đúng rồi, anh vừa tìm thấy một thứ—",
+          ""
+        ],
+        [
+          "TÔI",
+          "(Lại nữa à? Chắc lại do nhiễu sóng của từ trường…)",
+          ""
+        ],
+        [
+          "TÔI",
+          "(Gần đây chúng tôi bận đến mức mấy ngày liền không gặp được nhau. Giờ đến cả một cuộc gọi cũng không thể nói trọn vẹn...)",
+          ""
+        ],
+        [
+          "",
+          "Tôi nhìn chằm chằm vào màn hình điện thoại. Cảm xúc trong lòng cũng chập chờn theo từng vạch sóng lên xuống.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Mong là những biến động này sẽ sớm biến mất...",
+          ""
+        ],
+        [
+          "TÔI",
+          "(Cuối cùng cũng xong bản báo cáo điều tra. Không biết Xavier đã quay về chưa...)",
+          ""
+        ],
+        [
+          "ĐỒNG HỒ THỢ SĂN",
+          "Bạn nhận được nhiệm vụ mới. Một dị điểm không gian vừa được phát hiện. Tọa độ đã được đồng bộ. Xin hãy lập tức xuất phát.",
+          ""
+        ],
+        [
+          "TÔI",
+          "...",
+          ""
+        ],
+        [
+          "",
+          "Văn phòng rộng lớn của Đội Alpha giờ không còn bóng người. Tất cả đều đã được điều đi xử lý tại các dị điểm khác nhau.",
+          ""
+        ],
+        [
+          "",
+          "Tôi lấy lại hơi bình tĩnh rồi quyết tâm chấp nhận nhiệm vụ. Điểm đến lần này là cầu Movere.",
+          ""
+        ],
+        [
+          "JENNA",
+          "…Có thể đây là cấp độ nguy hiểm cao nhất mà chúng ta từng gặp.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Còn dữ liệu thu thập đến giờ thì sao?",
+          ""
+        ],
+        [
+          "TÔI",
+          "(Là Xavier...)",
+          ""
+        ],
+        [
+          "",
+          "Ngoài hành lang, đội trưởng Jenna gật đầu với tôi rồi nhanh chóng bước vào thang máy.",
+          ""
+        ],
+        [
+          "",
+          "Ngay phía sau cô ấy là Xavier. Ánh mắt bình tĩnh thường ngày thoáng sáng lên khi nhìn thấy tôi.",
+          ""
+        ],
+        [
+          "",
+          "Thế mà sau khoảnh khắc ngắn ngủi đó, chúng tôi chỉ có thể lướt qua nhau.",
+          ""
+        ],
+        [
+          "",
+          "Trong những ngày bận rộn gần đây, chiếc 270HM vẫn luôn sát cánh bên tôi. Tuy nhiên, nó bắt đầu có dấu hiệu xuống sức. Tôi vẫn chưa tìm được lúc nào rảnh để bảo dưỡng cho tử tế.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Cưng đã chăm chỉ rồi, 270. Đợi những biến động bất thường này lắng xuống, chị sẽ đưa cưng đi kiểm tra kĩ càng lại.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Chỉ có mỗi chiếc mô-tô là được chăm sóc kĩ thôi sao?",
+          ""
+        ],
+        [
+          "TÔI",
+          "!",
+          ""
+        ],
+        [
+          "",
+          "Một luồng sáng trắng lóa bất chợt tràn ngập tầm mắt. Và rồi, người vừa thoáng lướt qua tôi khi nãy, bất ngờ bước ra từ vầng sáng ấy.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Con người cũng giống như phương tiện vậy. Làm việc liên tục không nghỉ thì cũng cần được “bảo dưỡng” chứ.",
+          ""
+        ],
+        [
+          "TÔI",
+          "…Xavier, từ khi nào anh bắt đầu ra vào Hiệp hội bằng cách bất thường này thế?",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Khi cần tiết kiệm thời gian.",
+          ""
+        ],
+        [
+          "",
+          "Anh vẫy vẫy tay trước mặt tôi.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Trông em cứ như đang mộng du ấy. Nghĩ gì mà ngơ ngẩn thế?",
+          ""
+        ],
+        [
+          "",
+          "Tôi cúi mắt xuống, rồi cười nhẹ, giơ tay ra đòi đập tay như thể muốn hợp tác.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Mấy hôm rồi chưa gặp. Nhớ cảm giác làm nhiệm vụ chung không, cộng sự?",
+          ""
+        ],
+        [
+          "",
+          "Tôi vừa định rút tay về thì anh nhẹ nhàng giữ lấy đầu ngón tay tôi.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Lâu rồi không gặp, cộng sự.",
+          ""
+        ],
+        [
+          "TÔI",
+          "…Cũng không lâu lắm đâu nhỉ?",
+          ""
+        ],
+        [
+          "",
+          "Tôi cố tỏ ra bình thản, nhưng các ngón tay lại vô thức siết nhẹ quanh mu bàn tay anh.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Có lẽ em đã bị thời gian che mắt khi ở một mình.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Thời gian chơi không công bằng gì cả. Sao nó chỉ biết kéo dài mãi thế? Nó không thể học cách trôi nhanh hơn dù chỉ một lần thôi à? Ai đó nên dạy nó cách sống linh hoạt hơn.",
+          ""
+        ],
+        [
+          "",
+          "Tôi buông lời nửa đùa nửa thật. Rồi anh nhẹ nhàng siết tay tôi, kéo tôi sát hơn vào lòng.",
+          ""
+        ],
+        [
+          "TÔI",
+          "...?",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Vì thời gian chưa chịu rút ngắn lại, thì mình tự làm điều đó vậy.",
+          ""
+        ],
+        [
+          "",
+          "Tôi cảm nhận được hơi ấm nơi lồng ngực anh. Hơi ấm xuyên qua lớp áo, lan ra lòng bàn tay tôi, bao bọc nó một cách dịu dàng.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Mấy ngày nay em vất vả rồi. Em mệt lắm không?",
+          ""
+        ],
+        [
+          "",
+          "Tôi lắc đầu khẽ, rồi tựa đầu vào ngực anh.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Chỉ cần nạp lại chút năng lượng thôi…",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Em cứ thoải mái, sạc bao lâu tùy thích.",
+          ""
+        ],
+        [
+          "",
+          "Tôi ép những cảm xúc đang dâng lên xuống, khẽ lùi lại và mỉm cười với anh.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Ổn rồi. Giờ em đã sạc đầy pin, sẵn sàng xử lý liền mấy dị điểm không gian một lúc luôn đấy.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Thật sao? Vậy có nghĩa là… lúc quay lại chỗ sạc em sẽ lại cạn sạch năng lượng à?",
+          ""
+        ],
+        [
+          "",
+          "Một cảm xúc thoáng lướt qua trên gương mặt Xavier. Tôi mỉm cười, giơ tay lên. Muốn xoa nhẹ mái tóc mềm mượt của anh ấy.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Em hứa từ giờ sẽ tiết kiệm năng lượng hơn.",
+          ""
+        ],
+        [
+          "",
+          "Anh ấy ngoan ngoãn nghiêng hẳn cái đầu mềm mại vào lòng bàn tay tôi. Cùng lúc đó, anh đặt một thiết bị nhỏ hình tròn vào tay còn lại của tôi.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Đây là thứ anh định kể với em sáng nay trước khi cuộc gọi bị ngắt.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Có phải từ lớp học đó không?",
+          ""
+        ],
+        [
+          "",
+          "Tôi ấn vào phần nhô lên giống công tắc ở giữa thiết bị. Một dải ngân hà lạ lẫm hiện ra dưới dạng hình chiếu ba chiều, lơ lửng giữa không trung.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Mô hình này từng được dùng để giảng dạy cho học sinh.",
+          ""
+        ],
+        [
+          "",
+          "Tôi chợt thấy nhói lên trong ngực vì cái cách anh sử dụng món đồ này một cách thuần thục như thể đã quen thuộc từ rất lâu rồi.",
+          ""
+        ],
+        [
+          "",
+          "Mỗi lần chạm vào những món đồ như thế này, trong lòng anh đang nghĩ gì nhỉ? Dù không muốn thừa nhận, tôi vẫn thấy một chút bất an. Thế giới của anh sao lại có vẻ xa vời đến thế?",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Anh định đưa cái này cho em khi về đến nhà. Nhưng tình hình bây giờ, ai biết được khi nào chúng ta mới lại gặp nhau.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Ít nhất lần này vẫn kịp gặp. Dù chỉ trong khoảng thời gian ngắn ngủi.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Mong là lần sau không cần phải chờ quá lâu để có “khoảng thời gian ngắn” này.",
+          ""
+        ]
+      ]
+    },
+    "ep2": {
+      "title": "EPISODE · 2",
+      "titleEn": "EPISODE · 2",
+      "lines": [
+        [
+          "",
+          "Tôi hoàn thành việc vô hiệu hóa nguồn năng lượng tại một dị điểm khác rồi trở về trụ sở Hiệp hội. Màn hình Đồng hồ Thợ Săn phát sáng yếu ớt hiển thị đã quá nửa đêm.",
+          ""
+        ],
+        [
+          "",
+          "Vừa định rời khỏi văn phòng thì bị cơn đói đánh úp, nó còn không để tôi kịp xuống tầng kiếm chút đồ ăn lót dạ.",
+          ""
+        ],
+        [
+          "",
+          "Tôi mở tủ đồ ăn của văn phòng khoa, chỉ thấy hai ly mì ăn liền cô đơn nằm cạnh nhau, như đang bầu bạn trong nỗi cồn cào đói bụng.",
+          ""
+        ],
+        [
+          "",
+          "Trong lúc chờ mì chín, tôi chợt nhớ đến lần Xavier đứng ở quầy tiện lợi, trước mặt là cả một núi mì ly chất chồng.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Haha... may mà Xavier không có ở đây.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Em thấy vui khi không có anh à?",
+          ""
+        ],
+        [
+          "",
+          "Tôi giật mình quay lại. Xavier đang bước về phía tôi, một chiếc chăn mỏng của văn phòng khoác hờ trên vai. Ánh mắt anh vẫn còn vương đầy cơn buồn ngủ.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Từ khi nào mà anh...?",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Anh xong nhiệm vụ sớm hơn em một chút.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Em tưởng anh về nhà rồi, nên mới thấy nhẹ lòng... vì nghĩ ít ra anh sẽ không phải nhịn đói.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Nếu anh ở lại thì “khoảng thời gian tiếp theo” của tụi mình có thể sẽ đến sớm hơn.",
+          ""
+        ],
+        [
+          "",
+          "Cảm giác như trái tim tôi đang buộc vào một chiếc khinh khí cầu lơ lửng trên không trung.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Anh ăn gì chưa?",
+          ""
+        ],
+        [
+          "",
+          "Anh khẽ lắc đầu.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Lúc anh kiểm tra tủ thì chỉ còn đúng hai ly mì. Anh mới nghĩ chắc hôm nay em cũng chẳng có thời gian ăn uống gì đâu.",
+          ""
+        ],
+        [
+          "TÔI",
+          "(Anh để lại phần cho mình...?)",
+          ""
+        ],
+        [
+          "",
+          "Tôi cầm một ly mì còn nguyên đặt vào tay anh.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Vậy mỗi người một ly nhé. Nhưng liệu có đủ năng lượng cho anh không? Mà cũng chẳng lạ gì vì nó còn chưa tính bằng một bữa ăn nhẹ.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Phần còn lại của bữa ăn mình để dành cho lần gặp tiếp theo nhé.",
+          ""
+        ],
+        [
+          "",
+          "Ánh trăng rơi nghiêng lên ban công. Dưới kia, những dải đèn neon lấp lánh kéo dài tận xa vời.",
+          ""
+        ],
+        [
+          "",
+          "Giữa bầu không khí đó, chúng tôi ngồi cạnh nhau ăn mì ly. Cứ như thể cuối cùng cũng có được một khoảnh khắc bình yên giữa lịch trình tất bật này.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Em tưởng mình đã quen với việc làm Thợ Săn rồi. Nhưng hình như... vẫn cần dừng lại thở một chút.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Em vẫn còn yêu công việc này chứ?",
+          ""
+        ],
+        [
+          "TÔI",
+          "Tất nhiên rồi. Chỉ là... em nhận ra, dù có yêu công việc đến đâu, thì đôi khi mình vẫn cần tạm rời xa nó một chút.",
+          ""
+        ],
+        [
+          "",
+          "Xavier nhìn tôi bằng ánh mắt trầm ngâm. Ánh trăng dịu dàng phủ lên tóc anh, lên từng đường nét khuôn mặt.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Nếu có thể rời bỏ tất cả, em sẽ chọn đi đâu?",
+          ""
+        ],
+        [
+          "",
+          "Tôi ngẫm nghĩ một lúc, rồi lấy ra thiết bị hình tròn anh từng đưa.",
+          ""
+        ],
+        [
+          "",
+          "Ấn vào nút nhỏ ở giữa, một dải ngân hà lạ lẫm hiện ra giữa màn đêm. Như thể thật sự đang hiện diện trên bầu trời này.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Em không chắc liệu có nơi nào mà không còn Wanderer nữa… Vì như thế đồng nghĩa với việc không cần đến những người như bọn mình.",
+          ""
+        ],
+        [
+          "",
+          "Ánh mắt Xavier dừng lại, xuyên qua lớp ánh sáng của dải ngân hà giả lập và đặt lên gương mặt tôi.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "…Nếu thật sự có một nơi như thế thì sao?",
+          ""
+        ],
+        [
+          "TÔI",
+          "Vậy thì em muốn được nghỉ ngơi ở đó. Chỉ một khoảnh khắc thôi cũng đủ rồi.",
+          ""
+        ],
+        [
+          "",
+          "Tôi quay sang nhìn anh. Ánh sáng lấp lánh từ mô hình ngân hà phản chiếu lên khuôn mặt bình yên của Xavier.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Còn anh thì sao, Xavier? Những lúc kiệt sức, anh có bao giờ muốn bỏ lại tất cả không?",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Trước khi gặp em, anh chưa từng nghĩ đến điều đó.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Chưa từng? Dù chỉ một lần thôi sao?",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Không. Một lần cũng không.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Vậy… sau khi gặp em thì sao?",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Giờ thì anh càng không muốn rời bỏ bất cứ thứ gì nữa.",
+          ""
+        ],
+        [
+          "",
+          "Cả một ngày dài chạy khắp nơi khiến cơ thể tôi rã rời. Mí mắt bắt đầu nặng trĩu, nhưng tôi vẫn cố giữ cho mình tỉnh táo. Vì tôi không muốn lãng phí chút thời gian quý giá hiếm hoi mà chúng tôi có thể ở cạnh nhau.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Nếu mệt rồi thì em cứ nghỉ đi.",
+          ""
+        ],
+        [
+          "",
+          "Tôi siết lấy tay anh. Không thể chống lại cơn buồn ngủ đang cuốn lấy mình, tôi thì thầm trong vô thức, mắt đã khép lại lúc nào không hay.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Xavier, nếu em tạm gác mọi thứ một lúc... Anh sẽ đi cùng em chứ?",
+          ""
+        ],
+        [
+          "TÔI",
+          "Để em tưởng tượng đây chỉ là một giấc mơ...",
+          ""
+        ],
+        [
+          "ĐỒNG HỒ THỢ SĂN",
+          "Bạn nhận được nhiệm vụ mới. Một dị điểm không gian vừa được phát hiện. Tọa độ đã được đồng bộ. Xin hãy lập tức xuất phát.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "...Xin lỗi. Thông báo từ Đồng hồ anh.",
+          ""
+        ],
+        [
+          "TÔI",
+          "…Em cũng vừa nhận được.",
+          ""
+        ],
+        [
+          "",
+          "Bao lâu nữa thì chuỗi ngày này mới kết thúc? Cứ mãi xa nhau như thế... hiếm hoi lắm mới có lúc được ở bên nhau.",
+          ""
+        ],
+        [
+          "",
+          "Tôi lên lại chiếc mô-tô của mình, cố gắng giữ giọng nói tươi tỉnh hơn một chút.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Thôi thì nhìn theo hướng tích cực vậy. Dù ta không thể đến được nơi không có Wanderer, thì ít nhất những biến động trong Đường hầm Không Gian cũng sẽ biến mất một ngày nào đó.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Vẫn còn bao nhiêu điều em muốn làm nữa mà. Phải ghé thử nhà hàng mới mở, xem mấy bộ phim vừa ra rạp, rồi cả khu trò chơi có mấy chỗ mới nữa…",
+          ""
+        ],
+        [
+          "",
+          "Xavier nhẹ nhàng đội mũ bảo hiểm lên đầu tôi rồi cẩn thận cài quai nón.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Nếu chỉ là một khoảng thời gian ngắn thôi thì cũng không khó đến thế đâu.",
+          ""
+        ],
+        [
+          "TÔI",
+          "?",
+          ""
+        ],
+        [
+          "",
+          "Tôi ngơ ngác ngẩng lên nhìn anh. Nhưng anh đã kéo kính che mặt của tôi xuống.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Giữ an toàn nhé.",
+          ""
+        ]
+      ]
+    },
+    "ep3": {
+      "title": "EPISODE · 3",
+      "titleEn": "EPISODE · 3",
+      "lines": [
+        [
+          "",
+          "Hầu hết các dị điểm không gian đều không gây hại. Tuy nhiên vẫn thường xuất hiện những mối nguy ẩn sâu bên trong.",
+          ""
+        ],
+        [
+          "TÔI",
+          "(Không ngờ lại có một con Wanderer mạnh đến vậy ẩn nấp ở đây...May mà mình không tới trễ.)",
+          ""
+        ],
+        [
+          "",
+          "Sau trận chiến, tôi tựa lưng vào xe máy.",
+          ""
+        ],
+        [
+          "",
+          "Toàn thân mệt rã rời, chỉ muốn nằm xuống ngay tại chỗ. Thậm chí đến sức để khởi động động cơ cũng không còn nữa.",
+          ""
+        ],
+        [
+          "ĐỒNG HỒ THỢ SĂN",
+          "Cộng sự của bạn, Xavier đang cần sự trợ giúp. Bạn có chấp nhận yêu cầu này không?",
+          ""
+        ],
+        [
+          "TÔI",
+          "!",
+          ""
+        ],
+        [
+          "",
+          "Hệ thống chỉ hiển thị tọa độ mà Xavier gửi đến. Không có bất kỳ thông tin chi tiết nào về tình hình hiện tại.",
+          ""
+        ],
+        [
+          "TÔI",
+          "(Chẳng lẽ anh gặp chuyện gì nghiêm trọng?)",
+          ""
+        ],
+        [
+          "",
+          "Tôi ép mình giữ vững tập trung, lập tức lao đến tọa độ được gửi.",
+          ""
+        ],
+        [
+          "",
+          "Tọa độ dẫn tới một đường hầm nằm ở rìa thành phố. Từ xa, tôi nhìn thấy Xavier đang đứng tựa vào lối vào hầm, tay khoanh trước ngực.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Em đến nhanh thật đấy. Bên em ổn cả chứ?",
+          ""
+        ],
+        [
+          "TÔI",
+          "Em đã xử lý xong nguồn năng lượng biến dị rồi. Còn anh thì sao? Có rắc rối gì à?",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Ừ. Và anh cần cộng sự của mình giúp một tay.",
+          ""
+        ],
+        [
+          "",
+          "Anh nhẹ nhàng nắm lấy tay tôi, rồi dẫn tôi bước vào đường hầm ấy.",
+          ""
+        ],
+        [
+          "",
+          "Xavier triệu hồi một quả cầu ánh sáng, khiến không gian tối đen trước mặt dần được chiếu rọi. Anh đi đằng trước, tay vẫn nắm lấy tôi không buông.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Anh còn nhớ lần chúng ta từng đi qua một đường hầm giống thế này trong khu cấm săn không?",
+          ""
+        ],
+        [
+          "TÔI",
+          "Khi đó em chưa từng nghĩ rằng cộng sự bình thường như chúng ta lại trở thành...",
+          ""
+        ],
+        [
+          "",
+          "Xavier quay đầu lại. Quầng sáng lơ lửng chiếu lên gương mặt anh, ánh sáng ấy làm tôi nhìn rõ cả màu mắt trong veo ấy.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Em thật sự không hề nghĩ đến?",
+          ""
+        ],
+        [
+          "TÔI",
+          "Còn anh đã biết từ lúc đó rồi sao?",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Thường thì người ta cần có một điều ước trước, rồi mới bắt đầu nghĩ cách biến nó thành sự thật.",
+          ""
+        ],
+        [
+          "",
+          "Tôi mất một lúc mới hiểu hết ý nghĩa trong lời anh nói. Nhưng rồi ánh sáng bất ngờ trở nên rực rỡ hơn.",
+          ""
+        ],
+        [
+          "",
+          "Chúng tôi đến cuối đường hầm. Khung cảnh trước mắt khiến tôi không khỏi mở to mắt kinh ngạc.",
+          ""
+        ],
+        [
+          "",
+          "Một thảo nguyên bạt ngàn trải dài đến tận chân trời. Trên bầu trời đêm, một hành tinh khổng lồ hiện lên rõ mồn một.",
+          ""
+        ],
+        [
+          "",
+          "Những vệt sao băng xẹt qua, những dải tinh vân rực rỡ mở ra ở phía xa. Vũ trụ chầm chậm hé lộ, như đang nở rộ ngay trước mắt tôi.",
+          ""
+        ],
+        [
+          "",
+          "Choáng ngợp, tôi quay sang nhìn Xavier. Vô số ánh sao như đang rơi vào trong đôi mắt ấy.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Xavier… anh gọi em đến không phải vì có rắc rối gì nghiêm trọng cả.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Chẳng được ngắm cảnh thế này cùng em mới là vấn đề nghiêm trọng.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Đây là dị điểm không gian cuối cùng được ghi nhận.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Và anh muốn nhiệm vụ cuối cùng của mình là cùng em thực hiện nó.",
+          ""
+        ],
+        [
+          "",
+          "Anh nắm lấy tay tôi, cùng bước vào cánh đồng tràn ngập sắc xanh ngút ngàn. Trên biển hoa rực rỡ, những đốm sáng lấp lánh như đom đóm chầm chậm bay về phía chúng tôi.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Đây là dị điểm không gian đẹp nhất mà em từng đặt chân tới...",
+          ""
+        ],
+        [
+          "",
+          "Tôi nhéo nhẹ má anh.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "...Au.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Đây không phải mơ sao?",
+          ""
+        ],
+        [
+          "XAVIER",
+          "...",
+          ""
+        ],
+        [
+          "",
+          "Anh nhéo má tôi để đáp lại.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Em kiểm tra mơ hay thật bằng cách này à?",
+          ""
+        ],
+        [
+          "TÔI",
+          "Ah, có cảm giác thật. Được rồi em chắc chắn không phải mình đang nằm mơ.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Nhưng mức năng lượng ở đây rất yếu... Muốn tìm được nguồn dị điểm chắc sẽ mất kha khá thời gian.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Nơi này rộng thật. Nếu đi quá xa, có khi phải dùng mấy hành tinh kia làm la bàn mất.",
+          ""
+        ],
+        [
+          "",
+          "Nhìn theo hướng anh chỉ là hành tinh khổng lồ lơ lửng trên bầu trời xa thẳm. Gương mặt Xavier lúc ấy như chìm vào khoảng không gian nào đó...",
+          ""
+        ],
+        [
+          "TÔI",
+          "...Xavier, anh là người chủ động đến điều tra không gian này, đúng không?",
+          ""
+        ],
+        [
+          "XAVIER",
+          "...",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Ừ.",
+          ""
+        ],
+        [
+          "",
+          "Chúng tôi vốn được giao nhiệm vụ phá hủy dị điểm không gian này. Vậy mà lúc này đây, Xavier chỉ lặng lẽ đứng dưới bầu trời đầy sao ấy, giữa biển hoa dịu dàng trôi dưới chân anh...",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Em có thích nơi này không, Amber?",
+          ""
+        ],
+        [
+          "",
+          "Anh chỉ hỏi về “nơi này” thôi. Nhưng tôi lại có cảm giác anh đang nhắc về một điều gì đó xa xăm hơn, giống như một biển sao ở nơi không với tới được.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Có chứ.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Nguồn năng lượng đó… chờ một lát nữa rồi tính. Em chỉ muốn ở lại đây với anh một lúc thôi.",
+          ""
+        ],
+        [
+          "",
+          "Như thể nghe thấy lời tôi nói, một vì sao băng bất chợt rẽ ngang bầu trời đêm.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Đây không phải lần đầu tụi mình cùng ngắm sao băng… nhỉ?",
+          ""
+        ],
+        [
+          "",
+          "Xavier bỗng khựng lại. Ánh sáng trong mắt anh vụt tắt một thoáng, rồi anh cúi đầu lặng đi.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "...",
+          ""
+        ],
+        [
+          "TÔI",
+          "Anh quên rồi sao? Hôm sinh nhật anh, tụi mình đã ngồi xem mưa sao băng ở quảng trường, ngay bên đài phun nước nữa đấy.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Làm sao anh quên được?",
+          ""
+        ],
+        [
+          "",
+          "Anh nhìn tôi, và một lần nữa, sự ấm áp dịu dàng lại trở về trong ánh mắt anh.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Em có muốn biết sao băng rơi xuống chỗ nào không?",
+          ""
+        ],
+        [
+          "TÔI",
+          "Mình có đuổi kịp chúng không?",
+          ""
+        ],
+        [
+          "",
+          "Tôi chưa kịp nghe câu trả lời thì bàn tay anh lại lần nữa nắm lấy tay tôi.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Em chẳng phải đã bắt được một ngôi sao rồi còn gì?",
+          ""
+        ],
+        [
+          "",
+          "Khi cả hai tiến về phía trước, từng vệt sao băng tiếp tục xẹt qua bầu trời, nối đuôi nhau rơi về phía bên kia hành tinh.",
+          ""
+        ],
+        [
+          "",
+          "Ánh sáng dịu mềm trên bãi cỏ lay động theo từng bước chân của chúng tôi. Từng gợn sáng lấp lánh lan ra, như thể cả mặt đất cũng đang cổ vũ chúng tôi đuổi theo những vì sao xa.",
+          ""
+        ],
+        [
+          "",
+          "Thế nhưng giữa vũ trụ rộng lớn vô biên, dù có là kỳ quan rực rỡ đến đâu cũng không thể so sánh được với khoảnh khắc này — khi cả hai cùng nắm tay sánh bước bên nhau.",
+          ""
+        ],
+        [
+          "",
+          "Lần theo dấu vết sao băng, chúng tôi đến một triền dốc thoai thoải.",
+          ""
+        ],
+        [
+          "",
+          "Bất chợt, đồng hồ của cả hai cùng phát tín hiệu.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Chắc nguồn năng lượng đang ẩn trong đám cỏ này.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Anh tìm thấy rồi...",
+          ""
+        ],
+        [
+          "",
+          "Xavier vén lớp cỏ cao ngang đầu gối sang một bên. Một thoáng ngạc nhiên hiện trên gương mặt anh, tôi lập tức nhìn theo hướng anh đang dõi mắt.",
+          ""
+        ],
+        [
+          "",
+          "Một bông hoa nhỏ mang sắc tím xanh lặng lẽ nằm giữa thảm cỏ. Từ nó tỏa ra một luồng năng lượng kỳ lạ.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Chỉ là… một bông hoa thôi mà...",
+          ""
+        ],
+        [
+          "",
+          "Tôi cúi xuống, đưa tay chạm tới. Thế nhưng khi đầu ngón tay chỉ còn cách cánh hoa vài phân, tôi lại khựng lại.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Là hoa oải hương đấy.",
+          ""
+        ],
+        [
+          "",
+          "Anh ngồi xuống cạnh tôi, cả hai cùng lặng người nhìn bông hoa nhỏ ấy như thể thế giới xung quanh đang dừng lại chỉ còn lại khoảnh khắc này.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Khi chúng ta loại bỏ nguồn năng lượng này… nhiệm vụ cũng sẽ kết thúc.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Những bông hoa này giống như vật chứa năng lượng. Một khi năng lượng tan biến, mục đích của chúng cũng sẽ hoàn thành.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Nhưng đây là dị điểm không gian cuối cùng rồi...",
+          ""
+        ],
+        [
+          "",
+          "Xavier đưa tay qua bên kia bông hoa, tìm lấy bàn tay tôi và siết nhẹ.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Vậy thì… mình để lại thứ gì đó ở đây đi.",
+          ""
+        ],
+        [
+          "",
+          "Đúng lúc ấy, những đốm sáng huyền diệu bất ngờ xuất hiện, lặng lẽ bay về phía chúng tôi như những con đom đóm giữa trời đêm.",
+          ""
+        ],
+        [
+          "",
+          "Anh khẽ động tay, và luồng sáng ấy như bị cuốn theo chuyển động. Từng vệt lấp lánh bay lên không trung, rồi chuyển hướng tựa như một đàn chim đang ngoảnh đầu theo bàn tay anh dẫn lối.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Lúc này trong đầu em đang nghĩ gì thế?",
+          ""
+        ],
+        [
+          "",
+          "Tôi nhìn vào bông hoa nhỏ dưới chân. Hình ảnh của nó chầm chậm hiện lên trong tâm trí.",
+          ""
+        ],
+        [
+          "",
+          "Ngay trước mắt, những đốm sáng quanh tôi bỗng tụ lại thành hình dáng một bông hoa. Nó tỏa sáng rực rỡ, lơ lửng giữa không trung như đang thở cùng nhịp với đất trời.",
+          ""
+        ],
+        [
+          "TÔI",
+          "...!",
+          ""
+        ],
+        [
+          "",
+          "Tôi đứng dậy, vươn tay khẽ chạm vào. Chỉ trong thoáng chốc, đóa hoa tan thành hàng ngàn tia sáng, lại hóa về thành vô vàn đốm nhỏ trôi nổi.",
+          ""
+        ],
+        [
+          "",
+          "Xavier giơ tay lên. Anh gom những hạt sáng vào lòng bàn tay, rồi nhẹ nhàng đặt chúng lên vai tôi.",
+          ""
+        ],
+        [
+          "",
+          "Từng tia sáng trượt xuống, rồi tan dần. Thế nhưng bằng một cách kỳ diệu nào đó, bộ đồng phục Thợ Săn mà cả hai đang mặc chậm rãi biến đổi thành lễ phục trắng trang nhã.",
+          ""
+        ],
+        [
+          "",
+          "Một cơn gió dịu nhẹ thổi qua, làm tà váy tôi bồng bềnh đung đưa như nhịp tim rung động trong tôi.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Anh có thể mượn Evol của em thêm một lần nữa không?",
+          ""
+        ],
+        [
+          "",
+          "Tôi đặt tay vào lòng bàn tay anh, cả hai cùng cộng hưởng.",
+          ""
+        ],
+        [
+          "",
+          "Sự cộng hưởng khiến những đốm sáng quanh tôi dồn tụ lại phía trước, rồi hóa thành hình một vầng trăng khuyết khổng lồ đang lơ lửng phía trên cánh đồng xanh mướt.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Một chiếc thuyền mặt trăng...!",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Chẳng phải những ngôi sao luôn muốn nghỉ chân trên mặt trăng hay sao?",
+          ""
+        ],
+        [
+          "",
+          "Anh bật cười khẽ. Ánh trăng dịu dàng phản chiếu trong mắt anh, khiến ánh nhìn ấy càng trở nên rực rỡ.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Thuyền trưởng đã sẵn sàng ra khơi cùng ngôi sao của mình chưa?",
+          ""
+        ],
+        [
+          "",
+          "Anh nắm lấy tay tôi, và cả hai cùng ngồi lên vầng trăng ấy.",
+          ""
+        ],
+        [
+          "",
+          "Bàn chân tôi rời khỏi mặt đất. Vầng trăng chầm chậm nâng bổng chúng tôi lên cao, cho đến khi khung cảnh phía dưới chỉ còn là một khoảng xanh nhỏ như phong bì chứa ký ức.",
+          ""
+        ],
+        [
+          "",
+          "Mặt trăng lặng lẽ trôi giữa trời đêm. Chúng tôi trở thành những hành khách vô định trên bề mặt của nó.",
+          ""
+        ]
+      ]
+    },
+    "ep4": {
+      "title": "EPISODE · 4",
+      "titleEn": "EPISODE · 4",
+      "lines": [
+        [
+          "TÔI",
+          "Anh nghĩ dòng sông đầy sao này sẽ đưa tụi mình đến đâu?",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Có lẽ nó sẽ đưa chúng ta đến tận rìa sâu thẳm nhất của không gian.",
+          ""
+        ]
+      ]
+    },
+    "k1": {
+      "title": "KINDLED · 1",
+      "titleEn": "KINDLED · 1",
+      "lines": [
+        [
+          "TÔI",
+          "Xavier, cộng hưởng với em lần nữa đi.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Quả cầu này sẽ ở lại nơi đây. Như một vật kỷ niệm, dành riêng cho hai hành khách của thuyền mặt trăng này.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Vậy thì anh có thể để lại kỷ vật của riêng mình cho chuyến hành trình này không?",
+          ""
+        ]
+      ]
+    },
+    "k2": {
+      "title": "KINDLED · 2",
+      "titleEn": "KINDLED · 2",
+      "lines": [
+        [
+          "TÔI",
+          "Anh muốn ghi dấu lại theo cách nào?",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Anh muốn có mặt trăng, cùng dòng sông sao kia… chứng kiến khoảnh khắc này cùng tụi mình.",
+          ""
+        ]
+      ]
+    },
+    "k3": {
+      "title": "KINDLED · 3",
+      "titleEn": "KINDLED · 3",
+      "lines": [
+        [
+          "XAVIER",
+          "Quả là một chuyến đi tuyệt vời, thưa tiểu thư. Xin hãy bước xuống cẩn thận.",
+          ""
+        ],
+        [
+          "TÔI",
+          "...!",
+          ""
+        ],
+        [
+          "TÔI",
+          "Xavier... Hãy để em được ở bên anh, trong mọi hành trình mà anh sẽ bước tiếp sau này.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Dù chặng đường phía trước có đưa chúng ta tới đâu… Anh vẫn sẽ luôn ở bên em.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Chúng tan biến rồi...",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Ừ.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Những bông hoa ấy đang trở về nơi chúng thuộc về.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Không sao cả. Anh sẽ không rời xa em đâu.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Em à, giữa vũ trụ bao la này, có một người đã để lại dấu trong anh. Dấu vết ấy vĩnh viễn không thể xóa mờ.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Vậy nên... liệu em có muốn ở lại bên anh cho đến tận cùng của thời gian không?",
+          ""
+        ],
+        [
+          "TÔI",
+          "Xavier, từ giờ trở đi… Dù anh có đi đến đâu, cũng sẽ không còn là hành trình đơn lẻ nữa.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Hãy để các vì sao làm chứng cho chúng ta. Lời nguyện thề sẽ trường tồn như chính vũ trụ này.",
+          ""
+        ]
+      ]
+    },
+    "end": {
+      "title": "END",
+      "titleEn": "END",
+      "lines": [
+        [
+          "",
+          "Sau khi năng lượng của oải hương Wavyleaf Sea được trung hòa, dị điểm không gian cuối cùng cũng tan biến.",
+          ""
+        ],
+        [
+          "",
+          "Giờ đây, những dao động trong Đường Hầm Không Gian Sâu đã hoàn toàn lắng xuống. Toàn bộ các Thợ Săn từng tham gia xử lý các dị điểm đều được nghỉ phép đặc biệt.",
+          ""
+        ],
+        [
+          "",
+          "[Tin nhắn]",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Mấy ngày nay bận rộn quá, chẳng kịp chăm mấy chậu cây ngoài ban công. Sáng nay anh nhìn thấy chúng héo hết rồi...",
+          ""
+        ],
+        [
+          "XAVIER",
+          "(Nhãn dán)",
+          ""
+        ],
+        [
+          "TÔI",
+          "Mình còn cứu được chứ? Em sẽ giúp anh chăm lại.",
+          ""
+        ],
+        [
+          "",
+          "Tôi bước lên tầng trên, giúp Xavier “cấp cứu khẩn” cho mấy chậu cây và hoa của anh ấy.",
+          ""
+        ],
+        [
+          "",
+          "Nắng sớm len qua khung cửa, tỏa một lớp ánh sáng dịu nhẹ lên tất cả.",
+          ""
+        ],
+        [
+          "",
+          "Tôi vừa tưới nước, vừa cúi người xới tơi đất, tranh thủ duỗi vai cho đỡ mỏi.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Em còn mệt không? Có muốn nghỉ một chút không?",
+          ""
+        ],
+        [
+          "TÔI",
+          "Không, em thấy tuyệt lắm. Đã bao lâu rồi chúng ta chưa có một buổi sáng yên bình thế này nhỉ?",
+          ""
+        ],
+        [
+          "TÔI",
+          "Anh dậy sớm hơn em tưởng đấy. Cứ nghĩ hôm nay anh sẽ ngủ nướng một chút cơ.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Anh cũng định vậy. Nhưng sau khoảng thời gian bận rộn, anh mới thấy thời gian rảnh quý giá thế nào.",
+          ""
+        ],
+        [
+          "",
+          "Cả hai nhìn nhau, mỉm cười nhẹ. Rồi lại tiếp tục quay về với mấy chậu cây cần chăm.",
+          ""
+        ],
+        [
+          "",
+          "Khi mặt trời bắt đầu hửng nắng đủ để khiến chúng tôi hơi đổ mồ hôi thì công việc cũng vừa xong xuôi.",
+          ""
+        ],
+        [
+          "",
+          "Tôi quay sang nhìn Xavier đang tập trung tưới cây. Tấm lưng anh quay về phía tôi, chiếc áo len trắng dưới nắng trông mềm mại như thể được dệt từ mây.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Sao thế?",
+          ""
+        ],
+        [
+          "TÔI",
+          "Lưng anh được nắng sưởi ấm… Nhìn như bánh mì nướng ấy.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Nhưng mới có một mặt thôi. Đến lúc lật lại rồi.",
+          ""
+        ],
+        [
+          "",
+          "Trên ban công, anh nhẹ nhàng dắt tôi ngồi xuống. Một làn gió thoảng qua mang theo mùi hương hoa dịu nhẹ, hòa cùng hương thơm mát lành quen thuộc từ anh.",
+          ""
+        ],
+        [
+          "",
+          "Tôi cảm nhận nhiệt độ trong người đang dần tăng lên… Nhưng không rõ là do nắng, hay do cánh tay anh đang chạm vào tôi từ bên cạnh.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Giờ thì bên này cũng ấm rồi...",
+          ""
+        ],
+        [
+          "",
+          "Cảm giác anh hơi nghiêng người. Khi quay sang, tôi đã thấy Xavier nghiêng đầu tựa vào mình. Trông anh như đang định dựa sát hơn.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Xavier, anh buồn ngủ à? Nếu không đi sớm, mình sẽ trễ giờ mở cửa của Bảo tàng Khảo cổ Vũ trụ đó.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Mình đi vào ngày mai được không?",
+          ""
+        ],
+        [
+          "TÔI",
+          "Anh vẫn còn mệt sao?",
+          ""
+        ],
+        [
+          "",
+          "Anh ngẩng đầu nhìn tôi rồi gật nhẹ.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Còn một chút.",
+          ""
+        ],
+        [
+          "",
+          "Tôi đưa tay lên, dịu dàng xoa nhẹ mái tóc anh.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Vậy thì bảo tàng để hôm khác cũng được. Đợi đến khi anh nghỉ ngơi đủ đã.",
+          ""
+        ],
+        [
+          "",
+          "Vừa định đứng dậy, tôi đã bị anh kéo nhẹ trở lại. Cánh tay anh siết không mạnh nhưng đủ chắc chắn.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Cách này... là cách nghỉ ngơi hiệu quả nhất rồi.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Chỉ vậy thôi sao? Em tưởng anh muốn em đưa đi ngắm cảnh đẹp cơ mà?",
+          ""
+        ],
+        [
+          "XAVIER",
+          "“Chỉ vậy thôi” là sao chứ?",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Những điều đơn giản như thế này, mới là những khoảnh khắc đáng quý nhất.",
+          ""
+        ],
+        [
+          "",
+          "Ánh mắt anh hướng thẳng về phía tôi. Trong đôi mắt cảm xúc dâng lên như sóng nước dịu dàng.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Chỉ cần cùng nhau sống trọn những khoảnh khắc giản dị như vậy, anh sẽ trở thành dấu ấn không thể thay thế nổi trong cuộc đời em.",
+          ""
+        ]
+      ]
+    }
+  }
+}

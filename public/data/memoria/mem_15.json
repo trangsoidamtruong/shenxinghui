@@ -1,0 +1,2352 @@
+{
+  "id": "mem_15",
+  "title": "Ý Hoa Ban Phước",
+  "titleEn": "Floral Blessing",
+  "stars": 5,
+  "accent": "#9d7bff",
+  "bgImage": "https://res.cloudinary.com/trangsoidamtruong/video/upload/so_0,f_webp,q_auto,w_720/v1794748267/floral-blessing.webp",
+  "poster": "https://res.cloudinary.com/trangsoidamtruong/video/upload/so_0,f_webp,q_auto,w_720/v1794748267/floral-blessing.webp",
+  "youtube": "",
+  "totalChapters": 8,
+  "nodes": [
+    {
+      "id": "start",
+      "title": "START",
+      "titleEn": "START",
+      "next": [
+        "ep1"
+      ],
+      "x": 75,
+      "y": 0,
+      "w": 150,
+      "h": 30,
+      "kind": "start",
+      "hasBg": false,
+      "translated": false,
+      "end": false
+    },
+    {
+      "id": "ep1",
+      "title": "Episode · 1",
+      "titleEn": "Episode · 1",
+      "next": [
+        "ep2"
+      ],
+      "x": 75,
+      "y": 58,
+      "w": 150,
+      "h": 34,
+      "hasBg": false,
+      "translated": true,
+      "end": false
+    },
+    {
+      "id": "ep2",
+      "title": "Episode · 2",
+      "titleEn": "Episode · 2",
+      "next": [
+        "ep3"
+      ],
+      "x": 75,
+      "y": 120,
+      "w": 150,
+      "h": 34,
+      "hasBg": false,
+      "translated": true,
+      "end": false
+    },
+    {
+      "id": "ep3",
+      "title": "Episode · 3",
+      "titleEn": "Episode · 3",
+      "next": [
+        "ep4"
+      ],
+      "x": 75,
+      "y": 182,
+      "w": 150,
+      "h": 34,
+      "hasBg": false,
+      "translated": true,
+      "end": false
+    },
+    {
+      "id": "ep4",
+      "title": "Episode · 4",
+      "titleEn": "Episode · 4",
+      "next": [
+        "k1"
+      ],
+      "x": 50,
+      "y": 244,
+      "w": 200,
+      "h": 60,
+      "hasBg": true,
+      "translated": true,
+      "end": false
+    },
+    {
+      "id": "k1",
+      "title": "Kindled · 1",
+      "titleEn": "Kindled · 1",
+      "next": [
+        "k2"
+      ],
+      "x": 75,
+      "y": 332,
+      "w": 150,
+      "h": 34,
+      "hasBg": false,
+      "translated": true,
+      "end": false
+    },
+    {
+      "id": "k2",
+      "title": "Kindled · 2",
+      "titleEn": "Kindled · 2",
+      "next": [
+        "k3"
+      ],
+      "x": 75,
+      "y": 394,
+      "w": 150,
+      "h": 34,
+      "hasBg": false,
+      "translated": true,
+      "end": false
+    },
+    {
+      "id": "k3",
+      "title": "Kindled · 3",
+      "titleEn": "Kindled · 3",
+      "next": [
+        "end"
+      ],
+      "x": 75,
+      "y": 456,
+      "w": 150,
+      "h": 34,
+      "hasBg": false,
+      "translated": true,
+      "end": false
+    },
+    {
+      "id": "end",
+      "title": "END",
+      "titleEn": "END",
+      "next": [],
+      "x": 75,
+      "y": 518,
+      "w": 150,
+      "h": 34,
+      "hasBg": false,
+      "translated": true,
+      "end": true
+    }
+  ],
+  "chapters": {
+    "ep1": {
+      "title": "EPISODE · 1",
+      "titleEn": "EPISODE · 1",
+      "lines": [
+        [
+          "CHỦ TIỆM",
+          "Bên này, nhìn bên này đi các quý ông quý bà! Vòng tay, vòng cổ, tượng gỗ, tượng đá,... thứ gì cũng có!",
+          ""
+        ],
+        [
+          "",
+          "Tại khu chợ đồ cổ náo nhiệt, tràn ngập những món hàng lạ mắt và rực rỡ sắc màu.",
+          ""
+        ],
+        [
+          "",
+          "Vài ngày trước, tôi và Thẩm Tinh Hồi nhận được nhiệm vụ mới. Chúng tôi phải điều tra một mảnh vỡ tâm hạch, sau khi phát hiện ra nguồn năng lượng bất thường từ khu chợ này.",
+          ""
+        ],
+        [
+          "",
+          "Cả buổi sáng, hai đứa lục tung mọi ngóc ngách, cuối cùng cũng lần ra manh mối tại gian hàng này.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Dấu vết năng lượng chắc chỉ ở đâu quanh đây thôi...",
+          ""
+        ],
+        [
+          "",
+          "Tôi đặt viên đá trong tay xuống, rồi nhận viên khác từ tay anh.",
+          ""
+        ],
+        [
+          "CHỦ TIỆM",
+          "Mắt tinh đấy, cậu trai trẻ. Miếng ngọc đó là hàng xịn nhất chỗ tôi đấy!",
+          ""
+        ],
+        [
+          "",
+          "Tôi cầm viên đá anh đưa, cố tìm dấu vết năng lượng, nhưng chẳng thấy gì. Tôi lắc đầu khẽ.",
+          ""
+        ],
+        [
+          "CHỦ TIỆM",
+          "Không ưng à? Nãy giờ xem tới gần tám trăm món rồi đó!",
+          ""
+        ],
+        [
+          "",
+          "Thẩm Tinh Hồi liếc nhẹ về phía ông ta. Chỉ một ánh nhìn thôi cũng đủ khiến người bán hàng câm nín. Tôi và anh tiếp tục lướt qua những món đồ.",
+          ""
+        ],
+        [
+          "CHỦ TIỆM",
+          "Nếu vẫn chưa chọn được, để tôi gợi ý cho một món đặc biệt.",
+          ""
+        ],
+        [
+          "CHỦ TIỆM",
+          "Đây là báu vật chỗ tôi. Nó từng là một phần của chiếc mặt nạ cổ từ thời hưng thịnh xa xưa. Mà không phải mặt nạ nào cũng được như thế đâu nha, nó từng thuộc về Nữ Thần Hoa đó!",
+          ""
+        ],
+        [
+          "CHỦ TIỆM",
+          "Nếu thật sự thích thì cứ—Ô!",
+          ""
+        ],
+        [
+          "",
+          "Dưới ánh đèn vàng dịu, viên đá trong tay ông ta khẽ phát sáng.",
+          ""
+        ],
+        [
+          "",
+          "Anh nhận lấy viên ngọc, rồi nhẹ nhàng đưa cho tôi.",
+          ""
+        ],
+        [
+          "",
+          "Viên ngọc khẽ run lên trong lòng bàn tay tôi. Nó phát sáng lấp lánh, như thể dòng năng lượng bên trong đang sắp bùng nổ.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Thẩm Tinh Hồi, em nghĩ chính là viên này!",
+          ""
+        ],
+        [
+          "",
+          "Vừa dứt lời, một luồng ánh sáng trắng chói lòa chợt bùng lên, nuốt trọn hai đứa tôi.",
+          ""
+        ],
+        [
+          "",
+          "Tôi nhắm mắt lại theo phản xạ, cảm thấy cả người chao đảo. Nhưng anh phản ứng kịp đỡ lấy tôi, kéo tôi sát vào vòng tay anh.",
+          ""
+        ],
+        [
+          "",
+          "Mọi âm thanh tan biến. Trong phút chốc tĩnh lặng ấy, tôi nghe thấy nhịp tim của chính mình.",
+          ""
+        ],
+        [
+          "ĐẠI NƯƠNG",
+          "Năm, sáu...",
+          ""
+        ],
+        [
+          "ĐẠI NƯƠNG",
+          "Nha đầu ấy thực sự bỏ chạy rồi. Giờ phải làm sao đây? Không đủ bảy Nữ Thần Hoa thì chết chắc!",
+          ""
+        ],
+        [
+          "",
+          "Thế giới như xoay vòng. Một lúc sau, tôi dần nghe tiếng người nói rì rầm trở lại.",
+          ""
+        ],
+        [
+          "",
+          "Mở mắt ra, tôi thấy mình đang nằm trong một góc hẻm hẹp, nền lát gạch xanh rêu. Trước mặt là một hàng kiệu cổ kiểu xưa xếp ngay ngắn.",
+          ""
+        ],
+        [
+          "TÔI",
+          "(Đây là đâu thế này…)",
+          ""
+        ],
+        [
+          "",
+          "Tôi không tin nổi vào mắt mình. Những ngôi nhà hai bên mang đậm dáng vẻ kiến trúc cổ xưa, người qua lại đều mặc trang phục truyền thống.",
+          ""
+        ],
+        [
+          "TÔI",
+          "(Mình đang mơ à? Hay đang đứng giữa phim trường nào đó?)",
+          ""
+        ],
+        [
+          "",
+          "Tôi bật dậy, vội vàng đảo mắt tìm kiếm bóng dáng quen thuộc.",
+          ""
+        ],
+        [
+          "TÔI",
+          "(Có lẽ anh cũng bị cuốn đến đây… Anh đã giữ lấy mình lúc đó mà.)",
+          ""
+        ],
+        [
+          "ĐẠI NƯƠNG",
+          "Dung mạo xinh xắn thế này, theo ta đi. Con sẽ trở thành Nữ Thần Hoa.",
+          ""
+        ],
+        [
+          "",
+          "Bất chợt, một người phụ nữ trung niên xuất hiện ngay bên cạnh tôi. Trên tay bà ta là một chiếc nhẫn ngọc bích lấp lánh. Bà ấy nắm lấy tay tôi.",
+          ""
+        ],
+        [
+          "ĐẠI NƯƠNG",
+          "Chúng ta đang thiếu một người, đến đây.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Nữ Thần… Hoa?",
+          ""
+        ],
+        [
+          "",
+          "Tôi vẫn còn chưa kịp hiểu chuyện gì đang xảy ra thì bà ấy đã đẩy tôi vào trong một chiếc kiệu. Tôi chưa kịp phản kháng thì nó đã được nhấc bổng lên, đưa tôi đi đâu đó.",
+          ""
+        ],
+        [
+          "ĐẠI NƯƠNG",
+          "Hằng năm, vào giai đoạn Yến Xuân Đại Điển, bảy Nữ Thần Hoa sẽ được chọn để tham gia nghi lễ đặc biệt.",
+          ""
+        ],
+        [
+          "ĐẠI NƯƠNG",
+          "Là một sự kiện vô cùng long trọng. Chắc con cũng từng nghe qua nó rồi.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Cái gì cơ…",
+          ""
+        ],
+        [
+          "",
+          "Chiếc kiệu nghiêng ngả theo từng bước chân người khiêng. Người phụ nữ kia vẫn kề bên, miệng không ngừng kể cho tôi nghe về vai trò của Nữ Thần Hoa.",
+          ""
+        ],
+        [
+          "",
+          "Thì ra, nơi chúng tôi sắp đến là phủ của một thương gia giàu có. Những cô gái được tuyển chọn sẽ sống tại đó, học tập và rèn luyện để hoàn thành nghi lễ sắp tới.",
+          ""
+        ],
+        [
+          "",
+          "Tôi khẽ vén rèm, vừa lắng nghe bà ấy nói, vừa quan sát cảnh vật bên ngoài. Mọi thứ đều xa lạ đến mức tôi bắt đầu tin rằng... mình thực sự không còn ở thành phố Lâm Không nữa.",
+          ""
+        ],
+        [
+          "",
+          "Chủ tiệm khi nãy từng nói viên ngọc ấy từng thuộc về chiếc mặt nạ của Nữ Thần Hoa. Chẳng lẽ nó có liên quan đến nghi lễ lần này?",
+          ""
+        ],
+        [
+          "",
+          "Dù thế nào, Yến Xuân Đại Điển có lẽ là manh mối duy nhất mà tôi có. Tôi nhất định phải tìm hiểu.",
+          ""
+        ],
+        [
+          "",
+          "Và nếu nghi lễ này thực sự long trọng như bà ấy nói... biết đâu Thẩm Tinh Hồi cũng sẽ nghe đến tên nó.",
+          ""
+        ],
+        [
+          "",
+          "Biết đâu... nhờ đó tôi có thể tìm thấy anh...",
+          ""
+        ],
+        [
+          "NỮ THẦN THỦY TIÊN",
+          "Vì cớ gì mà Công Tử còn chưa đến? Chúng ta đã chờ lâu lắm rồi…",
+          ""
+        ],
+        [
+          "NỮ THẦN MẪU ĐƠN",
+          "Ta tưởng hôm nay người dạy chữ là tiên sinh. Công Tử gì chứ?",
+          ""
+        ],
+        [
+          "NỮ THẦN THỦY TIÊN",
+          "Tiên sinh kia đã rời quê, để lại một vị Công Tử trẻ tuổi quản lý mọi việc.",
+          ""
+        ],
+        [
+          "NỮ THẦN THỦY TIÊN",
+          "Nghe đâu người ấy dung mạo tuấn tú, cử chỉ phong nhã, thư pháp xuất thần. Chính người sẽ là tiên sinh hướng dẫn chúng ta.",
+          ""
+        ],
+        [
+          "",
+          "Trong sân lớn của phủ, hành lang được chạm trổ tinh xảo nối liền bốn phía. Giữa sân là ao sen đang độ nở hoa, khẽ rung rinh dưới làn gió nhẹ.",
+          ""
+        ],
+        [
+          "",
+          "Tôi đứng nơi chính sảnh, cùng sáu cô gái khác khoác lên mình trang phục của Nữ Thần Hoa, lặng lẽ chờ đợi điều sắp xảy đến.",
+          ""
+        ],
+        [
+          "TÔI",
+          "(Nếu chúng tôi là Nữ Thần Hoa, vậy thì những chiếc mặt nạ ắt hẳn cũng phải ở quanh đây...)",
+          ""
+        ],
+        [
+          "TÔI",
+          "(Và giữa đám đông như thế này, e rằng cũng chẳng ai để ý nếu thiếu mất một người. Có lẽ mình nên tranh thủ lúc này...)",
+          ""
+        ],
+        [
+          "",
+          "Tôi nhẹ bước lùi lại. Nhìn thấy thị vệ đang mải trò chuyện, tôi lập tức men theo hành lang, rón rén rời khỏi nhóm.",
+          ""
+        ],
+        [
+          "LÃO NHÂN",
+          "Công Tử, người đã hứa sẽ dạy các vị Hoa Thần buổi thư pháp đầu tiên mà...",
+          ""
+        ],
+        [
+          "???",
+          "Thưa lão bá, nhưng ta có việc gấp...",
+          ""
+        ],
+        [
+          "",
+          "Một giọng nói quen thuộc khiến bước chân tôi khựng lại.",
+          ""
+        ],
+        [
+          "TÔI",
+          "(Lẽ nào là... anh ấy?)",
+          ""
+        ],
+        [
+          "",
+          "Tôi quay người lại, bắt gặp một bóng dáng đang bước vào hành lang.",
+          ""
+        ],
+        [
+          "TÔI",
+          "(Là Thẩm Tinh Hồi?! Em biết mà, thể nào anh cũng bị cuốn đến đây!)",
+          ""
+        ],
+        [
+          "",
+          "Ánh mắt anh chạm vào tôi. Cả hai sững lại trong khoảnh khắc ngắn ngủi ấy.",
+          ""
+        ],
+        [
+          "LÃO NHÂN",
+          "Giai nhân thì nên sánh đôi cùng quân tử. Dẫu có tương tư ai, cũng chớ để tâm can vướng bận ngày đêm…",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Thật ra… ta đổi ý rồi. Lời lão bá rất đúng.",
+          ""
+        ],
+        [
+          "",
+          "Anh bước lên trước, khẽ nghiêng người để tôi có thể lặng lẽ quay lại chính sảnh mà không bị phát hiện.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Lúc này đây, chẳng có điều gì quan trọng hơn Yến Xuân Đại Điển.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Ta phải ở lại đây chuyên tâm dạy các vị cô nương học thư pháp.",
+          ""
+        ]
+      ]
+    },
+    "ep2": {
+      "title": "EPISODE · 2",
+      "titleEn": "EPISODE · 2",
+      "lines": [
+        [
+          "",
+          "Trước khi kịp gọi tên anh, tôi đã bị đưa vào thư phòng, nơi đào tạo của các Nữ Thần Hoa cùng với những cô gái khác.",
+          ""
+        ],
+        [
+          "",
+          "Buổi học thư pháp đầu tiên của chúng tôi lại do Thẩm Tinh Hồi phụ trách.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Mỗi nét bút đều phải mang sinh khí. Không nên quá ngay ngắn, cũng không nên quá cứng cỏi… như vậy sẽ trở nên rỗng tuếch.",
+          ""
+        ],
+        [
+          "",
+          "Ánh nắng đổ nghiêng qua khung cửa sổ, rọi xuống mặt bàn, phủ lên giấy một màu vàng óng.",
+          ""
+        ],
+        [
+          "",
+          "Anh nhẹ nhàng đặt bàn tay ấm áp lên tay tôi. Khuôn mặt anh chỉ cách tôi vài phân. Tôi khẽ nghiêng người, chợt thấy mình quá gần anh đến mức lúng túng.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Đây là phong cách dạy thường ngày của anh hả?",
+          ""
+        ],
+        [
+          "",
+          "Anh nghiêng đầu, vạt áo khẽ chạm vào thái dương tôi. Giọng nói thấp trầm vang lên bên tai.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Nói cho đúng thì… nơi này, chỉ có duy nhất cô nương là môn sinh của ta.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Cứ thả lỏng.",
+          ""
+        ],
+        [
+          "TÔI",
+          "À… ừm...",
+          ""
+        ],
+        [
+          "",
+          "Tôi dần buông lỏng tay cầm bút, cảm giác căng thẳng trong lòng cũng dịu đi phần nào.",
+          ""
+        ],
+        [
+          "",
+          "Anh cầm tay tôi, dẫn dắt từng nét bút, viết thêm vài chữ lên giấy: \"Giải ngọ cùng tản bộ.\" (Đi dạo sau bữa trưa)",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Đừng vội xoay đầu bút, cứ thuận theo tự nhiên.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Giữ vững cổ tay, để bút đi theo ý. Cảm nhận từng đường nét...",
+          ""
+        ],
+        [
+          "",
+          "Anh khoanh tròn chữ “giải ngọ”, tôi nhíu mày khó hiểu.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Chú tâm mà xem.",
+          ""
+        ],
+        [
+          "",
+          "Anh đưa tay nhẹ nhàng vén một lọn tóc bên tai tôi. Tay kia vẫn cầm bút, anh viết thêm một hàng chữ nhỏ bên mép giấy: \"Nướng thịt!\"",
+          ""
+        ],
+        [
+          "",
+          "Tôi phì cười, ngẩng đầu nhìn anh.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Công tử dạy chữ... thật sự rất đặc sắc nha.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Nếu có điều gì chưa rõ, cứ hỏi ta bất cứ lúc nào.",
+          ""
+        ],
+        [
+          "",
+          "Khi mọi người còn đang bận rộn sau bữa trưa, tôi tranh thủ bước theo Thẩm Tinh Hồi rời khỏi nhà ăn.",
+          ""
+        ],
+        [
+          "",
+          "Phủ đệ rộng lớn vô cùng. Chúng tôi đi dọc theo một lối nhỏ quanh co, uốn lượn giữa khu vườn rợp bóng hoa lá.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Sao anh lại có mặt ở đây vậy? Với cả… sao tự nhiên lại thành Công Tử của phủ này luôn rồi?",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Chủ phủ bệnh nặng, lại không có con cái nối dõi.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Ông ấy vốn là một bậc thầy thư pháp. Muốn tìm người có phong cách khiến ông ấy động tâm, để truyền thừa và nhận làm con nuôi...",
+          ""
+        ],
+        [
+          "TÔI",
+          "Nghĩa là… nhờ tài viết thư pháp của anh mà được nhận vào hả?",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Ừm. Anh còn nghe nói các Nữ Thần Hoa sẽ ghé qua phủ. Nếu trở thành Công Tử ở đây, việc tìm thấy em sẽ dễ hơn đôi chút.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Có điều, anh không ngờ lại gặp em ngay giữa sân phủ.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Còn em thì nghĩ kiểu gì anh cũng để ý đến lễ hội đang được chuẩn bị rình rang mà. Vậy tức là hai ta cùng hướng về một việc rồi nhỉ?",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Nếu vậy thì… em nghĩ chúng ta có cùng ý tưởng cho bước tiếp theo không?",
+          ""
+        ],
+        [
+          "TÔI",
+          "Viên đá cuối cùng em chạm phải có chứa năng lượng của tâm hạch. Chắc là vì thế mà tụi mình mới bị cuốn tới đây.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Nếu mảnh vỡ tâm hạch đã đưa tụi mình đến được chỗ này… thì có thể cũng sẽ đưa tụi mình trở về Lâm Không.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Anh nghe nói, những chiếc mặt nạ của bảy Nữ Thần Hoa đều thực sự tồn tại. Xem ra… vị chủ tiệm nọ chẳng hề nói dối.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Sức mạnh của tâm hạch… vẫn còn nằm trong viên ngọc ấy.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Tạm thời cứ ở lại đây đã. Đợi thời cơ đến, chúng ta sẽ đi tìm mảnh—",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Ưm?!",
+          ""
+        ],
+        [
+          "",
+          "Tôi đưa tay bịt miệng anh, đẩy anh nép vào góc tường. Đầu tôi hơi nghiêng, lắng nghe âm thanh mơ hồ vọng lại từ ngoài kia.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Suỵt. Có người tới.",
+          ""
+        ],
+        [
+          "",
+          "Chỉ đến khi tiếng bước chân xa dần, bầu không khí căng thẳng mới dịu đi. Tôi lúc này mới nhận ra mình đang ghì Thẩm Tinh Hồi sát vào tường, liền vội buông anh ra.",
+          ""
+        ],
+        [
+          "",
+          "Thẩm Tinh Hồi kéo tay tôi xuống, động tác chậm rãi đầy dịu dàng.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Em thấy cần phải trốn à? Hay là Công Tử phủ lớn thì không được trò chuyện với Nữ Thần Hoa?",
+          ""
+        ],
+        [
+          "TÔI",
+          "Sẽ kì lắm nếu bị bắt gặp…",
+          ""
+        ],
+        [
+          "TÔI",
+          "Với lại, em nghe một trong những người chủ trì nghi lễ lần này chính là chủ phủ mà.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Anh là người tổ chức, lại còn là Công Tử ở đây. Nếu bị hiểu lầm là thiên vị thì phiền lắm đó.",
+          ""
+        ],
+        [
+          "",
+          "Anh đặt tay lên lưng tôi, ngay phần eo. Cử chỉ khiến tôi bất giác đứng thẳng người lại.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Nhưng em luôn có một vị trí đặc biệt trong lòng anh.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Thẩm Tinh Hồi, anh—",
+          ""
+        ],
+        [
+          "",
+          "Đúng lúc đó, hai nha hoàn từ góc hành lang rẽ qua. Tôi cứng đờ người, tay vẫn còn ôm lấy Thẩm Tinh Hồi.",
+          ""
+        ],
+        [
+          "",
+          "Hai người họ cúi đầu, im lặng bước ngang qua, giả như không nhìn thấy gì.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Xem ra ai cũng biết rồi. Giờ thì anh có thể thiên vị một cách đường đường chính chính chưa?",
+          ""
+        ],
+        [
+          "",
+          "Anh buông tôi ra, khoanh tay trước ngực rồi nghiêng người tựa vào tường, khóe môi cong cong đầy ý trêu chọc.",
+          ""
+        ]
+      ]
+    },
+    "ep3": {
+      "title": "EPISODE · 3",
+      "titleEn": "EPISODE · 3",
+      "lines": [
+        [
+          "",
+          "Ba ngày trôi qua. Thẩm Tinh Hồi và tôi đã tìm hiểu được kha khá thông tin về những chiếc mặt nạ của Nữ Thần Hoa.",
+          ""
+        ],
+        [
+          "",
+          "Xem ra, Yến Xuân Đại Điển năm nay do hai gia tộc đứng ra tổ chức.",
+          ""
+        ],
+        [
+          "",
+          "Nhưng vì ngày diễn ra lễ hội vẫn còn xa, nhà họ Trần là gia tộc phụ trách mặt nạ vẫn chưa chọn ra thợ chế tác. Thế nên giờ tụi tôi chỉ có thể... chờ họ dài cổ.",
+          ""
+        ],
+        [
+          "",
+          "Các buổi học thì ngày càng dày đặc. Từ tờ mờ sáng đến tận hoàng hôn.",
+          ""
+        ],
+        [
+          "",
+          "Tôi mệt lả người, còn Thẩm Tinh Hồi vẫn ở cạnh tôi suốt, kể cả trong lớp.",
+          ""
+        ],
+        [
+          "LÃO SƯ",
+          "Hôm nay, chúng ta sẽ luận về quy trình lựa chọn Nữ Thần Hoa.",
+          ""
+        ],
+        [
+          "LÃO SƯ",
+          "Một Nữ Thần Hoa tài giỏi thì phải tinh thông thư pháp, khéo làm điểm tâm hoa, và biểu diễn được vũ khúc Hoa Thần...",
+          ""
+        ],
+        [
+          "",
+          "Trong thư phòng, ông lão tóc bạc trắng vẫn giảng bài say sưa. Tay cầm cuộn trục, cả người nhịp lên xuống theo từng câu chữ.",
+          ""
+        ],
+        [
+          "",
+          "Mà nửa lớp thì đã ngủ gật.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Thẩm Tinh Hồi...",
+          ""
+        ],
+        [
+          "",
+          "Tôi liếc nhìn về phía ông lão rồi quay sang thì thầm với Thẩm Tinh Hồi cũng đang gật lên xuống.",
+          ""
+        ],
+        [
+          "",
+          "Anh khẽ giật mình.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Cuối cùng cũng tỉnh rồi!",
+          ""
+        ],
+        [
+          "",
+          "Đầu anh lại gục xuống, khiến cây bút lướt một vệt mực dài ngoằn ngoèo lên giấy.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Này… dậy đi.",
+          ""
+        ],
+        [
+          "LÃO SƯ",
+          "Yến Xuân Đại Điển là dịp mừng sinh thần của muôn loài hoa. Cũng là thời khắc đẹp nhất để ngắm tiết xuân thanh sắc lộng…",
+          ""
+        ],
+        [
+          "LÃO SƯ",
+          "Năm ngoái, lễ hội quả thật—",
+          ""
+        ],
+        [
+          "",
+          "Rầm.",
+          ""
+        ],
+        [
+          "",
+          "Tiếng động bất ngờ khiến cả lớp tỉnh hẳn. Ai nấy đều quay đầu nhìn về nơi phát ra âm thanh.",
+          ""
+        ],
+        [
+          "",
+          "Thẩm Tinh Hồi choàng tỉnh, nhìn tay mình giờ đã trống trơn chẳng biết cây bút rơi đâu.",
+          ""
+        ],
+        [
+          "LÃO SƯ",
+          "Khụ… quả thật vô cùng… long trọng!",
+          ""
+        ],
+        [
+          "",
+          "Ánh mắt thầy đảo một vòng, rồi dừng ở phía Thẩm Tinh Hồi. Nhưng anh lúc đó đang cúi xuống nhặt bút nên không thấy gì cả.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Em có nghĩ giọng của thầy rất thích hợp để ru ngủ không?",
+          ""
+        ],
+        [
+          "",
+          "Anh lấy quyển sách che đầu như một cái khiên rồi lại gục xuống bàn, mắt nhắm tịt.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Làm sao mà nghe nổi chứ…",
+          ""
+        ],
+        [
+          "LÃO SƯ",
+          "Khụ, khụ! Khụ, khụ!",
+          ""
+        ],
+        [
+          "LÃO SƯ",
+          "Công tử đã đích thân đến lớp, lão rất lấy làm vinh hạnh. Nhưng nếu chẳng thể chuyên tâm… xin đừng quấy rầy người khác.",
+          ""
+        ],
+        [
+          "",
+          "Cả lớp nén cười. Vài tiếng khúc khích khẽ vang lên.",
+          ""
+        ],
+        [
+          "",
+          "Lão sư gõ gõ mặt bàn, ra hiệu trật tự trở lại.",
+          ""
+        ],
+        [
+          "LÃO SƯ",
+          "Được rồi, được rồi… chúng ta tiếp tục.",
+          ""
+        ],
+        [
+          "",
+          "Dù lúc nào trông cũng buồn ngủ, Thẩm Tinh Hồi vẫn đều đặn đến thư phòng mỗi ngày.",
+          ""
+        ],
+        [
+          "",
+          "Thế nhưng có một hôm nọ, anh ấy lại không hề ngủ gật giữa buổi.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Hôm nay anh có làm gì khác không?",
+          ""
+        ],
+        [
+          "",
+          "Tôi chọc nhẹ vào khuỷu tay anh. Thẩm Tinh Hồi dừng tay viết loằng ngoằng rồi đưa tôi tờ giấy.",
+          ""
+        ],
+        [
+          "",
+          "Trên đó chi chít toàn những hình vẽ nhỏ.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Em không thấy chúng trông giống em à?",
+          ""
+        ],
+        [
+          "TÔI",
+          "Mấy cái này… đều là em hả?!",
+          ""
+        ],
+        [
+          "",
+          "Dưới ánh mắt chờ mong của anh, tôi bất giác thấy có chút mềm lòng. Tôi cẩn thận ngắm nghía từng nét vẽ.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Ý em là... anh nói đúng thật. Có mũi, có mắt, cả tóc nữa… nhìn qua là biết em rồi.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Thật không? Sao anh lại thấy em đang miễn cưỡng khen nhỉ…",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Anh thấy cũng giống lắm rồi, nhưng chắc phải nghiên cứu thêm mới được.",
+          ""
+        ],
+        [
+          "",
+          "Anh nhíu mày, cầm bút lên tiếp tục hí hoáy vẽ.",
+          ""
+        ],
+        [
+          "",
+          "Sau một thời gian ở trong phủ, tôi dần quen với cuộc sống nơi đây.",
+          ""
+        ],
+        [
+          "",
+          "Tôi và Thẩm Tinh Hồi gần như dính lấy nhau suốt ngày. Chúng tôi cùng nhau đến thư phòng, cùng tìm thông tin về mặt nạ Nữ Thần Hoa.",
+          ""
+        ],
+        [
+          "",
+          "Sau bao lần dò hỏi về viên ngọc, cuối cùng tôi cũng nghe được một tin đầu mối. Nhà họ Trần từng có tiến triển trong việc chế tác mặt nạ.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Tính luôn hôm nay thì đã năm ngày anh ấy chưa về rồi...",
+          ""
+        ],
+        [
+          "",
+          "Nhà họ Trần cách phủ đệ này khá xa, mà tôi thì đâu thể tự tiện rời phủ khi vẫn là một trong bảy Nữ Thần Hoa. Thế nên đành để Thẩm Tinh Hồi đi một mình.",
+          ""
+        ],
+        [
+          "TÔI",
+          "(Giờ mà có điện thoại nhắn tin thì tốt biết mấy. Nhưng máy thì hết pin từ đời nào rồi…)",
+          ""
+        ],
+        [
+          "TÔI",
+          "(Anh nói sẽ về sau bốn ngày. Mà hôm nay đã là ngày thứ năm rồi…)",
+          ""
+        ],
+        [
+          "",
+          "Trăng đã lên cao, vườn phủ mát rượi. Tôi ngồi xuống bãi cỏ, ngẩng đầu nhìn bầu trời sao, lòng mang nỗi bất an khôn nguôi.",
+          ""
+        ],
+        [
+          "",
+          "Hầu như chẳng còn tâm trạng thưởng thức những bông hoa đang toả hương thơm ngát đằng kia.",
+          ""
+        ],
+        [
+          "",
+          "Tuy nhiên, khi nghe tiếng bước chân nọ, tôi lập tức ngồi thẳng dậy.",
+          ""
+        ],
+        [
+          "",
+          "Khoảng vườn này thường không mấy ai lui tới, Chỉ có Thẩm Tinh Hồi và tôi thường xuyên hẹn ghé qua đây vài lần.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Anh tìm em mãi mới thấy.",
+          ""
+        ],
+        [
+          "",
+          "Tôi nhận ra ngay giọng nói ấy. Vui mừng khôn xiết, tôi ngoảnh lại.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Thẩm Tinh Hồi? Cuối cùng anh cũng về rồi.",
+          ""
+        ],
+        [
+          "",
+          "Tôi dịch người sang bên, nhường chỗ trống cho anh.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Anh đi hẳn năm ngày. Em sắp phải đích thân đi tìm anh rồi đấy.",
+          ""
+        ],
+        [
+          "",
+          "Anh xoa đầu tôi, ánh mắt có chút mệt mỏi.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Có vài việc bất ngờ xảy ra. Ban đầu anh định đi đường thủy, nhưng nghĩ chắc em lo lắm nên quay về bằng ngựa cho nhanh.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Chuyện gì xảy ra thế?",
+          ""
+        ],
+        [
+          "",
+          "Tôi nắm lấy cánh tay anh rồi kiểm tra chúng với nỗi lo lắng dâng trào.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Anh có bị thương không?",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Không sao cả.",
+          ""
+        ],
+        [
+          "",
+          "Thẩm Tinh Hồi nắm tay tôi trấn an.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Mấy người thợ làm mặt nạ cho Nữ Thần Hoa vẫn đang tìm cảm hứng. Họ vẫn chưa quay lại.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Anh nghĩ viên ngọc có thể nằm ở nhà họ Trần nên đã lẻn vào tìm.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Anh tìm thấy một viên. Giống hệt viên ngọc trước đó chúng ta bắt gặp.",
+          ""
+        ],
+        [
+          "",
+          "Anh thoáng ngừng một chút.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Nhưng anh không lấy nó. Đường đường là nam tử, không thể tùy tiện trộm đồ người khác.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Hơn nữa, Yến Xuân Đại Điển này là sự kiện lớn của họ. Mất một viên ngọc lúc này, sẽ làm rối tung mọi công sức chuẩn bị.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Em cũng nghĩ vậy. Nếu chúng ta lấy được mảnh tâm hạch rồi rời đi ngay, thì số lượng Nữ Thần Hoa sẽ thiếu mất một người. Buổi lễ cũng sẽ...",
+          ""
+        ],
+        [
+          "",
+          "Chúng tôi nhìn nhau, chẳng cần nói thêm gì cũng hiểu đối phương nghĩ gì.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Ít nhất thì tụi mình cũng xác nhận được viên ngọc có tồn tại. Lễ hội cũng sắp tới rồi, hay là tụi mình cứ tham gia luôn?",
+          ""
+        ],
+        [
+          "TÔI",
+          "Dạo này không có anh ở đây, em rảnh quá nên đi dạo lòng vòng trong thành.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Không khí lễ hội sôi nổi lắm. Người dân ai cũng háo hức, có đủ thứ để xem.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Anh còn nhớ ông lão phong độ bán hoa hồng không?",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Dĩ nhiên là nhớ.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Em thấy hoa của ông ấy lại được bày bán, nên đã mua một bó. Rồi còn thử làm cả món điểm tâm hoa nữa.",
+          ""
+        ],
+        [
+          "",
+          "Tôi cầm chiếc hộp đặt bên cạnh lên.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Anh vừa về mà chưa ăn gì đúng không? Muốn thử chút không? Em làm theo đúng công thức của đầu bếp trong phủ đấy.",
+          ""
+        ],
+        [
+          "",
+          "Anh mở hộp ra, nếm thử một miếng bánh rồi khẽ gật gù.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Ngon thật.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Mà bữa tối nay em ăn hơi no. Vẫn chưa ăn thử cái bánh nào.",
+          ""
+        ],
+        [
+          "",
+          "Anh dừng lại ngay khi định cắn miếng bánh tiếp theo, rồi chậm rãi đưa nó lên môi tôi.",
+          ""
+        ],
+        [
+          "",
+          "Tôi hơi ngần ngại, nhưng bàn tay anh vẫn không hề dịch chuyển. Thế là tôi cắn một miếng.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Sao nó chua thế?!",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Chua à? Chẳng lẽ bánh giống nhau mà vị lại khác nhau sao?",
+          ""
+        ],
+        [
+          "",
+          "Anh ngồi thẳng lại trên thảm cỏ, tay đặt nhẹ sau lưng tôi. Hơi thở ấm áp phảng phất sau gáy.",
+          ""
+        ],
+        [
+          "",
+          "Ánh mắt anh dừng lại nơi môi tôi, không rời đi một giây nào.",
+          ""
+        ],
+        [
+          "",
+          "Tim tôi đập trật một nhịp vì biểu cảm ấy. Một lúc sau tôi mới mở miệng:",
+          ""
+        ],
+        [
+          "TÔI",
+          "Có lẽ là vì—",
+          ""
+        ],
+        [
+          "",
+          "Bất chợt, Thẩm Tinh Hồi nghiêng người tới và đặt lên môi tôi một nụ hôn. Đến khi rời đi, anh mỉm cười dịu dàng như thể đang dỗ dành ánh mắt vẫn còn bối rối của tôi.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Ừm, em nói đúng… có hơi chua thật. Anh nếm ra rồi.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Nếu em không thích thì cứ đưa anh.",
+          ""
+        ],
+        [
+          "",
+          "Tay tôi còn đang lơ lửng trên không thì nhận ra mặt mình bắt đầu nóng lên. Tôi chớp mắt mấy cái để bình tĩnh lại.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Anh làm em nhớ tới con mèo hoang dưới chung cư nhà mình. Lúc đói nó cũng ăn ngấu nghiến hệt như anh bây giờ.",
+          ""
+        ],
+        [
+          "",
+          "Thẩm Tinh Hồi bật cười khúc khích, cúi đầu tiếp tục ăn nốt miếng bánh còn lại.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Tụi mình đã ở đây mấy ngày rồi. Không biết con mèo đó có đang bị bỏ đói không nữa.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Không sao đâu. Bác bảo vệ sẽ cho nó ăn thôi.",
+          ""
+        ],
+        [
+          "",
+          "Gió đêm lướt nhẹ qua khu vườn. Tôi ngước nhìn lên bầu trời thẫm màu. Thẩm Tinh Hồi cũng ngẩng đầu nhìn theo tôi.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Em nhớ nhà à?",
+          ""
+        ],
+        [
+          "TÔI",
+          "Lâu lắm rồi em mới rời Lâm Không lâu như vậy.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Dù nơi đây có đẹp biết mấy, lạ lẫm đến đâu, ở lâu cũng thấy mình không thật sự thuộc về nó.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Sao em lại nghĩ vậy?",
+          ""
+        ],
+        [
+          "TÔI",
+          "Không đúng sao? Ai chẳng cảm thấy an toàn hơn khi ở nơi mình thân thuộc.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Còn anh thì sao? Có bao giờ thấy nhớ nhà không?",
+          ""
+        ],
+        [
+          "",
+          "Thẩm Tinh Hồi không đáp ngay.",
+          ""
+        ],
+        [
+          "",
+          "Trăng đêm nay bị mây dày che phủ, chỉ còn ánh sáng mờ nhạt như làn khói mỏng trên nền trời xám tro.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Mỗi khi thấy nhớ nhà, anh cảm giác nó thật xa cách.",
+          ""
+        ],
+        [
+          "TÔI",
+          "(Thẩm Tinh Hồi…)",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Nhưng với anh, cảm giác thuộc về không chỉ gói gọn trong một nơi chốn.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Mà là khi bên cạnh anh vẫn còn em.",
+          ""
+        ],
+        [
+          "",
+          "Ánh mắt chúng tôi chạm nhau, và tôi thấy một tia sáng vụt lên trong mắt Thẩm Tinh Hồi. Trong đáy mắt ấy, tôi gần như nhìn thấy bóng hình của chính mình.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Giờ anh nói mới để ý… em chợt nhận ra một điều.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Điều gì vậy?",
+          ""
+        ],
+        [
+          "TÔI",
+          "Mặc dù việc tìm mảnh tâm hạch giờ vẫn mù mịt, nhưng em lại không thấy sợ.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Có lẽ cái gọi là “cảm giác thuộc về” của em cũng giống như của anh.",
+          ""
+        ],
+        [
+          "",
+          "Đôi mắt anh ánh lên chút ngạc nhiên, rồi dần dịu xuống. Đôi mắt ấy có hơi đỏ, chắc vì dạo gần đây mệt mỏi quá độ. Cả cái chớp mắt cũng trở nên chậm rãi.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Vậy thì... anh thấy vui lắm.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Anh hơi mệt rồi. Có thể nằm nghỉ một lát được không?",
+          ""
+        ],
+        [
+          "",
+          "Chưa kịp gật đầu, anh đã nhẹ nhàng gối đầu lên đùi tôi. Nhịp thở anh trầm lại, như thể chỉ cần một chốc thôi cũng đủ tìm được chút yên bình.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Không phải “hơi mệt” đâu… nhìn anh kiệt sức thật sự rồi.",
+          ""
+        ],
+        [
+          "",
+          "Tôi lướt nhẹ những ngón tay xoa trán cho anh.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Hay là về phòng nằm trên giường đi?",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Không sao, cứ như thế này đi. Ổn mà...",
+          ""
+        ]
+      ]
+    },
+    "ep4": {
+      "title": "EPISODE · 4",
+      "titleEn": "EPISODE · 4",
+      "lines": [
+        [
+          "",
+          "Thời gian ở nơi này trôi qua thật nhanh.",
+          ""
+        ],
+        [
+          "",
+          "Chớp mắt một cái, Yến Xuân Đại Điển đã đến. Khắp các con phố giăng kín đèn lồng, hoa nở rực rỡ như thể mùa xuân đang sống lại lần nữa.",
+          ""
+        ],
+        [
+          "THỊ NỮ",
+          "Sứ giả vừa mang đến những thứ này. Cái này là dành cho Tiểu Thư.",
+          ""
+        ],
+        [
+          "",
+          "Trên bàn đặt bảy chiếc hộp gỗ điêu khắc tinh xảo, bên trong mỗi hộp là một chiếc mặt nạ trang trí lộng lẫy. Thị nữ đưa tôi chiếc gần nhất.",
+          ""
+        ],
+        [
+          "",
+          "Tôi mở nắp hộp. Nhưng trên mặt nạ lại chẳng có viên đá quý nào cả.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Tôi có thể xem mấy chiếc mặt nạ còn lại không? Tôi tò mò muốn biết thiết kế của chúng.",
+          ""
+        ],
+        [
+          "THỊ NỮ",
+          "Tất nhiên ạ. Công Tử dặn dò nô tì phải giao mặt nạ của Người trước. Nô tì còn chưa gặp các Hoa Thần khác nữa.",
+          ""
+        ],
+        [
+          "",
+          "Cô ấy mở tất cả các hộp ra.",
+          ""
+        ],
+        [
+          "",
+          "Mỗi chiếc mặt nạ đều có kiểu dáng riêng biệt, không cái nào giống cái nào. Nhưng điểm chung là chẳng có viên ngọc nào được chạm trổ.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Tôi cứ nghĩ mấy mặt nạ này sẽ được nạm đá quý.",
+          ""
+        ],
+        [
+          "THỊ NỮ",
+          "Ý của Tiểu Thư là gì ạ? Thật lòng mà nói… nô tì cũng không rõ người ta làm mấy mặt nạ này thế nào nữa.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Không sao đâu. Tôi thấy chúng vẫn rất đẹp.",
+          ""
+        ],
+        [
+          "",
+          "Tôi cúi đầu che giấu sự nghi hoặc. Trán hơi nhíu lại.",
+          ""
+        ],
+        [
+          "",
+          "Nếu viên ngọc không gắn trên mặt nạ, thì còn có thể ở đâu?",
+          ""
+        ],
+        [
+          "TÔI",
+          "Cô mang những cái này đến cho các Hoa Thần khác đi nhé. Chắc họ cũng thay đồ xong rồi.",
+          ""
+        ],
+        [
+          "",
+          "Tôi vừa khoác lên chiếc áo choàng thì có tiếng gõ cửa dồn dập vang lên.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Là anh.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Thẩm Tinh Hồi? Em đang định đi tìm anh.",
+          ""
+        ],
+        [
+          "",
+          "Tiếng bước chân và lời thì thầm râm ran vọng từ cuối hành lang lại gần.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Vậy để anh vào trước đã.",
+          ""
+        ],
+        [
+          "",
+          "Anh đẩy tôi vào trong phòng theo nhịp gấp rút.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Thẩm Tinh Hồi, viên ngọc không có trên bất kỳ mặt nạ Hoa Thần nào cả.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Anh biết rồi, về viên ngọc đó...",
+          ""
+        ],
+        [
+          "",
+          "Ánh mắt anh lướt trên người tôi rồi dừng lại ở bờ vai tôi.",
+          ""
+        ],
+        [
+          "",
+          "Bàn tay anh khẽ chạm vào lớp áo, điều chỉnh lại cổ áo đã bị lệch do tôi thay vội.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Lúc nãy em thay gấp nên mặc hơi ẩu…",
+          ""
+        ],
+        [
+          "",
+          "Tôi khẽ liếc sang anh, rồi tự chỉnh lại phần vạt áo.",
+          ""
+        ],
+        [
+          "",
+          "Mặc mấy lớp trang phục truyền thống này thật phiền phức. Mới chỉ một lớp áo mà đã rối tinh cả lên.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Anh đã tìm ra manh mối gì rồi?",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Chỉ có một viên ngọc mà thôi.",
+          ""
+        ],
+        [
+          "",
+          "Vừa nghe anh nói vậy, tôi liền ngẩng đầu lên. Thế nhưng ngay lúc đó mái tóc bị kéo giật ra đằng sau.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Á… đau!",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Sao thế?",
+          ""
+        ],
+        [
+          "",
+          "Tôi nhăn mặt, cảm nhận rõ có vài sợi tóc bị mắc vào trâm cài.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Để anh xem.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Gỡ ra có hơi rối... Em đừng động đậy nhé. Nếu kéo trâm mạnh sẽ đau đấy.",
+          ""
+        ],
+        [
+          "",
+          "Anh đứng trước mặt tôi, cúi đầu, bắt đầu lần theo từng nút thắt.",
+          ""
+        ],
+        [
+          "",
+          "Lồng ngực anh khẽ phập phồng khi hít sâu một hơi rồi tiếp tục.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Sau khi biểu diễn vũ khúc Hoa Thần, mọi người sẽ chọn ra Hoa Thần được yêu thích nhất.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Viên ngọc vốn được chuẩn bị để tặng cho người đó.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Người mang mặt nạ tới đã nói với anh như vậy. Và chính anh sẽ là người trao viên ngọc ấy.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Giờ em mới nghe chuyện đó đấy.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Sao lại vướng thế nhỉ...",
+          ""
+        ],
+        [
+          "",
+          "Má anh gần như lướt qua vành tai tôi, đầu ngón tay thi thoảng chạm nhẹ vào sau gáy khiến tôi khẽ rùng mình.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Em cúi đầu xuống một chút đi.",
+          ""
+        ],
+        [
+          "",
+          "Tôi vô thức siết lấy tay áo.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Nghe bảo viên ngọc ấy rất khó lấy. Hiện giờ còn có người canh giữ nữa. Anh nói muốn xem thử mà họ cũng không cho…",
+          ""
+        ],
+        [
+          "",
+          "Lời anh dần nhỏ lại, rồi ngừng hẳn.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Xong rồi.",
+          ""
+        ],
+        [
+          "",
+          "Anh lùi lại một bước. Không khí xung quanh như vừa được khơi thông.",
+          ""
+        ],
+        [
+          "",
+          "Tôi chạm vào sau gáy nơi vừa bị vướng, rồi ngẩng lên nhìn anh. Nhưng ánh mắt vừa chạm nhau, cả hai lại vội quay đi.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Hóa ra ông chủ cửa tiệm cũng không nói đúng hẳn… Nhưng ít nhất mình có thể điều chỉnh kế hoạch.",
+          ""
+        ],
+        [
+          "",
+          "Đến ngày Yến Xuân Đại Điển, viện phủ ngập hoa rực rỡ, người người tề tựu đông đúc.",
+          ""
+        ],
+        [
+          "",
+          "Khách mời ăn vận chỉnh tề, ánh mắt mong chờ hướng cả về một nơi.",
+          ""
+        ],
+        [
+          "",
+          "Mặt trời khuất dần, những chiếc đèn lồng thấp thoáng giữa vòm hoa được thắp sáng, bóng cây trải dài trên mặt đất.",
+          ""
+        ],
+        [
+          "",
+          "Giây phút quan trọng nhất của đại lễ, vũ khúc Hoa Thần sắp bắt đầu. Tôi liếc nhìn đám đông thêm một lần nữa...",
+          ""
+        ],
+        [
+          "TÔI",
+          "Lúc bọn em biểu diễn, anh sẽ ở đâu vậy?",
+          ""
+        ],
+        [
+          "",
+          "Thẩm Tinh Hồi nhẹ nhàng cầm lấy tay tôi đang mân mê một cánh hoa mỏng.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Hoa ven đường mong manh lắm. Cứ chạm mãi thế này, nó héo mất đấy.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Em chỉ hơi hồi hộp thôi mà.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Em sợ múa à, quý cô Thợ Săn?",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Thật ra anh có chuẩn bị quà cho em đấy.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Có quà sao?",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Ừ. Đợi khi buổi biểu diễn kết thúc, anh sẽ đưa cho em.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Ban đầu định để em bất ngờ, nhưng thấy em căng thẳng quá, nên bật mí một chút vậy.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Cũng được. Giờ thì tâm trí em chuyển từ lo lắng sang tò mò về món quà của anh rồi.",
+          ""
+        ],
+        [
+          "",
+          "Anh mỉm cười, ánh mắt khẽ cong lên",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Thấy cái cây bên kia không? Anh sẽ chờ dưới gốc cây đó.",
+          ""
+        ],
+        [
+          "",
+          "Tôi nhìn theo hướng anh chỉ, gần cây cầu là một gốc cây phủ đầy dây ruy băng đỏ và thẻ nguyện ước bằng gỗ.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Nếu em múa loạn xạ ở trên đó, anh sẽ thấy hết luôn à?",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Anh hứa ngủ một giấc là quên sạch luôn.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Chỉ có một điều là anh sẽ không quên, đó là dáng vẻ xinh đẹp của em hôm nay.",
+          ""
+        ],
+        [
+          "",
+          "Tiếng nhạc ngân vang, các Nữ Thần Hoa đeo mặt nạ, che ô đỏ, tà áo trang phục nhẹ nhàng xoè như cánh hoa nở rộ.",
+          ""
+        ],
+        [
+          "",
+          "Khi đắm mình trong nhịp điệu của vũ khúc, lòng tôi lại yên ả lạ thường.",
+          ""
+        ],
+        [
+          "",
+          "Bởi tôi biết, giữa muôn ánh mắt dõi theo, có một người chỉ dành trọn cái nhìn cho tôi.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Cảm ơn… cảm ơn anh...",
+          ""
+        ],
+        [
+          "",
+          "Điệu múa kết thúc. Tôi đứng trong viện phủ, bên cạnh những Nữ Thần Hoa khác, tay cầm giỏ hoa. Xung quanh là tiếng cười và sắc hoa ngập tràn.",
+          ""
+        ],
+        [
+          "",
+          "Mọi người lần lượt tiến tới trao những cành hoa tươi cho Hoa Thần mình yêu thích.",
+          ""
+        ],
+        [
+          "",
+          "Tôi kiễng chân vài lần mà vẫn không thấy được cái cây nguyện ước phía xa vì bị đám đông che mất.",
+          ""
+        ],
+        [
+          "ĐỨA TRẺ",
+          "Tỷ tỷ, tóc tỷ đẹp quá.",
+          ""
+        ],
+        [
+          "",
+          "Một bàn tay nhỏ đặt cành đào phớt hồng vào giỏ của tôi.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Cảm ơn em. Khi ra ngoài nhớ cẩn thận, đừng để va vào ai nhé.",
+          ""
+        ],
+        [
+          "",
+          "Tôi xoa đầu đứa trẻ.",
+          ""
+        ],
+        [
+          "",
+          "Khi giỏ đầy hoa và dòng người dần thưa, tôi mới thấy rõ bóng người đang đứng dưới gốc cây kia.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Thẩm Tinh Hồi!",
+          ""
+        ],
+        [
+          "",
+          "Tôi chạy về phía anh. Nhưng chưa kịp tới nơi, anh đã bước về phía tôi.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Giỏ của em đầy ắp hoa luôn rồi. Nhưng giờ thì người ta bắt đầu đếm hoa để xem ai là Nữ Thần Hoa được yêu thích nhất đấy.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Họ sẽ sớm công bố kết quả.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Anh thấy rồi.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Rất nhiều người muốn tặng hoa cho em. Anh không chen nổi, nên đành chờ ở đây.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Xem ra họ cũng quý em giống anh.",
+          ""
+        ],
+        [
+          "",
+          "Tôi chạm nhẹ vào tay áo anh.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Anh có nghe qua phong tục ở đây chưa?",
+          ""
+        ],
+        [
+          "",
+          "Gió nhẹ lùa qua, làm những tấm thẻ gỗ trên cây khẽ va vào nhau phát ra âm thanh leng keng như tiếng đàn mảnh.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Người ta thường bảo Nữ Thần Hoa có thể ban phúc cho điều ước của người khác.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Nếu người ước được chính Nữ Thần Hoa ưu ái, lời nguyện càng dễ thành hiện thực.",
+          ""
+        ],
+        [
+          "",
+          "Thẩm Tinh Hồi cúi đầu, nắm lấy tay tôi.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Tuy anh không phải là Hoa Thần... nhưng anh vẫn mong điều ước của người anh thích có thể thành sự thật.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Vậy nên, mình cùng thử nhé?",
+          ""
+        ]
+      ]
+    },
+    "k1": {
+      "title": "KINDLED · 1",
+      "titleEn": "KINDLED · 1",
+      "lines": [
+        [
+          "THẨM TINH HỒI",
+          "Từ xưa đến nay, con người vẫn luôn mong cầu những điều giống nhau.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Có lẽ là vì cảm xúc trong lòng mỗi người, vốn chẳng bao giờ thay đổi theo thời gian.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Còn em, em sẽ ước điều gì?",
+          ""
+        ],
+        [
+          "TÔI",
+          "Nếu nói ra thì sẽ không còn linh nghiệm nữa.",
+          ""
+        ],
+        [
+          "TÔI",
+          "(Con ước rằng…)",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "...",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Sao thế? Cầu nguyện cần phải nhìn anh chằm chằm như vậy à?",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Chúng ta treo điều ước lên nhé?",
+          ""
+        ]
+      ]
+    },
+    "k2": {
+      "title": "KINDLED · 2",
+      "titleEn": "KINDLED · 2",
+      "lines": [
+        [
+          "TÔI",
+          "Sao mấy người khác có thể treo thẻ nguyện cao như vậy nhỉ?",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Anh đoán là...",
+          ""
+        ],
+        [
+          "TÔI",
+          "...!",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Bởi vì họ không chỉ có một mình.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Thẩm Tinh Hồi, anh có điều ước nào muốn thành sự thật ở thế giới này không?",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Em muốn biết à?",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Lúc nãy em đã bảo gì nhỉ, nếu nói ra thì có còn linh nghiệm không?",
+          ""
+        ]
+      ]
+    },
+    "k3": {
+      "title": "KINDLED · 3",
+      "titleEn": "KINDLED · 3",
+      "lines": [
+        [
+          "THẨM TINH HỒI",
+          "Anh tự hỏi thôi mà sao mặt ai kia lại đỏ thế này?",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "...",
+          ""
+        ],
+        [
+          "TÔI",
+          "Có người tới.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Em muốn biết điều ước của anh đúng không...",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Vậy thì, anh chỉ nói một lần thôi nhé.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Anh ước rằng suốt đời này, anh chính là chốn nương tựa để em luôn tìm về.",
+          ""
+        ]
+      ]
+    },
+    "end": {
+      "title": "END",
+      "titleEn": "END",
+      "lines": [
+        [
+          "SỨ GIẢ",
+          "Năm nay, chúng ta đã chuẩn bị một phần thưởng đặc biệt cho các Nữ Thần Hoa.",
+          ""
+        ],
+        [
+          "SỨ GIẢ",
+          "Người được yêu mến nhất trong số vị cô nương ở đây sẽ nhận được một viên bảo châu quý giá.",
+          ""
+        ],
+        [
+          "",
+          "Các Nữ Thần Hoa tụ hội quanh cây nguyện ước. Ai nấy đều chờ đợi kết quả được xướng lên.",
+          ""
+        ],
+        [
+          "",
+          "Tôi cố tỏ ra bình thản, nhưng trái tim vẫn không ngừng đập liên hồi. Vô thức, tôi liếc nhìn Thẩm Tinh Hồi.",
+          ""
+        ],
+        [
+          "",
+          "Anh nhìn tôi, ánh mắt kiên định trấn an tôi như đang nói: “Anh biết kết quả rồi.”",
+          ""
+        ],
+        [
+          "SỨ GIẢ",
+          "Được rồi, mời Công Tử. Người hãy trao viên bảo châu cho Nữ Thần Hoa. Đừng quên tháo mặt nạ của nàng.",
+          ""
+        ],
+        [
+          "",
+          "Sứ giả cung kính trao chiếc hộp gỗ cho Thẩm Tinh Hồi.",
+          ""
+        ],
+        [
+          "",
+          "Anh chậm rãi tiến về phía các Nữ Thần Hoa đang đứng thành hàng. Mọi ánh mắt đều dõi theo anh.",
+          ""
+        ],
+        [
+          "",
+          "Khi ánh mắt anh lướt qua chiếc hộp, rồi chạm ánh nhìn của tôi, tim tôi chợt hẫng một nhịp.",
+          ""
+        ],
+        [
+          "",
+          "Anh đi ngang qua từng người một và rồi dừng trước mặt tôi.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Thành thật mà nói, ta chẳng ngạc nhiên chút nào cả.",
+          ""
+        ],
+        [
+          "",
+          "Anh mở nắp hộp. Một viên ngọc phát sáng rực rỡ, dù bầu trời đã ngả tối.",
+          ""
+        ],
+        [
+          "",
+          "Ngay khi nhìn thấy, tôi đã cảm nhận được năng lượng tâm hạch từ nó.",
+          ""
+        ],
+        [
+          "",
+          "Tôi đưa tay định lấy, nhưng Thẩm Tinh Hồi kéo hộp lại, rồi nắm lấy tay tôi.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Phải tháo mặt nạ trước đã. Rồi cô nương mới được nhận nó.",
+          ""
+        ],
+        [
+          "",
+          "Tôi khựng lại. Anh buông tay, ánh nhìn pha chút nghịch ngợm.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Thứ lỗi cho ta, Nữ Thần Hoa.",
+          ""
+        ],
+        [
+          "",
+          "Anh cẩn thận đặt chiếc hộp gỗ vào tay tôi, rồi nghiêng người về phía trước. Một tay đỡ sau đầu tôi, tay kia chậm rãi tháo nút buộc mặt nạ.",
+          ""
+        ],
+        [
+          "",
+          "Hơi thở anh phả nhẹ lên da tôi. Cảm giác dịu dàng ấy khiến thời gian như ngừng trôi.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Mỗi lần em đeo nó, anh lại không thể rời mắt khỏi em.",
+          ""
+        ],
+        [
+          "",
+          "Ngón tay anh nhẹ nhàng lướt qua đuôi mắt tôi, tháo chiếc mặt nạ xuống.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Mà mỗi lần anh nhìn em thì em cũng luôn nhìn về phía anh.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Có lẽ vì vậy mà anh mới cảm thấy mình thật may mắn.",
+          ""
+        ],
+        [
+          "TÔI",
+          "May mắn... vì điều gì?",
+          ""
+        ],
+        [
+          "",
+          "Anh trao viên ngọc vào tay tôi.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Vì dù thế giới có xoay vần ra sao, anh vẫn có một người bên cạnh, khiến ánh nhìn của anh không bao giờ cô đơn.",
+          ""
+        ],
+        [
+          "",
+          "Trăng đã lên cao quá nửa, ánh đèn lồng dọc phố cũng dần lụi tắt.",
+          ""
+        ],
+        [
+          "",
+          "Dòng người lặng lẽ rời đi, chỉ còn tôi và Thẩm Tinh Hồi ngồi bên cây cầu gỗ nhỏ.",
+          ""
+        ],
+        [
+          "",
+          "Dưới ánh nguyệt mờ, mặt sông lấp lánh, nước chảy chậm rãi như thì thầm điều gì đó với màn đêm tĩnh lặng.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Lễ hội sắp kết thúc rồi.",
+          ""
+        ],
+        [
+          "",
+          "Tôi chọc nhẹ vào khuỷu tay Thẩm Tinh Hồi nhắc nhở anh về điều trước đó.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Còn quà của em thì sao? Em đợi anh nãy giờ luôn á.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Nhắm mắt lại đi.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Nhắm mắt?",
+          ""
+        ],
+        [
+          "",
+          "Tôi làm theo, nhưng không có gì xảy ra. Lại thúc khuỷu tay anh một lần nữa.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Em mở mắt được chưa?",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Ừ, mở đi.",
+          ""
+        ],
+        [
+          "",
+          "Khi tôi mở mắt, một chiếc trâm cài hoa hiện ra trong tay anh.",
+          ""
+        ],
+        [
+          "",
+          "Những cánh hoa phớt hồng mềm mại tựa như đang nở trên cành thật sự.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Nhìn đẹp quá…",
+          ""
+        ],
+        [
+          "",
+          "Tôi nhận lấy chiếc trâm, ngắm nghía thiết kế của nó rồi áp sát để ngửi.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Thơm thật.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Hoa mùa này nở rất đẹp.",
+          ""
+        ],
+        [
+          "",
+          "Thẩm Tinh Hồi nắm cổ tay tôi, anh cúi mặt gần sát tay tôi để mùi hương của những cánh hoa trên chiếc trâm cài được chạm vào nơi gần mũi anh.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Mùi của mùa xuân đang đến.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Khi gặp được Nữ Thần Hoa mình yêu thích, người ta sẽ dâng hoa tươi cho nàng. Là tập tục của nơi này.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Nhưng vì em được nhiều người yêu mến quá, ai cũng tặng hoa cả... nên hoa của anh sẽ không còn đặc biệt nữa.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Vì thế anh làm chiếc trâm cài tóc này. Đây là lần đầu tiên anh thử đó, còn hơi vụng về nên... em đừng chê nhé.",
+          ""
+        ],
+        [
+          "",
+          "Lòng bàn tay anh ấm áp, còn nụ cười thì dịu dàng chạm đến tim tôi như cánh hoa rơi giữa đêm thanh.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Anh nói gì vậy, đẹp thế cơ mà. Ngay cả khi anh chỉ tặng một cành hoa thôi, thì với em đó cũng là bông hoa đặc biệt nhất rồi.",
+          ""
+        ],
+        [
+          "",
+          "Tôi đổi chiều chiếc trâm cho Thẩm Tinh Hồi, rồi đặt nó vào lòng bàn tay anh.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Em muốn cài nó luôn bây giờ.",
+          ""
+        ],
+        [
+          "",
+          "Thẩm Tinh Hồi nghiêng người lại gần. Ngón tay anh khẽ vén tóc tôi, cẩn thận cài trâm vào. Từng động tác vừa tự nhiên vừa dịu dàng, như đã làm thuần thục từ lâu.",
+          ""
+        ],
+        [
+          "",
+          "Tôi giơ tay chạm nhẹ vào trâm. Cánh hoa mềm mại lướt qua làm nhột nơi đầu ngón tay.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Em cũng có quà muốn tặng anh.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Còn nhớ em từng nói... lời chúc từ Nữ Thần Hoa sẽ giúp điều ước dễ thành sự thật không?",
+          ""
+        ],
+        [
+          "",
+          "Viên ngọc phát sáng nằm gọn trong tay tôi, sắc màu không ngừng chuyển động dưới ánh trăng.",
+          ""
+        ],
+        [
+          "",
+          "Tôi đặt tay anh lên lòng bàn tay mình, để viên ngọc nằm giữa hai bàn tay chồng lên nhau.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Anh nhớ em còn nói thêm một điều nữa.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Nếu người được chúc là người mà Nữ Thần Hoa ưu ái—",
+          ""
+        ],
+        [
+          "TÔI",
+          "Thì điều ước của anh nhất định sẽ thành thật.",
+          ""
+        ],
+        [
+          "",
+          "Ngượng ngùng, tôi ngắt lời Thẩm Tinh Hồi. Khi lòng bàn tay chúng tôi chạm nhau, ánh sáng rực rỡ lóe lên từ viên tâm hạch.",
+          ""
+        ],
+        [
+          "",
+          "Tôi nhìn anh, trong ánh mắt Thẩm Tinh Hồi là cả bầu trời đêm sâu thẳm và đầy sao.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Đây là lời hứa của em dành cho anh sao?",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Vĩnh viễn không phải là một khoảnh khắc... mà là từng giây từng phút bên nhau, xâu chuỗi thành đời người.",
+          ""
+        ],
+        [
+          "",
+          "Anh siết tay tôi lại. Cả thế giới quanh tôi như tan biến. Lời cuối cùng của anh vang lên bên tai, dịu dàng mà thiết tha.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Khi anh mở mắt ra một lần nữa, anh muốn người đầu tiên nhìn thấy vẫn là em.",
+          ""
+        ],
+        [
+          "",
+          "Tôi như đang rơi vào một đại dương sao trời, lấp lánh và vô tận. Giữa muôn vàn ánh sáng đó, tôi vẫn cảm nhận được Thẩm Tinh Hồi đang ở bên.",
+          ""
+        ],
+        [
+          "",
+          "Vòng tay vô hình của anh dịu dàng ôm trọn lấy tôi. Tựa như chúng tôi đã cùng nhau du hành qua vũ trụ, vượt qua thời gian, không gian, chỉ để trở thành hai vì sao mãi mãi đồng hành trên hành trình của những khoảnh khắc vĩnh hằng.",
+          ""
+        ]
+      ]
+    }
+  }
+}

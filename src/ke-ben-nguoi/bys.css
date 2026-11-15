@@ -735,10 +735,7 @@
 }
 
 .bys-root .th::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .22) 0 1px, transparent 1px 3px);
+  display: none;
 }
 
 .bys-root .row:hover .th,
@@ -761,7 +758,7 @@
 
 .bys-root .row .no {
   font: 500 11px 'IBM Plex Mono', monospace;
-  color: var(--dim);
+  color: var(--violet);
 }
 
 .bys-root .row.done .no {

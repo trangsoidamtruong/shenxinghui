@@ -30,7 +30,7 @@ export function mountMemoria(
   let currentLang: "VI" | "EN" = initialLang;
 
   root.innerHTML = `<div id="boot"><pre id="log"></pre></div>
-<div class="top"><h1>Memoria</h1><div class="sub" id="count"></div></div>
+<div class="top"><h1 id="mem-title">${currentLang === "VI" ? "Tư Niệm" : "Memoria"}</h1><div class="sub" id="count"></div></div>
 <main>
   <section class="pane" aria-label="Danh sách tệp">
     <div class="tools">
@@ -330,6 +330,10 @@ export function mountMemoria(
     setLang: (nextLang: "VI" | "EN") => {
       if (currentLang === nextLang) return;
       currentLang = nextLang;
+      const titleEl = $("#mem-title");
+      if (titleEl) {
+        titleEl.textContent = currentLang === "VI" ? "Tư Niệm" : "Memoria";
+      }
       renderList();
     },
     selectCardById: (cardId: number | null) => {

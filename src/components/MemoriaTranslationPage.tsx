@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import { SiteHeader } from './SiteHeader';
+import { MEMORIA_CARDS } from '../memoria/data/cards';
 
 export const MEDIA_BASE = 'https://res.cloudinary.com/trangsoidamtruong/image/upload';
 
@@ -340,8 +341,8 @@ export const MemoriaTranslationPage: React.FC<MemoriaTranslationPageProps> = ({
         onClick: () => onNavigate('dating/falling-for-you'),
       },
       {
-        label: 'MEMORIA',
-        title: lang === 'VI' ? 'Quay lại Memoria' : 'Back to Memoria',
+        label: lang === 'VI' ? 'TƯ NIỆM' : 'MEMORIA',
+        title: lang === 'VI' ? 'Quay lại Tư Niệm' : 'Back to Memoria',
         onClick: () => onNavigate(`dating/falling-for-you/memoria/mem${cardId}`),
       },
       {
@@ -352,6 +353,10 @@ export const MemoriaTranslationPage: React.FC<MemoriaTranslationPageProps> = ({
     [lang, onBackHome, onNavigate, cardId, cardDisplayTitle]
   );
 
+  const cardMeta = useMemo(
+    () => MEMORIA_CARDS.find((c) => c.id === cardId),
+    [cardId]
+  );
   const bgImageUrl = resolveMediaUrl(
     data?.bgImage,
     'https://res.cloudinary.com/trangsoidamtruong/image/upload/v1793886550/bound-by-starlight.webp'
@@ -364,6 +369,7 @@ export const MemoriaTranslationPage: React.FC<MemoriaTranslationPageProps> = ({
   const activePosterUrl = posterUseFallback
     ? youtubeThumbUrl || bgImageUrl
     : primaryPosterUrl;
+  const cardVideoSrc = !youtubeId && cardMeta?.src ? cardMeta.src : '';
   const progressPct = Math.min(
     100,
     Math.round(((currentIdx + 1) / Math.max(1, totalChapters)) * 100)
@@ -422,7 +428,7 @@ export const MemoriaTranslationPage: React.FC<MemoriaTranslationPageProps> = ({
                   onNavigate(`dating/falling-for-you/memoria/mem${cardId}`)
                 }
               >
-                &lt; QUAY LẠI MEMORIA
+                &lt; {lang === 'VI' ? 'QUAY LẠI TƯ NIỆM' : 'BACK TO MEMORIA'}
               </button>
             </div>
           </div>
@@ -483,95 +489,81 @@ export const MemoriaTranslationPage: React.FC<MemoriaTranslationPageProps> = ({
               <div className="video-col">
                 <div className="halo" />
                 <div
-                  className={`frame${isPlaying ? ' playing' : ''}`}
+                  className={`frame${isPlaying && youtubeId ? ' playing' : ''}${!youtubeId ? ' image-only' : ''}`}
                   id="md-frame"
                 >
                   <div className="poster">
-                    {activePosterUrl && (
-                      <img
-                        src={activePosterUrl}
-                        alt={cardDisplayTitle}
-                        loading="lazy"
-                        decoding="async"
-                        onError={() => {
-                          if (!posterUseFallback && bgImageUrl) {
-                            setPosterUseFallback(true);
-                          }
-                        }}
-                      />
-                    )}
-                  </div>
-                  <div className="play-wrap">
-                    <button
-                      type="button"
-                      className="play"
-                      id="md-playBtn"
-                      aria-label={lang === 'VI' ? 'Phát video' : 'Play video'}
-                      onClick={() => setIsPlaying(true)}
-                    >
-                      <svg
-                        width="24"
-                        height="24"
-                        viewBox="0 0 24 24"
-                        fill="#f1edff"
-                        aria-hidden="true"
-                      >
-                        <path d="M8 5l12 7-12 7z" />
-                      </svg>
-                    </button>
-                    <div className="play-hint">
-                      {lang === 'VI' ? 'BẤM ĐỂ TẢI VIDEO' : 'CLICK TO LOAD VIDEO'}
-                    </div>
-                  </div>
-
-                  <div className={`player${youtubeId ? ' has-iframe' : ''}`}>
-                    {isPlaying && youtubeId ? (
-                      <iframe
-                        src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0&playsinline=1`}
-                        title={cardDisplayTitle}
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowFullScreen
+                    {cardVideoSrc ? (
+                      <video
+                        src={cardVideoSrc}
+                        poster={activePosterUrl}
+                        muted
+                        loop
+                        playsInline
+                        autoPlay
+                        preload="auto"
+                        crossOrigin="anonymous"
                       />
                     ) : (
-                      <>
-                        <div className="a">
-                          {lang === 'VI' ? (
-                            <>
-                              [ TRÌNH PHÁT YOUTUBE
-                              <br />
-                              SẼ TẢI Ở ĐÂY ]
-                            </>
-                          ) : (
-                            <>
-                              [ YOUTUBE PLAYER
-                              <br />
-                              LOADS HERE ]
-                            </>
-                          )}
-                        </div>
-                        <div className="b">
-                          {lang === 'VI' ? (
-                            <>
-                              Video chỉ được tải khi
-                              <br />
-                              người xem bấm phát.
-                            </>
-                          ) : (
-                            <>
-                              Video is only loaded when
-                              <br />
-                              you click play.
-                            </>
-                          )}
-                        </div>
-                      </>
+                      activePosterUrl && (
+                        <img
+                          src={activePosterUrl}
+                          alt={cardDisplayTitle}
+                          loading="lazy"
+                          decoding="async"
+                          onError={() => {
+                            if (!posterUseFallback && bgImageUrl) {
+                              setPosterUseFallback(true);
+                            }
+                          }}
+                        />
+                      )
                     )}
                   </div>
+                  {youtubeId && (
+                    <>
+                      <div className="play-wrap">
+                        <button
+                          type="button"
+                          className="play"
+                          id="md-playBtn"
+                          aria-label={lang === 'VI' ? 'Phát video' : 'Play video'}
+                          onClick={() => setIsPlaying(true)}
+                        >
+                          <svg
+                            width="24"
+                            height="24"
+                            viewBox="0 0 24 24"
+                            fill="#f1edff"
+                            aria-hidden="true"
+                          >
+                            <path d="M8 5l12 7-12 7z" />
+                          </svg>
+                        </button>
+                        <div className="play-hint">
+                          {lang === 'VI' ? 'BẤM ĐỂ TẢI VIDEO' : 'CLICK TO LOAD VIDEO'}
+                        </div>
+                      </div>
+
+                      <div className="player has-iframe">
+                        {isPlaying && (
+                          <iframe
+                            src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0&playsinline=1`}
+                            title={cardDisplayTitle}
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowFullScreen
+                          />
+                        )}
+                      </div>
+                    </>
+                  )}
 
                   <div className="scan" />
-                  <div className="hud tl">
-                    <i>●</i> REC
-                  </div>
+                  {youtubeId && (
+                    <div className="hud tl">
+                      <i>●</i> REC
+                    </div>
+                  )}
                   <div className="corner a" />
                   <div className="corner b" />
                   <div className="corner c" />
@@ -595,7 +587,7 @@ export const MemoriaTranslationPage: React.FC<MemoriaTranslationPageProps> = ({
                     const lineText = lang === 'VI' ? vi : en || vi;
 
                     if (!rawWho) {
-                      const isNote = lineText.trim().startsWith('(*)');
+                      const isNote = lineText.trim().startsWith('(*');
                       return (
                         <div
                           key={idx}
@@ -610,6 +602,7 @@ export const MemoriaTranslationPage: React.FC<MemoriaTranslationPageProps> = ({
                       upperWho === 'XAVIER' || upperWho === 'THẨM TINH HỒI';
                     const isPlayer =
                       upperWho === 'TÔI' ||
+                      upperWho === 'TA' ||
                       upperWho === 'BẠN' ||
                       upperWho === 'MC' ||
                       upperWho === 'YOU' ||
@@ -617,7 +610,8 @@ export const MemoriaTranslationPage: React.FC<MemoriaTranslationPageProps> = ({
 
                     let speakerLabel = rawWho.toUpperCase();
                     if (lang === 'EN') {
-                      if (upperWho === 'TÔI') speakerLabel = 'ME';
+                      if (upperWho === 'TÔI' || upperWho === 'TA') speakerLabel = 'ME';
+                      else if (upperWho === 'THẨM TINH HỒI') speakerLabel = 'XAVIER';
                       else if (upperWho === 'BẠN') speakerLabel = 'YOU';
                       else if (upperWho === 'CHÀNG TRAI') speakerLabel = 'YOUNG MAN';
                       else if (upperWho === 'CHÚ CỪU NHỎ') speakerLabel = 'LITTLE LAMB';
@@ -627,10 +621,77 @@ export const MemoriaTranslationPage: React.FC<MemoriaTranslationPageProps> = ({
                       else if (upperWho === 'TRỢ LÝ AI') speakerLabel = 'AI ASSISTANT';
                       else if (upperWho === 'LOA PHÁT THANH TÀU ĐIỆN') speakerLabel = 'TRAIN PA';
                       else if (upperWho === 'CÔ BÉ') speakerLabel = 'LITTLE GIRL';
+                      else if (upperWho === 'CẬU BÉ') speakerLabel = 'LITTLE BOY';
+                      else if (upperWho === 'NHÂN VIÊN') speakerLabel = 'STAFF';
                       else if (upperWho === 'HỆ THỐNG') speakerLabel = 'SYSTEM';
                       else if (upperWho === 'LÕI MÁY PHỎNG SINH') speakerLabel = 'BIONIC CORE';
                       else if (upperWho === 'CỘNG SỰ CỦA TÔI') speakerLabel = 'MY PARTNER';
                       else if (upperWho === 'MÁY BÁN NƯỚC') speakerLabel = 'VENDING MACHINE';
+                      else if (upperWho === 'NGƯỜI ĐÀN ÔNG KHẢ NGHI') speakerLabel = 'SUSPICIOUS MAN';
+                      else if (upperWho === 'NGƯỜI QUA ĐƯỜNG') speakerLabel = 'PASSERBY';
+                      else if (upperWho === 'NGƯỜI QUA ĐƯỜNG KHÁC') speakerLabel = 'ANOTHER PASSERBY';
+                      else if (upperWho === 'THÀNH VIÊN NOCT A') speakerLabel = 'NOCT MEMBER A';
+                      else if (upperWho === 'THÀNH VIÊN NOCT B') speakerLabel = 'NOCT MEMBER B';
+                      else if (upperWho === 'THÀNH VIÊN NOCT') speakerLabel = 'NOCT MEMBER';
+                      else if (upperWho === 'THANG MÁY') speakerLabel = 'ELEVATOR';
+                      else if (upperWho === 'HẦU NỮ TRẺ') speakerLabel = 'YOUNG MAID';
+                      else if (upperWho === 'HẦU NỮ LỚN TUỔI') speakerLabel = 'ELDER MAID';
+                      else if (upperWho === 'HẦU GÁI') speakerLabel = 'MAID';
+                      else if (upperWho === 'THÀNH VIÊN GIA TỘC PHISSE') speakerLabel = 'PHISSE CLAN MEMBER';
+                      else if (upperWho === 'THÀNH VIÊN GIA TỘC LAYLET') speakerLabel = 'LAYLET CLAN MEMBER';
+                      else if (upperWho === 'THÀNH VIÊN GIA TỘC LAYLET 1') speakerLabel = 'LAYLET CLAN MEMBER 1';
+                      else if (upperWho === 'THÀNH VIÊN GIA TỘC LAYLET 2') speakerLabel = 'LAYLET CLAN MEMBER 2';
+                      else if (upperWho === 'THÀNH VIÊN GIA TỘC LAYLET & THÀNH VIÊN GIA TỘC PHISSE') speakerLabel = 'LAYLET & PHISSE CLAN MEMBERS';
+                      else if (upperWho === 'NGƯỜI PHỤ TRÁCH TRƯỜNG ĐUA') speakerLabel = 'RACECOURSE MANAGER';
+                      else if (upperWho === 'GIẢNG VIÊN CẮM HOA') speakerLabel = 'FLORAL INSTRUCTOR';
+                      else if (upperWho === 'CHỦ HIỆU SÁCH') speakerLabel = 'BOOKSHOP OWNER';
+                      else if (upperWho === 'NGƯỜI THUYẾT MINH') speakerLabel = 'DOCENT';
+                      else if (upperWho === 'VỊ DU HIỆP ĐẾN XEM NÁO NHIỆT') speakerLabel = 'CURIOUS WANDERER';
+                      else if (upperWho === 'NỮ ĐẠO SĨ TRẦM TĨNH') speakerLabel = 'CALM TAOIST PRIESTESS';
+                      else if (upperWho === 'KHÁN GIẢ HIẾU SỰ') speakerLabel = 'EAGER SPECTATOR';
+                      else if (upperWho === 'TIỂU THIẾU GIA HOẠT BÁT') speakerLabel = 'LIVELY YOUNG MASTER';
+                      else if (upperWho === 'THIẾU NỮ DÕI THEO ĐẾN XUẤT THẦN') speakerLabel = 'ENTRANCED MAIDEN';
+                      else if (upperWho === 'CHỦ QUÁN') speakerLabel = 'SHOPKEEPER';
+                      else if (upperWho === 'KIẾM KHÁCH VEN ĐƯỜNG') speakerLabel = 'ROADSIDE SWORDSMAN';
+                      else if (upperWho === 'LÃO GIẢ') speakerLabel = 'ELDER';
+                      else if (upperWho === 'THIẾU NỮ ĐƯỢC CỨU') speakerLabel = 'RESCUED MAIDEN';
+                      else if (upperWho === 'CHƯỞNG QUỸ TÚY NGUYỆT LÂU') speakerLabel = 'PAVILION MANAGER';
+                      else if (upperWho === 'HIỆP KHÁCH NHIỆT TÌNH') speakerLabel = 'ENTHUSIASTIC HERO';
+                      else if (upperWho === 'NỮ HIỆP THẲNG THẮN') speakerLabel = 'FORTHRIGHT HEROINE';
+                      else if (upperWho === 'TRƯỞNG LÃO HÒA ÁI') speakerLabel = 'AMIABLE ELDER';
+                      else if (upperWho === 'ĐẠI PHU') speakerLabel = 'PHYSICIAN';
+                      else if (upperWho === 'NGƯỜI VÂY XEM') speakerLabel = 'ONLOOKER';
+                      else if (upperWho === 'ĐỆ TỬ LÃM TINH MÔN') speakerLabel = 'SECT DISCIPLE';
+                      else if (upperWho === 'CHỦ NHÀ') speakerLabel = 'LANDLADY';
+                      else if (upperWho === 'HÀNG XÓM 1') speakerLabel = 'NEIGHBOR 1';
+                      else if (upperWho === 'HÀNG XÓM 2') speakerLabel = 'NEIGHBOR 2';
+                      else if (upperWho === 'HÀNG XÓM 3') speakerLabel = 'NEIGHBOR 3';
+                      else if (upperWho === 'HÀNG XÓM 4') speakerLabel = 'NEIGHBOR 4';
+                      else if (upperWho === 'LÍNH GÁC 1') speakerLabel = 'GUARD 1';
+                      else if (upperWho === 'LÍNH GÁC 2') speakerLabel = 'GUARD 2';
+                      else if (upperWho === 'NỮ QUAN') speakerLabel = 'LADY-IN-WAITING';
+                      else if (upperWho === 'CHỦ CỬA HÀNG' || upperWho === 'CHỦ TIỆM') speakerLabel = 'SHOPKEEPER';
+                      else if (upperWho === 'ĐẠI NƯƠNG') speakerLabel = 'MADAM';
+                      else if (upperWho === 'NỮ THẦN THỦY TIÊN') speakerLabel = 'DAFFODIL GODDESS';
+                      else if (upperWho === 'NỮ THẦN MẪU ĐƠN') speakerLabel = 'PEONY GODDESS';
+                      else if (upperWho === 'LÃO NHÂN') speakerLabel = 'ELDER';
+                      else if (upperWho === 'LÃO SƯ') speakerLabel = 'TEACHER';
+                      else if (upperWho === 'THỊ NỮ') speakerLabel = 'MAID';
+                      else if (upperWho === 'ĐỨA TRẺ') speakerLabel = 'CHILD';
+                      else if (upperWho === 'SỨ GIẢ') speakerLabel = 'ENVOY';
+                      else if (upperWho === 'CHỦ TIỆM MÁY ẢNH') speakerLabel = 'CAMERA SHOP OWNER';
+                      else if (upperWho === 'CHỦ TRANG TRẠI') speakerLabel = 'RANCH OWNER';
+                      else if (upperWho === 'Y TÁ') speakerLabel = 'NURSE';
+                      else if (upperWho === 'NGƯỜI QUA ĐƯỜNG A') speakerLabel = 'PASSERBY A';
+                      else if (upperWho === 'NGƯỜI QUA ĐƯỜNG B') speakerLabel = 'PASSERBY B';
+                      else if (upperWho === 'NHÂN VIÊN CHĂM SÓC') speakerLabel = 'CARE WORKER';
+                      else if (upperWho === 'KHÁCH HÀNG (NÓI CHUYỆN QUA ĐIỆN THOẠI)') speakerLabel = 'CUSTOMER (ON PHONE)';
+                      else if (upperWho === 'KHÁCH HÀNG') speakerLabel = 'CUSTOMER';
+                      else if (upperWho === 'BẢN TIN THỜI TIẾT') speakerLabel = 'WEATHER BROADCAST';
+                      else if (upperWho === 'DỰ BÁO THỜI TIẾT') speakerLabel = 'WEATHER FORECAST';
+                      else if (upperWho === 'ĐỒNG HỒ THỢ SĂN') speakerLabel = "HUNTER'S WATCH";
+                      else if (upperWho === 'CHỦ TIỆM ẢNH') speakerLabel = 'PHOTO STUDIO OWNER';
+                      else if (upperWho === 'CHỦ QUẦY') speakerLabel = 'STALL OWNER';
                     }
 
                     const whoClass = isXavier ? 'x' : isPlayer ? 'y' : 'npc';

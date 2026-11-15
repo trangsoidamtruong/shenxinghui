@@ -33,7 +33,14 @@ function applyBgFocus(idx){
     {desk:'52% 35%',tab:'50% 34%',mob:'54% 34%',shiftTab:'0px'},
     {desk:'42% 24%',tab:'0% 24%',mob:'14% 24%',shiftTab:'-8vw'},
     {desk:'50% 38%',tab:'32% 38%',mob:'43% 38%',shiftTab:'0px'},
-    {desk:'48% 28%',tab:'21% 28%',mob:'35% 26%',shiftTab:'0px'}
+    {desk:'48% 28%',tab:'21% 28%',mob:'35% 26%',shiftTab:'0px'},
+    {desk:'50% 28%',tab:'28% 28%',mob:'40% 28%',shiftTab:'0px'},
+    {desk:'50% 28%',tab:'30% 28%',mob:'42% 28%',shiftTab:'0px'},
+    {desk:'50% 28%',tab:'30% 28%',mob:'42% 28%',shiftTab:'0px'},
+    {desk:'50% 28%',tab:'30% 28%',mob:'42% 28%',shiftTab:'0px'},
+    {desk:'50% 28%',tab:'30% 28%',mob:'42% 28%',shiftTab:'0px'},
+    {desk:'50% 28%',tab:'30% 28%',mob:'42% 28%',shiftTab:'0px'},
+    {desk:'50% 28%',tab:'30% 28%',mob:'42% 28%',shiftTab:'0px'}
   ];
   var def={desk:'68% 28%',tab:'64% 26%',mob:'65% 24%',shiftTab:'0px'};
   var f=idx>=0&&idx<FOCUS.length?FOCUS[idx]:def;
@@ -44,7 +51,7 @@ function applyBgFocus(idx){
 }
 document.documentElement.style.setProperty('--img','url("'+defaultBg+'")');
 applyBgFocus(-1);
-var THUMBS=[[27,22,100],[55,34,100],[35,24,100],[53,38,100],[48,28,100]];
+var THUMBS=[[27,22,100],[55,34,100],[35,24,100],[53,38,100],[48,28,100],[50,28,100],[50,28,100],[50,28,100],[50,28,100],[50,28,100],[50,28,100],[50,28,100]];
 function buildRows(q,focusTrack){
   rowsEl.innerHTML='';rowEls=[];q=(q||'').toLowerCase();var want=null;
   TR.forEach(function(t,i){

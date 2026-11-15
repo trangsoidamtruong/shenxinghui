@@ -1,0 +1,1074 @@
+{
+  "id": "mem_03",
+  "title": "Mộng ngọt đầu tay",
+  "titleEn": "Sweetness Pursuit",
+  "stars": 4,
+  "accent": "#9d7bff",
+  "bgImage": "https://res.cloudinary.com/trangsoidamtruong/image/upload/v1794637944/SweetnessPursuit-wall.webp",
+  "poster": "https://res.cloudinary.com/trangsoidamtruong/image/upload/v1794637944/SweetnessPursuit-wall.webp",
+  "youtube": "",
+  "totalChapters": 5,
+  "nodes": [
+    {
+      "id": "start",
+      "title": "START",
+      "titleEn": "START",
+      "next": [
+        "ep1"
+      ],
+      "x": 75,
+      "y": 0,
+      "w": 150,
+      "h": 30,
+      "kind": "start",
+      "hasBg": false,
+      "translated": false,
+      "end": false
+    },
+    {
+      "id": "ep1",
+      "title": "Episode · 1",
+      "titleEn": "Episode · 1",
+      "next": [
+        "ep2"
+      ],
+      "x": 75,
+      "y": 58,
+      "w": 150,
+      "h": 34,
+      "hasBg": false,
+      "translated": true,
+      "end": false
+    },
+    {
+      "id": "ep2",
+      "title": "Episode · 2",
+      "titleEn": "Episode · 2",
+      "next": [
+        "ep3"
+      ],
+      "x": 75,
+      "y": 120,
+      "w": 150,
+      "h": 34,
+      "hasBg": false,
+      "translated": true,
+      "end": false
+    },
+    {
+      "id": "ep3",
+      "title": "Episode · 3",
+      "titleEn": "Episode · 3",
+      "next": [
+        "k1"
+      ],
+      "x": 50,
+      "y": 182,
+      "w": 200,
+      "h": 60,
+      "hasBg": true,
+      "translated": true,
+      "end": false
+    },
+    {
+      "id": "k1",
+      "title": "Kindled · 1",
+      "titleEn": "Kindled · 1",
+      "next": [
+        "end"
+      ],
+      "x": 75,
+      "y": 270,
+      "w": 150,
+      "h": 34,
+      "hasBg": false,
+      "translated": true,
+      "end": false
+    },
+    {
+      "id": "end",
+      "title": "END",
+      "titleEn": "END",
+      "next": [],
+      "x": 75,
+      "y": 332,
+      "w": 150,
+      "h": 34,
+      "hasBg": false,
+      "translated": true,
+      "end": true
+    }
+  ],
+  "chapters": {
+    "ep1": {
+      "title": "EPISODE · 1",
+      "titleEn": "EPISODE · 1",
+      "lines": [
+        [
+          "TÔI",
+          "Sao anh ấy vẫn chưa ra ngoài ta...",
+          ""
+        ],
+        [
+          "",
+          "Theo lời Tara, \"tình báo\" của tôi nói, Xavier đã xuất hiện ở Hiệp Hội vào sáng nay sau chuyến công tác kéo dài 1 tuần.",
+          ""
+        ],
+        [
+          "",
+          "Nếu anh ấy đang nộp báo cáo thì giờ đáng lẽ phải xong rồi.",
+          ""
+        ],
+        [
+          "",
+          "Tôi định nhắn cho Tara hỏi thêm \"thông tin giám sát\" khác, thì bóng người tôi đang chờ cuối cùng cũng xuất hiện ở lối ra vào Hiệp hội.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Chào mừng trở lại, anh chàng Thợ Săn. Tôi muốn bày tỏ lòng biết ơn đến công sức của anh.",
+          ""
+        ],
+        [
+          "",
+          "Được bảo vệ dưới bộ đồ linh vật, tôi chìa hai bàn chân mềm mại về phía anh rồi tạo dáng một cách ngây thơ đáng yêu.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Cảm ơn.... ờm... bé Bunbun.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Để thể hiện tấm lòng, Bunbun đây đã khiêm tốn chuẩn bị cho anh buổi kỉ niệm đáng nhớ này đó.",
+          ""
+        ],
+        [
+          "",
+          "Tôi cầm thẻ khoá phòng bằng một tay và một tấm quảng cáo về lễ hội Twinkle Family bên tay còn lại.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Ở đây là mục A. Trước tiên, anh phải về nhà ngủ một giấc. Sau đó order vài món ngon ngon cho bữa trưa để nạp đầy năng lượng.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Mục B thì dưới đây. Chiều đến chúng ta sẽ tham quan Twinkle Family Carnival gần đó cho thoải mái tinh thần và thư giãn!",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Chắc chắn rồi. Chiều em tất.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Cơ mà trước đó, anh muốn thêm vào mục C.",
+          ""
+        ],
+        [
+          "",
+          "Anh ấy nắm lấy bàn tay bông bông mềm mềm của tôi rồi cúi xuống ôm tôi, bàn tay anh đồng thời đang từ từ siết chặt quấn lấy tôi.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Giữ như thế này một lát đi, anh cần sạc pin lắm rồi.",
+          ""
+        ],
+        [
+          "",
+          "Miệng tôi không ngừng chảy sang hai bên mang tai. Để đáp lại cái ôm ấy, tôi vuốt ve mái tóc bạc đang dụi sát trên vai tôi.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Mừng anh về nhà, Xavier.",
+          ""
+        ],
+        [
+          "",
+          "Nắng chiều tà cũng dần buông xuống, chúng tôi dạo bước đến Quảng trường Thiên thể vừa được tân trang lại.",
+          ""
+        ],
+        [
+          "",
+          "Khu vực này đã được thay đổi diện mạo thành một không gian hoàn hảo cho sự kiện nào đó. Có một đoàn diễu hành nối theo sau là những chiếc xe đầy linh vật kèm tiếng trống nhạc tưng bừng bầu không khí.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "\"Lễ hội Twinkle Family chỉ diễn ra tại Celestial Plaza...\"",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Lâu rồi anh mới được tiếp xúc với những sinh vật mà không phải là Wanderer.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Em cũng nghĩ giống anh đó, nên em mới rủ anh đến đây. Những sinh vật đáng yêu ở đây sẽ khiến anh cảm thấy tốt hơn cho xem.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Ừm mà nhắc Wanderer mới nhớ. Nhiệm vụ thế nào hả anh, có con cấp SSS nào làm khó anh không?",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Không hẳn là khó. Chỉ là hơi rắc rối trong việc nắm bắt và dụ chúng cắn câu thôi. Đối phó với chúng còn khó chịu hơn cả việc cố gắng gắp gấu bông nữa.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Nhưng mà em nói đúng, đi ngắm nhìn mấy thứ dễ thương này làm tâm trạng anh phấn khởi hẳn.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Ahem... đây mới chỉ là khởi đầu của mục B thôi. Anh sẽ còn thấy phấn khởi hơn nữa đó.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Hôm nay cứ để mọi việc em lo, đảm bảo với anh pin sẽ được sạc đầy!",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Hướng dẫn viên ở lối vào bảo là có một bữa tiệc khiêu vũ ngoài trời phía đằng trước kia. Em muốn đi xem không?",
+          ""
+        ],
+        [
+          "TÔI",
+          "Đi chứ đi chứ, dù sao thì chúng ta chỉ mới nhảy với nhau một lúc ở đài phun nước thôi.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Mở đầu cuộc phiêu lưu của chúng ta bằng một điệu nhảy nghe có vẻ tuyệt vời, anh thấy sao?",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Hoàn toàn đồng ý.",
+          ""
+        ],
+        [
+          "",
+          "Chúng tôi tiến bước đến sàn nhảy. Lướt qua đám đông, hiện ra trước mắt là một nhóm người đang vui vẻ uốn nhảy.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Ủa đó có phải là.... \"Cheerful Tomato\" không?",
+          ""
+        ],
+        [
+          "",
+          "Mặc dù thân hình có hơi chuppy, họ vẫn nhảy múa một cách thoải mái. Nhiều người cũng dần hoà nhịp nhảy chung với họ.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Trông thích mắt thật. Chúng ta tham gia luôn không?",
+          ""
+        ],
+        [
+          "TÔI",
+          "Tất nhiên rồi! Mặc dù em chưa nhìn ra chúng là động tác cụ thể nào-",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Đúng là không nhìn ra thật.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Nhìn hoàn toàn như chỉ để giải toả căng thẳng, thôi cứ là chính mình đi anh.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Anh hiểu rồi, cảm ơn em đã giải thích.",
+          ""
+        ],
+        [
+          "",
+          "Xavier gật đầu khi tôi kéo tay anh ấy hoà vào đám \"Cheerful Tomato\" đang nhảy múa.",
+          ""
+        ],
+        [
+          "",
+          "Tuy nhiên, tôi nhanh chóng trở nên bối rối với điệu nhảy tùy hứng này. Tôi không biết là mình nên khua tay hay đưa chân lên trước.",
+          ""
+        ],
+        [
+          "",
+          "Trong khi đó thì Xavier dễ dàng hoà tan vào điệu nhảy. Anh ấy đưa người chuyển động nhịp nhàng và kéo tôi lại ngay trước khi tôi đâm sầm vào một quả \"Cheerful Tomato\".",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Tối nay mình làm lẩu cà chua ăn nhé.",
+          ""
+        ],
+        [
+          "",
+          "\"Cheerful Tomato\" định nắm tay tôi nhưng lại lặng lẽ quay đi. Tôi khẽ nắm tay Xavier, và anh ấy mỉm cười khi xoay tôi một vòng.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Nhảy cái này không khó đâu, để anh chỉ cho em một mẹo nhỏ.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Em cứ nghĩ trong đầu thế này: \"trái, phải, trái-trái-phải, phải-phải-trái-trái-trái-phải-trái\"...",
+          ""
+        ],
+        [
+          "",
+          "Hiểu gì chết liền, tôi vui vẻ gạt đi rồi choàng tay qua cổ anh ấy.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Em không học nổi mấy động tác này đâu. May là trong lúc chiến đấu không phải xài mấy động tác khiêu vũ với Wanderer.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Không phải chúng ta đang nhảy cùng với \"Cheerful Tomato\" sao? Sao lại hoá thành mấy con \"Huggy Bear\" thế này?",
+          ""
+        ],
+        [
+          "",
+          "Nói thì nói chứ anh ấy vẫn ôm tôi cho đến khi bài hát kết thúc.",
+          ""
+        ]
+      ]
+    },
+    "ep2": {
+      "title": "EPISODE · 2",
+      "titleEn": "EPISODE · 2",
+      "lines": [
+        [
+          "",
+          "Chúng tôi rời bữa tiệc khiêu vũ của \"Cà chua vui vẻ\" đến Hội chợ thủ công \"Fluffy Thistle\".",
+          ""
+        ],
+        [
+          "",
+          "Tại lối vào là một Fluffy Thistle đang cầm kim đan và sợi len. Những cái gai của nó đã được khéo léo thay thế bằng những xiên trái cây.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Đây, dâu tây nè.",
+          ""
+        ],
+        [
+          "",
+          "Tôi vừa ăn xong xiên trái cây thì quay lại thấy anh ấy cầm một, hai, ba... gì tận bốn cây. Hết luôn trái cây của họ.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Công nhận khiêu vũ hao nhiều năng lượng ghê.",
+          ""
+        ],
+        [
+          "",
+          "Để ý biểu cảm trên mặt tôi, Xavier bình thản đưa tôi thêm một xiên khác, cái này có cả khế.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Nhìn anh giống một chú robot hết pin. Anh chỉ hoạt động được 5 phút nhưng cần 2 giờ để sạc đầy.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Không sai, thiết bị 1101 của dòng CompanionBot đã chuyển sang chế độ tiết kiệm năng lượng.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Vậy thì lạ à nha. Anh mềm mại một cách khó hiểu so với một chú robot. Chưa kể người anh lại có hơi ấm nữa.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Anh là dòng mới ra mắt đó. Nhiều tính năng mà giá cả còn phải chăng nữa.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Đỉnh vậy sao? Vậy sản phẩm bên anh có được chứng nhận không?",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Chứng nhận thì anh không có nhưng mà... ngôi sao đang sáng trên đầu em cùng đợt sản xuất với anh á. Nó có thể xác nhận thay cho anh.",
+          ""
+        ],
+        [
+          "",
+          "Ngước lên nhìn thì tôi thấy một bóng đèn hình ngôi sao nổi trội giữa những dây đèn phía trên.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Ngôi sao này có chút sáng hơn các ngôi sao khác.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Thì anh đã sử dụng chút Evol vì đó là bạn của anh.",
+          ""
+        ],
+        [
+          "",
+          "Tôi gật gù tỏ vẻ hiểu ra gì đó.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Em muốn trải nghiệm thêm các tính năng khác của anh. Chẳng hạn như... nắm tay.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Nạp gói premium đi em, nắm tay yêu cầu cần phải có mật khẩu để mở khoá.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Mật khẩu á???",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Em có thể đoán. Chỉ được ba lần thôi, nếu trật hết sau ba lần, em sẽ bị khoá trong 5 phút.",
+          ""
+        ],
+        [
+          "",
+          "Sau một hồi suy nghĩ, tôi nắm lấy tay anh rồi đan ngón tay mình vào tay anh.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Động chạm vật lý như này vẫn tính đúng không anh?",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Đó cũng là một trong những câu trả lời đúng. Giờ thì em là người duy nhất sử dụng anh rồi.",
+          ""
+        ],
+        [
+          "",
+          "Khi chúng tôi ngắm nhìn những gian hàng khác nhau trên phố, Xavier dần hoà nhập vào lễ hội. Sự mỏi mệt của sáng nay đã được vơi bớt đi phần nào.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Nếu anh thực hiện nhiệm vụ đơn mà cần hồi phục lại năng lượng thì anh làm thế nào?",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Thì anh sẽ tìm một nơi nào đó an toàn rồi chợp mắt thôi.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Nhưng em thấy có nhiều lần anh cứ cố ép bản thân tiếp tục trước khi...",
+          ""
+        ],
+        [
+          "",
+          "Anh ấy dừng bước trước một gian hàng, lướt mắt qua vài món đồ rồi cầm lên một chiếc khăn choàng Cuddly Llama. Ảnh choàng khăn cho tôi.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Đôi khi anh không có quá nhiều lựa chọn. Vậy nên anh phải thích nghi với nó. Màu này...",
+          ""
+        ],
+        [
+          "",
+          "Tôi chậm rãi ậm ừ khi trong đầu đang hình thành lên một câu hỏi khác.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Thế tại sao hôm nay anh lại không thích nghi với nó? Anh còn có thể bỏ qua đoạn nhảy sớm hơn.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Hôm nay khác mà. Có \"cục sạc di động\" ở đây nên anh đâu cần lo lắng chi nữa.",
+          ""
+        ],
+        [
+          "",
+          "Chiếc nón \"Doggie lông xù\" nằm trên đầu tôi. Kèm thêm chiếc áo lông cừu được khoác lên vai tôi.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Ấm đó... Mà anh đang làm gì thế?",
+          ""
+        ],
+        [
+          "",
+          "Khăn choàng được quàng thêm hai vòng nữa quanh cổ tôi.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Dĩ nhiên là anh đang chọn vỏ bảo vệ cho bộ sạc rồi.",
+          ""
+        ],
+        [
+          "",
+          "Chúng tôi cùng nhau xem một chương trình tại Nhà hát Trong Mơ của Little Narwie và chơi trò Siêu Bập Bênh của Tippy Banana. Mặt trời lấp lửng lúc nào mà chúng tôi không hề hay biết.",
+          ""
+        ]
+      ]
+    },
+    "ep3": {
+      "title": "EPISODE · 3",
+      "titleEn": "EPISODE · 3",
+      "lines": [
+        [
+          "",
+          "Xavier và tôi vào Thiên đường Tráng miệng của Cone Crab và ngồi bên cửa sổ. Ngắm nhìn cảnh chiều tà dần phai nhạt trong ánh chạng vạng.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Anh cảm thấy thế nào rồi?",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Sao?",
+          ""
+        ],
+        [
+          "",
+          "Xavier đang đùa với con mèo hoang bên cửa sổ. Anh ngoắc tay về phía nó trước khi quay lại đối mặt với tôi.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Em muốn hỏi pin trong anh thế nào rồi?",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Chắc khoảng 79%.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Hmm, giờ là 80%.",
+          ""
+        ],
+        [
+          "",
+          "Tôi áp tay lên má anh",
+          ""
+        ],
+        [
+          "TÔI",
+          "Còn bây giờ thì sao?",
+          ""
+        ],
+        [
+          "XAVIER",
+          "81%, 82%...",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Mặc dù gần đầy 100% rồi nhưng anh vẫn thoải mái chiều theo các kiểu sạc khác mà em đang nghĩ đến.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Tất nhiên là còn cách sạc khác mà em có thể sử dụng.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Khi nào quảng trường lên đèn, chúng ta có thể xem chương trình biểu diễn máy bay không người lái và ghé thăm nhà hàng lẩu mà trước đây chúng ta đã lỡ dịp.",
+          ""
+        ],
+        [
+          "??",
+          "Như vậy nghĩa là tớ có thể ăn kem ốc quế hai viên hả?",
+          ""
+        ],
+        [
+          "??",
+          "Tất nhiên chứ, tớ đã hứa đãi cậu vì cậu thắng cuộc thi đó mà.",
+          ""
+        ],
+        [
+          "",
+          "Lần theo tiếng nói của hai đứa trẻ, tôi nhanh chóng tìm thấy chúng.",
+          ""
+        ],
+        [
+          "",
+          "Trong bộ đồng phục học sinh chúng đang đứng trước một máy làm kem có hình dạng giống con cua nón.",
+          ""
+        ],
+        [
+          "CÔ BÉ",
+          "Tớ muốn ăn vị chocolate trắng dâu tây và vani chanh!",
+          ""
+        ],
+        [
+          "CẬU BÉ",
+          "Được rồi, lại đằng đó ngồi chờ tớ nha.",
+          ""
+        ],
+        [
+          "",
+          "Không may thay, vẻ mặt bối rối hiện rõ trên khuôn mặt cậu bé chỉ vài phút sau đó.",
+          ""
+        ],
+        [
+          "NHÂN VIÊN",
+          "Chào nhóc, em cần giúp gì không?",
+          ""
+        ],
+        [
+          "CẬU BÉ",
+          "Dạ... Kh-không sao đâu ạ!",
+          ""
+        ],
+        [
+          "TÔI",
+          "Cậu bé không đủ tiền sao?",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Kem ốc quế hai viên có vẻ hơi đắt với cậu nhóc này.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Chỉ có mấy đứa trẻ ở độ tuổi chúng mới có những nỗi lo dễ thương như vậy.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Nhưng ít nhất thì cũng nên bớt lo lắng vào những ngày vui như hôm nay.",
+          ""
+        ],
+        [
+          "",
+          "Xavier đến gần thì thầm với cậu bé điều gì đó mà tôi không nghe rõ khi đang đứng đây.",
+          ""
+        ],
+        [
+          "",
+          "Cậu bé liếc nhìn tôi và Xavier, gật đầu rồi quay đi. Cậu chạy ra khỏi cửa hàng.",
+          ""
+        ],
+        [
+          "TÔI",
+          "?",
+          ""
+        ],
+        [
+          "",
+          "Không lâu sau đó, cậu bé chạy đến bàn tôi. Tiếng bước chân của cậu bé làm tôi nhớ đến tiếng mưa rơi lộp độp. Cậu bé nhanh chóng cầm bó hoa hồng Snowy Fox trước mặt tôi.",
+          ""
+        ],
+        [
+          "CẬU BÉ",
+          "Em chào chị, anh ấy nhờ em đưa cái này cho chị á. Ảnh thật sự là người tốt bụng.",
+          ""
+        ],
+        [
+          "CẬU BÉ",
+          "Anh ấy còn kêu em nói với chị là... anh ấy rất biết ơn vì hôm nay chị đã đưa anh ấy về nhà.",
+          ""
+        ],
+        [
+          "",
+          "Tôi nghe thấy tiếng khúc khích thân thiện gần đó khi tôi nhận thấy hai tai mình đang ửng hồng. Cố gắng giữ bình tĩnh, tôi nhận bó hoa nhồi bông và cảm ơn cậu bé.",
+          ""
+        ],
+        [
+          "",
+          "Hoàn thành xong nhiệm vụ, cậu bé chạy vội về phía Xavier với tiếng bước chân như tiếng mưa mà tôi tả ban nãy.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Phiếu mua tráng miệng đây, phần thưởng cho hoàn thành nhiệm vụ xuất sắc. Cảm ơn nhóc đã giúp anh.",
+          ""
+        ],
+        [
+          "CẬU BÉ",
+          "Cảm ơn đại ca!",
+          ""
+        ],
+        [
+          "",
+          "Cậu bé vui vẻ rời đi, tay cầm cây kem ốc quế có hai viên. Khi Xavier quay lại, tôi giơ ngón tay cái lên với anh.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Anh mua kem cho cậu bé ban nãy với một điều kiện à?",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Ừ, nhưng anh cũng muốn tặng hoa cho em.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Cô bé đó đã được phần thưởng khi chiến thắng một cuộc thi. Thì cô gái của anh giúp anh sạc năng lượng cũng nên được thưởng một phần.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Trong trường hợp đó, Xavier nên nhận được phần thưởng lớn hơn vì đã cứu thế giới và giúp hai đứa trẻ vui lên.",
+          ""
+        ],
+        [
+          "",
+          "Tôi chỉ vào món Kem ốc quế với ba vị siêu sang trên thực đơn.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Anh có nghĩ nó sẽ giúp anh sạc tới 90% không?",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Thật tốt khi chúng ta đã trưởng thành. Chúng ta có thể thưởng thức tất cả các hương vị mà chúng ta muốn.",
+          ""
+        ],
+        [
+          "",
+          "Ánh đèn lấp lánh nhiều màu sắc chiếu sáng quảng trường khi vài cơn gió thoảng qua mang theo hương hoa. Chúng tôi dạo bước trở lại theo con đường đã đi hôm nay.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Không khí trở nên mát mẻ hơn khi có hương thơm của hoa trong đấy.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Hoặc cũng có thể là do kem quá lạnh nên em đã phải hít vào nhiều hơn bình thường.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Em đang nói em nè, đừng đổ lỗi cho cây kem vô hại này.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Hợp lý.",
+          ""
+        ]
+      ]
+    },
+    "k1": {
+      "title": "KINDLED · 1",
+      "titleEn": "KINDLED · 1",
+      "lines": [
+        [
+          "",
+          "Khi chúng tôi đi ngang qua hội chợ thủ công lần nữa, tôi nhận thấy ngôi sao lúc chúng tôi ghé ngang đó đã chuyển sang màu xám xỉn.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Bạn anh đình công rồi kìa, Xavier.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Lễ hội quá bận rộn và sôi động. Chắc hẳn mọi người đều mệt mỏi vì làm thêm đến tận giờ này.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Đã thế còn không ai ở đây để giúp nó sạc lại. Cho nên nó không thể tiếp tục hoạt động được nữa.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "May là anh có em ở đây.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Anh đang khoe mẽ rồi đó.",
+          ""
+        ],
+        [
+          "",
+          "Một đốm sáng li ti trên đầu ngón tay Xavier. Nó luồn lách qua không khí trước khi len lỏi vào cái đèn ngôi sao bị vỡ kia.",
+          ""
+        ],
+        [
+          "",
+          "Khi nó gần nhấp nháy ánh đèn, thì thầm vào tai tôi, Xavier thủ thỉ.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Anh muốn nói với bạn thân của anh một điều. Mà đó cũng là điều anh đã nói với một ngôi sao từ rất, rất lâu rồi.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Một ngày nào đó, rồi sẽ có người ở bên cạnh khi anh ấy mệt mỏi. Họ sẽ trở thành chỗ dựa mà anh ấy có thể tin tưởng.",
+          ""
+        ],
+        [
+          "",
+          "Ánh sáng ấm áp chiếu xuống và làm dịu đi sự sắc nét của mọi thứ xung quanh chúng tôi. Trong một khoảnh khắc, tôi đắm chìm trong bầu không khí nhẹ nhàng này.",
+          ""
+        ],
+        [
+          "",
+          "Nhưng rồi-",
+          ""
+        ],
+        [
+          "XAVIER",
+          "...!",
+          ""
+        ],
+        [
+          "",
+          "Bộp một tiếng, viên kem chễm chệ nằm nhũn ra trên mặt đất. Nhân viên vừa va phải anh là dancer múa rối của chương trình đang xin lỗi Xavier rối rít.",
+          ""
+        ],
+        [
+          "",
+          "Nhìn vào chiếc kem ốc quế nhỏ bé còn sót lại đáng thương của Xavier và phần kem đang dần tan ra trên mặt đất, tôi cảm thấy hơi tội nghiệp cho anh ấy.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Tiếc ghê, anh còn chưa thử được miếng nào nhỉ?",
+          ""
+        ],
+        [
+          "",
+          "Tôi khom người xuống để dọn dẹp đống bừa bộn. Sau đó, Xavier lấy một tờ rơi, cuộn vài vòng rồi đặt lên viên kem đã rơi xuống đó.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Em nhìn nè, giống cua nón chưa.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Pfft...",
+          ""
+        ],
+        [
+          "",
+          "Cảm giác tụt hứng ban nãy tức khắc tan đi.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Mặc dù có hơi xui, nhưng chúng ta vẫn còn nhiều thời gian để bù đắp cho sự không may mắn này mà.",
+          ""
+        ],
+        [
+          "",
+          "Dọn dẹp đâu vào đó, Xavier nhẹ nhàng khoác vai tôi và hướng tôi nhìn về phía bầu trời đêm lấp lánh.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Em sẽ bỏ lỡ mất chương trình máy bay không người lái nếu như em cứ mãi nhìn xuống như thế đấy.",
+          ""
+        ],
+        [
+          "",
+          "Những chiếc máy bay không người lái tô màu cho bầu trời thêm nhiều họa tiết khác nhau. Vài tiếng thán phục kinh ngạc vang lên từ đám đông xung quanh.",
+          ""
+        ],
+        [
+          "",
+          "Màn trình diễn ngoạn mục thu hút hoàn toàn sự chú ý của tôi, tôi gọi Xavier. Sự bối rối đáp thay tiếng gọi của tôi vì không nghe thấy anh ấy trả lời, tôi dời tầm mắt về lại.",
+          ""
+        ],
+        [
+          "",
+          "Anh ấy đang ăn kem một cách nghiêm túc. Kem thì đang tan dần chảy giọt xuống tay anh ấy, anh liền liếm trọn nó mà gần như không suy xét thêm điều gì.",
+          ""
+        ],
+        [
+          "",
+          "Những luồng ánh sáng màu bạc rơi xuống từ bầu trời phía trên đầu anh. Chúng biến thành những họa tiết thậm chí còn chói lọi hơn, nhưng không gì có thể làm sao nhãng việc ăn kem của anh.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "?",
+          ""
+        ],
+        [
+          "",
+          "Thấy tôi nhìn anh không nói một hồi, anh ấy mới trở nên ngượng ngùng một xíu.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Cái này là em mua cho anh mà, anh không nên lãng phí nó chứ, mặc dù một phần đã bị rớt mất rồi.",
+          ""
+        ],
+        [
+          "",
+          "Tôi không thể ngừng cười trước sự đáng yêu của anh ấy. Tay tôi rút ra một miếng khăn giấy và đưa cho anh.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Bộ nó ngon lắm hả anh?",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Hơi ngọt quá.",
+          ""
+        ],
+        [
+          "",
+          "Tôi kiễng chân lên nếm thử miếng kem còn sót lại trên khoé môi anh.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Ngọt lịm luôn.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Sao em lại ăn kem của anh?",
+          ""
+        ],
+        [
+          "TÔI",
+          "Em chỉ muốn giúp anh thôi mò.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Cây kem là phần thưởng của anh. Đã là đồ của anh, lẽ ra em không được phép lén lấy từ anh.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Mà nếu em thích thì... chắc là chia sẻ với em một tí cũng được.",
+          ""
+        ],
+        [
+          "",
+          "Bóng anh đổ xuống che khuất tầm nhìn của tôi. Từ khóe mắt tôi, bầu trời lần nữa ánh lên sắc màu thiên hà rực rỡ.",
+          ""
+        ],
+        [
+          "",
+          "Các giác quan và suy nghĩ tôi lập tức bị xé toạc bởi vị ngọt ngào từ cây kem ốc quế, và sự dịu dàng từ nụ hôn tôi đang đón lấy.",
+          ""
+        ],
+        [
+          "",
+          "Chương trình biểu diễn máy bay không người lái đến hồi kết thúc, đám đông bắt đầu tản đi thì tôi cùng Xavier cũng đi về phía lối ra.",
+          ""
+        ]
+      ]
+    },
+    "end": {
+      "title": "END",
+      "titleEn": "END",
+      "lines": [
+        [
+          "",
+          "Điện thoại rung lên một hồi trong túi. Lòng tôi chùng xuống khi mở điện thoại lên.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Rắc rối to rồi, Xavier.",
+          ""
+        ],
+        [
+          "",
+          "Tôi giơ màn hình về phía Xavier cho anh ấy xem tin nhắn bên phía nhà hàng lẩu.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Chúng ta sắp hết giờ giữ bàn rồi.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Nếu chúng ta đi theo lối ra gần nhất và di chuyển nhanh chóng, mình vẫn có thể đến nơi kịp lúc.",
+          ""
+        ],
+        [
+          "",
+          "Xavier cầm tay tôi bắt đầu chạy không chút do dự nào.",
+          ""
+        ],
+        [
+          "",
+          "Trong gió thoang thoảng hương hoa. Cơn gió hè này lướt qua chúng tôi làm tóc và quần áo anh cứ thế tung bay.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Lần này không cần mật khẩu để nắm tay hả anh.",
+          ""
+        ],
+        [
+          "",
+          "Ngón cái của anh cong lại rồi ấn vào ngón cái tôi như thế muốn đóng dấu trên nó.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Đừng quên còn hệ thống sinh trắc học hiện đại nha.",
+          ""
+        ]
+      ]
+    }
+  }
+}

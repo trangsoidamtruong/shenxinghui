@@ -238,7 +238,7 @@ export const SLUG_MAP: Record<string, RouteConfigEntry> = {
     parentSlug: 'dating/falling-for-you',
     hasTransition: true,
     transitionDurationMs: 360,
-    titleVI: `Memoria · Hẹn hò | ${SITE_TITLE_VI}`,
+    titleVI: `Tư Niệm · Hẹn hò | ${SITE_TITLE_VI}`,
     titleEN: `Memoria · Dating | ${SITE_TITLE_EN}`,
   },
   'dating/falling-for-you/memoria/mem1': {
@@ -884,7 +884,7 @@ MEMORIA_CARDS.forEach((card) => {
     parentSlug: 'dating/falling-for-you/memoria',
     hasTransition: false,
     transitionDurationMs: 0,
-    titleVI: `${card.title} · Memoria | ${SITE_TITLE_VI}`,
+    titleVI: `${card.title} · Tư Niệm | ${SITE_TITLE_VI}`,
     titleEN: `${card.titleEn || card.title} · Memoria | ${SITE_TITLE_EN}`,
   };
 
@@ -910,7 +910,7 @@ MEMORIA_CARDS.forEach((card) => {
       parentSlug: cardSlug,
       hasTransition: false,
       transitionDurationMs: 0,
-      titleVI: `${card.title} · Bản dịch Memoria | ${SITE_TITLE_VI}`,
+      titleVI: `${card.title} · Bản dịch Tư Niệm | ${SITE_TITLE_VI}`,
       titleEN: `${card.titleEn || card.title} · Memoria Translation | ${SITE_TITLE_EN}`,
     };
 

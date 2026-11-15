@@ -1,0 +1,2752 @@
+{
+  "id": "mem_12",
+  "title": "Vấn Kiếm Quan Hoa",
+  "titleEn": "Blades and Blossoms",
+  "stars": 5,
+  "accent": "#9d7bff",
+  "bgImage": "https://res.cloudinary.com/trangsoidamtruong/image/upload/v1794664839/blades-and-blossoms.webp",
+  "poster": "https://res.cloudinary.com/trangsoidamtruong/image/upload/v1794664839/blades-and-blossoms.webp",
+  "youtube": "",
+  "totalChapters": 8,
+  "nodes": [
+    {
+      "id": "start",
+      "title": "START",
+      "titleEn": "START",
+      "next": [
+        "ep1"
+      ],
+      "x": 75,
+      "y": 0,
+      "w": 150,
+      "h": 30,
+      "kind": "start",
+      "hasBg": false,
+      "translated": false,
+      "end": false
+    },
+    {
+      "id": "ep1",
+      "title": "Episode · 1",
+      "titleEn": "Episode · 1",
+      "next": [
+        "ep2"
+      ],
+      "x": 75,
+      "y": 58,
+      "w": 150,
+      "h": 34,
+      "hasBg": false,
+      "translated": true,
+      "end": false
+    },
+    {
+      "id": "ep2",
+      "title": "Episode · 2",
+      "titleEn": "Episode · 2",
+      "next": [
+        "ep3"
+      ],
+      "x": 75,
+      "y": 120,
+      "w": 150,
+      "h": 34,
+      "hasBg": false,
+      "translated": true,
+      "end": false
+    },
+    {
+      "id": "ep3",
+      "title": "Episode · 3",
+      "titleEn": "Episode · 3",
+      "next": [
+        "ep4"
+      ],
+      "x": 75,
+      "y": 182,
+      "w": 150,
+      "h": 34,
+      "hasBg": false,
+      "translated": true,
+      "end": false
+    },
+    {
+      "id": "ep4",
+      "title": "Episode · 4",
+      "titleEn": "Episode · 4",
+      "next": [
+        "k1"
+      ],
+      "x": 50,
+      "y": 244,
+      "w": 200,
+      "h": 60,
+      "hasBg": true,
+      "translated": true,
+      "end": false
+    },
+    {
+      "id": "k1",
+      "title": "Kindled · 1",
+      "titleEn": "Kindled · 1",
+      "next": [
+        "k2"
+      ],
+      "x": 75,
+      "y": 332,
+      "w": 150,
+      "h": 34,
+      "hasBg": false,
+      "translated": true,
+      "end": false
+    },
+    {
+      "id": "k2",
+      "title": "Kindled · 2",
+      "titleEn": "Kindled · 2",
+      "next": [
+        "k3"
+      ],
+      "x": 75,
+      "y": 394,
+      "w": 150,
+      "h": 34,
+      "hasBg": false,
+      "translated": true,
+      "end": false
+    },
+    {
+      "id": "k3",
+      "title": "Kindled · 3",
+      "titleEn": "Kindled · 3",
+      "next": [
+        "end"
+      ],
+      "x": 75,
+      "y": 456,
+      "w": 150,
+      "h": 34,
+      "hasBg": false,
+      "translated": true,
+      "end": false
+    },
+    {
+      "id": "end",
+      "title": "END",
+      "titleEn": "END",
+      "next": [],
+      "x": 75,
+      "y": 518,
+      "w": 150,
+      "h": 34,
+      "hasBg": false,
+      "translated": true,
+      "end": true
+    }
+  ],
+  "chapters": {
+    "ep1": {
+      "title": "EPISODE · 1",
+      "titleEn": "EPISODE · 1",
+      "lines": [
+        [
+          "",
+          "Trên võ đài dựng lên giữa con phố nhộn nhịp, cờ phướn tung bay phấp phới và tiếng trống dồn dập như sóng biển.",
+          ""
+        ],
+        [
+          "",
+          "Dưới khán đài trái phải đều chật kín người xem, ai nấy đều không chớp mắt chăm chú dõi theo hai người đang tỉ thí trên võ đài.",
+          ""
+        ],
+        [
+          "",
+          "Bên trái là đại hán cầm đao, mỗi chiêu đều lăng lệ hung mãnh, chỉ thấy bổ thẳng chém ngang, quyền thế dồn dập. Vị hiệp khách trẻ phía bên phải lại bộ pháp ung dung, trường kiếm lướt đi tựa gió cuốn.",
+          ""
+        ],
+        [
+          "VỊ DU HIỆP ĐẾN XEM NÁO NHIỆT",
+          "Quả không hổ danh là “Kinh Hồng Nhất Kiếm” Thẩm Tinh Hồi. Dù chạm trán Kim Đao La Hán lừng lẫy tiếng tăm mà vẫn không hề rơi vào thế hạ phong.",
+          ""
+        ],
+        [
+          "NỮ ĐẠO SĨ TRẦM TĨNH",
+          "Đâu chỉ không rơi vào thế hạ phong, Thẩm Tinh Hồi vừa thi triển mấy chiêu “Lưu Tinh Cản Nguyệt”, “Hạc Quy Tùng Phong” đã hoàn toàn chế ngự được đối thủ rồi.",
+          ""
+        ],
+        [
+          "KHÁN GIẢ HIẾU SỰ",
+          "Nào nào, màn tỷ thí đặc sắc thế này sao có thể không đặt cược một phen chứ? Ta làm nhà cái đây, ai tới đặt tiền không?",
+          ""
+        ],
+        [
+          "",
+          "Dưới đài, mọi người vừa lục tục mở ván đặt cược, thì trên võ đài chớp mắt đã trôi qua mấy chục hiệp, tiếng đao kiếm va chạm vang lên không dứt.",
+          ""
+        ],
+        [
+          "TIỂU THIẾU GIA HOẠT BÁT",
+          "Ta nghe nói Thẩm Tinh Hồi xuất thân từ Lãm Tinh Môn, năm mười lăm tuổi đã chỉ bằng một chiêu “Phi Hồng Ẩm Tuyết” đánh bại ba vị trưởng lão của Hoa Sơn Kiếm Tông.",
+          ""
+        ],
+        [
+          "",
+          "(*Lãm Tinh Môn 揽星门; Lãm 揽: ôm ghì, kéo lấy / buộc chặt, bó chặt; Tinh 星: ngôi sao)",
+          ""
+        ],
+        [
+          "TIỂU THIẾU GIA HOẠT BÁT",
+          "Mười sáu tuổi đã giành được ngôi đầu tại Đại Hội Vấn Kiếm, một trận thành danh khắp giang hồ, đến cả lão chưởng môn Lãm Tinh Môn cũng từng ngỏ ý muốn truyền vị cho y…",
+          ""
+        ],
+        [
+          "NỮ ĐẠO SĨ TRẦM TĨNH",
+          "Lãm Tinh Môn… dẫu những năm gần đây dần suy vi, song đặt vào mười năm trước thì cũng từng là danh môn chính phái lẫy lừng tiếng tăm đấy.",
+          ""
+        ],
+        [
+          "VỊ DU HIỆP ĐẾN XEM NÁO NHIỆT",
+          "Nói ra cũng lạ, Lãm Tinh Môn từng có ý để Thẩm Tinh Hồi kế nhiệm chức chưởng môn, vậy mà y lại thẳng thừng từ chối, rời khỏi sư môn, thật khiến người ta không khỏi thở dài tiếc nuối mà.",
+          ""
+        ],
+        [
+          "THIẾU NỮ DÕI THEO ĐẾN XUẤT THẦN",
+          "Không làm chưởng môn thì đã sao? Thẩm thiếu hiệp dung mạo, võ công đều xuất chúng như vậy, thử hỏi có ai lại không đem lòng mến mộ khuynh tâm chứ…",
+          ""
+        ],
+        [
+          "TA",
+          "Cảm phiền nhường đường…",
+          ""
+        ],
+        [
+          "",
+          "Khi ta vất vả chen được lên phía trước võ đài, vừa hay trông thấy đúng lúc thấy trường kiếm trong tay Thẩm Tinh Hồi bỗng chuyển hướng, thoáng chốc đã lấy nhu hóa cương, nhẹ nhàng phá tan thế công ngàn cân của đối phương.",
+          ""
+        ],
+        [
+          "",
+          "Liếc thấy vài thiếu nữ bên cạnh nhìn lên với ánh mắt ngưỡng mộ không thể che giấu, trong lòng ta bất giác khẽ thở dài.",
+          ""
+        ],
+        [
+          "TA",
+          "Ta mới rời đi có một lát thôi… vậy mà đại sư huynh lại bắt đầu phô trương phong thái rồi.",
+          ""
+        ],
+        [
+          "",
+          "Trên bàn cược, tất cả mọi người đều dồn tiền đặt vào tên Thẩm Tinh Hồi, phía còn lại thì trống không, chẳng có lấy một đồng.",
+          ""
+        ],
+        [
+          "",
+          "Ta thoáng do dự trong giây lát, cuối cùng vẫn rút ra thỏi bạc còn sót lại duy nhất trong người.",
+          ""
+        ],
+        [
+          "TA",
+          "Ta cược Kim Đao La Hán sẽ thắng.",
+          ""
+        ],
+        [
+          "KHÁN GIẢ HIẾU SỰ",
+          "Tiểu cô nương chắc chứ? Có muốn nhìn xem kỹ diễn biến trên đài thêm chút nữa rồi hẵng quyết không?",
+          ""
+        ],
+        [
+          "TA",
+          "Không cần đâu, ta…",
+          ""
+        ],
+        [
+          "TA",
+          "!",
+          ""
+        ],
+        [
+          "",
+          "Một thanh cương đao bất ngờ từ trên không giáng xuống, một nhát xuyên thủng cả bàn cược, đó chính là binh khí của vị Kim Đao La Hán kia.",
+          ""
+        ],
+        [
+          "",
+          "Ta cứng đờ cổ mà ngoảnh đầu, chỉ thấy Thẩm Tinh Hồi chậm rãi tra kiếm vào vỏ, ánh mắt như cười như không vừa khéo dừng lại trên người ta.",
+          ""
+        ],
+        [
+          "",
+          "Tỷ thí vừa dứt, vị Kim Đao La Hán liền sảng khoái nhận thua, lại còn tặng cho Thẩm Tinh Hồi một khối ngọc liệu được truyền rằng vô cùng hiếm có khó tìm.",
+          ""
+        ],
+        [
+          "",
+          "Thẩm Tinh Hồi thì tùy ý nhét khối ngọc ấy vào ngực áo, xoay người liền ngồi xuống một quán mì ven đường.",
+          ""
+        ],
+        [
+          "",
+          "Thẩm Tinh Hồi cầm lấy, tung nhẹ vào lòng ta, rồi quay người rời đi, chỉ để lại đám đông ồn ào phía sau.",
+          ""
+        ],
+        [
+          "CHỦ QUÁN",
+          "Mì của hai vị đây, mời dùng thong thả.",
+          ""
+        ],
+        [
+          "TA",
+          "Đa tạ… Này, huynh làm gì vậy?",
+          ""
+        ],
+        [
+          "",
+          "Thẩm Tinh Hồi trực tiếp kéo cả hai bát mì về trước mặt mình, rồi cầm đũa gõ nhẹ một cái lên mu bàn tay ta.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Câu này phải là ta hỏi mới đúng. Ban nãy muội làm gì đấy?",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Rõ ràng muội là tiểu sư muội ta yêu thích nhất, vậy mà lại đi cổ vũ một kẻ chẳng liên can gì thắng cuộc sao?",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Hiện giờ tâm trạng ta không tốt, nên hai bát mì này đều thuộc về ta.",
+          ""
+        ],
+        [
+          "TA",
+          "Ta chỉ là… muốn thử xem có thể một đêm phát tài được hay không thôi.",
+          ""
+        ],
+        [
+          "",
+          "Ta vừa bấm đốt ngón tay vừa tính toán từng khoản cho huynh ấy nghe.",
+          ""
+        ],
+        [
+          "TA",
+          "Sư huynh mấy ngày qua luận võ với người ta thì làm vỡ năm vò rượu, hành hiệp lại tiện tay cuỗm luôn một con la của tiêu cục…",
+          ""
+        ],
+        [
+          "",
+          "(*Tiêu cục: cách gọi tập thể bảo tiêu đầu đời nhà Thanh)",
+          ""
+        ],
+        [
+          "TA",
+          "Hôm qua còn cho một cặp ông cháu chạy nạn không ít bạc nữa, rồi lại…",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Muội ăn mì đi, ăn nhiều một chút.",
+          ""
+        ],
+        [
+          "",
+          "Thẩm Tinh Hồi ân cần đẩy bát mì trở lại trước mặt ta, còn múc thêm vào đó một muỗng đậu rang.",
+          ""
+        ],
+        [
+          "",
+          "Ngay lúc ấy, ông chủ quán bê đến mấy hộp to nhỏ lẫn lộn kèm theo một xấp thư đặt trước bàn bọn ta.",
+          ""
+        ],
+        [
+          "CHỦ QUÁN",
+          "Thẩm thiếu hiệp à, có mấy cô nương ở bên kia nhờ ta thay mặt chuyển mấy món này đến tay ngài.",
+          ""
+        ],
+        [
+          "",
+          "…Không cần hỏi cũng biết, nhất định là mấy cô nương ái mộ Thẩm Tinh Hồi đưa tới.",
+          ""
+        ],
+        [
+          "TA",
+          "“Tiểu sư muội ta yêu thích nhất gì chứ”, rõ ràng là ai huynh cũng thích… đồ gạt người.",
+          ""
+        ],
+        [
+          "",
+          "Ta nhỏ giọng lẩm bẩm, vùi đầu vào bát mì. Không ngờ Thẩm Tinh Hồi thính tai quá, lập tức nghiêng người ghé sát lại.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Muội ăn giấm rồi à?",
+          ""
+        ],
+        [
+          "",
+          "(*Ăn giấm: ghen)",
+          ""
+        ],
+        [
+          "TA",
+          "…Không có giấm gì hết, ở đây chỉ có dầu ớt thôi.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Đương nhiên muội là tiểu sư muội ta thích nhất rồi, nếu không sao ta lại để muội thua sạch hết rồi mới mời muội ăn mì chứ.",
+          ""
+        ],
+        [
+          "",
+          "Gắp vội mấy đũa mì, ta lau sạch miệng, rồi ngồi ngay ngắn đoan chính.",
+          ""
+        ],
+        [
+          "TA",
+          "Đa tạ sư huynh đã mời muội ăn mì. Ân tình này muội không biết báo đáp sao cho hết, e rằng từ nay về sau cũng chẳng còn bao nhiêu cơ hội để đền đáp sư huynh nữa.",
+          ""
+        ],
+        [
+          "TA",
+          "Sau này nếu còn hữu duyên gặp lại, muội nhất định mời sư huynh đi ăn thịt.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Ý gì đây, muội định đi đâu?",
+          ""
+        ],
+        [
+          "",
+          "Ta lấy ra từ ống tay áo một phong mật thư do chưởng môn vừa gửi tới không lâu trước đó, lặng lẽ đưa tới trước mặt y.",
+          ""
+        ],
+        [
+          "TA",
+          "Ta vốn theo lệnh chưởng môn đến mời sư huynh về Lãm Tinh Môn. Hai năm đã qua mà việc vẫn chẳng thành, e là đã phụ lòng mong mỏi của sư môn.",
+          ""
+        ],
+        [
+          "TA",
+          "Chiếu theo môn quy, ta phải lập tức quay về lĩnh phạt rồi. Sư huynh đã tốt thì tốt cho trót, có thể cho ta xin hai lạng bạc làm lộ phí chăng?",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "……",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Muội muốn trở về sao?",
+          ""
+        ],
+        [
+          "TA",
+          "…Ta có thể sống đến hôm nay, đều là nhờ ân dưỡng dục và giáo huấn của Lãm Tinh Môn cả.",
+          ""
+        ],
+        [
+          "TA",
+          "Cho nên, ta nhất định không thể trái lệnh sư môn được.",
+          ""
+        ],
+        [
+          "",
+          "Thần sắc Thẩm Tinh Hồi có phần khó đoán, ta cúi đầu, đè nén xao động trong lòng, giả vờ nói đùa.",
+          ""
+        ],
+        [
+          "TA",
+          "Dĩ nhiên, nếu giờ sư huynh chịu theo ta trở về thì không còn gì tốt hơn. Nhưng ta đoán sư huynh nhất định sẽ không muốn.",
+          ""
+        ],
+        [
+          "TA",
+          "Chỉ có điều… Sư huynh à, năm ấy huynh vì cớ gì mà rời Lãm Tinh Môn vậy?",
+          ""
+        ],
+        [
+          "",
+          "Không một ai hay biết tại sao ba năm về trước Thẩm Tinh Hồi lại từ bỏ ngôi vị chưởng môn và tiền đồ rộng mở mà dứt khoát rời khỏi Lãm Tinh Môn.",
+          ""
+        ],
+        [
+          "",
+          "Lão chưởng môn đã thử tất cả phương kế, cả mềm lẫn cứng mà vẫn không thể kéo huynh ấy về được.",
+          ""
+        ],
+        [
+          "",
+          "Cuối cùng, trọng trách này lại rơi vào tay ta.",
+          ""
+        ],
+        [
+          "",
+          "Là sư muội của Thẩm Tinh Hồi, giữa ta và huynh ấy cũng có chút tình đồng môn, hẳn có thể làm huynh ấy mềm lòng… Kỳ lạ là, lúc ta tìm được Thẩm Tinh Hồi, huynh ấy tuy không đáp ứng theo ta trở về, song cũng không thẳng tay đuổi ta đi như khi đối với đồng môn khác.",
+          ""
+        ],
+        [
+          "",
+          "Cứ như thế, ta mơ hồ ở lại bên cạnh Thẩm Tinh Hồi, theo huynh ấy băng núi vượt biển, du hành chốn giang hồ.",
+          ""
+        ],
+        [
+          "",
+          "Đương nhiên ta vẫn kiên trì tìm cách đưa huynh ấy trở về, chỉ là hết lần này đến lần khác đều thất bại…",
+          ""
+        ],
+        [
+          "",
+          "Suốt hai năm qua, ta đã nhiều lần dò hỏi nguyên do Thẩm Tinh Hồi rời đi, nhưng huynh ấy trước sau vẫn chưa từng trả lời.",
+          ""
+        ],
+        [
+          "",
+          "Lần này huynh ấy vẫn không nói cho ta biết, chỉ là nhìn phong mật thư kia, rồi lặp lại câu hỏi ban nãy.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Ta không hỏi muội có phải trở về hay không, mà là hỏi muội có muốn trở về không.",
+          ""
+        ],
+        [
+          "TA",
+          "Có gì khác nhau sao?",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "……",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Lãm Tinh Môn phái muội đến, muội liền đến. Ta bảo muội ở lại, muội liền ở lại sao? Muội đã chọn ở lại, vậy mà giờ chỉ một tờ giấy lại có thể chi phối con đường tương lai của muội.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Giả như không có tờ giấy này thì muội sẽ chọn làm gì, muội sẽ đi đâu đây?",
+          ""
+        ],
+        [
+          "TA",
+          "Nhưng ta… ta rồi cũng sẽ có một ngày phải quay về thôi mà.",
+          ""
+        ],
+        [
+          "",
+          "Thẩm Tinh Hồi hít sâu một hơi, bỗng nhiên vo nát phong mật thư rồi ném đi.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Ta sẽ theo muội trở về Lãm Tinh Môn.",
+          ""
+        ],
+        [
+          "TA",
+          "!",
+          ""
+        ],
+        [
+          "",
+          "Ta còn chưa kịp vui mừng, Thẩm Tinh Hồi đã nhấn ta trở lại ghế ngồi.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Nhưng trước hết, ta muốn tham gia Đại Hội Vấn Kiếm năm nay, đoạt lấy hạng nhất một lần nữa, rồi mới có thể theo muội trở về Lãm Tinh Môn.",
+          ""
+        ],
+        [
+          "TA",
+          "…Tất nhiên là được rồi!",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Vậy cứ thế mà định. Trước khi Đại Hội Vấn Kiếm kết thúc, không được nhắc đến chuyện rời đi nữa.",
+          ""
+        ],
+        [
+          "",
+          "Huynh ấy lại gắp thêm một quả trứng ốp vào bát mì của ta.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Ăn nhanh đi.",
+          ""
+        ],
+        [
+          "",
+          "Ta vội vàng vùi đầu vào bát mì lần nữa, nhưng vừa cắn sợi mì, trong lòng ta lại nảy lên nghi hoặc.",
+          ""
+        ],
+        [
+          "",
+          "Đoạt giải nhất tại Đại Hội Vấn Kiếm đối với Thẩm Tinh Hồi vốn chẳng phải việc khó. Vì sao huynh ấy lại đột nhiên đưa ra điều kiện này?",
+          ""
+        ],
+        [
+          "",
+          "Huynh ấy thật sự muốn trở về Lãm Tinh Môn, nên mượn đại hội làm bậc thềm bước xuống, hay là… huynh ấy còn toan tính điều gì khác nữa?",
+          ""
+        ]
+      ]
+    },
+    "ep2": {
+      "title": "EPISODE · 2",
+      "titleEn": "EPISODE · 2",
+      "lines": [
+        [
+          "",
+          "Tương truyền nhiều năm trước, vài vị tông sư võ lâm danh chấn giang hồ đã rộng phát anh hùng thiếp, mời quần hùng thiên hạ tụ hội tại Vấn Kiếm Sơn để luận bàn võ nghệ.",
+          ""
+        ],
+        [
+          "",
+          "Đó chính là tiền thân của Đại Hội Vấn Kiếm. Còn nay, nó đã trở thành võ lâm thịnh sự được thiên hạ chú mục nhất.",
+          ""
+        ],
+        [
+          "",
+          "(*Thịnh sự: việc lớn lao, cao đẹp, sự kiện long trọng)",
+          ""
+        ],
+        [
+          "",
+          "(*Chú mục: chăm chú dõi theo)",
+          ""
+        ],
+        [
+          "TA",
+          "“Đại Hội Vấn Kiếm cứ ba năm lại được tổ chức một lần tại Vấn Kiếm Sơn, phàm là người trong võ lâm đều có thể đến luận kiếm.”",
+          ""
+        ],
+        [
+          "TA",
+          "“Đại hội lấy võ luận đạo, mượn kiếm kết giao, bất kể xuất thân sang hèn, võ công cao thấp, ai cũng có thể tham gia tỷ thí.”",
+          ""
+        ],
+        [
+          "",
+          "Thoạt trước Thẩm Tinh Hồi đã khéo léo từ chối lời mời của Đại Hội Vấn Kiếm, nay vừa đổi ý thì Đại Hội Vấn Kiếm đã lập tức gửi thiếp mời rồi.",
+          ""
+        ],
+        [
+          "",
+          "Song ngày đại hội đã kề, còn chưa đầy hai tháng nữa. Bọn ta vốn định sau khi rời Lãm Tinh Môn xuôi Nam theo lời mời của cố hữu, nay đành phải vội vàng đổi hướng lên đường.",
+          ""
+        ],
+        [
+          "",
+          "Ta vừa xem thiếp mời của Đại Hội Vấn Kiếm vừa tính toán lộ trình.",
+          ""
+        ],
+        [
+          "TA",
+          "Từ đây tới Vấn Kiếm Sơn ít nhất cũng phải mất một tháng, lại có vài đoạn đường bị mưa lũ cuốn hỏng. Sư huynh, chúng ta vẫn nên nhanh lên…",
+          ""
+        ],
+        [
+          "KIẾM KHÁCH VEN ĐƯỜNG",
+          "Các hạ có phải là Thẩm thiếu hiệp Thẩm Tinh Hồi không? Tại hạ đã sớm ngưỡng mộ đại danh, không biết ngài có thể cùng tại hạ tỷ thí một phen chăng?",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Cầu còn chẳng được, xin mời.",
+          ""
+        ],
+        [
+          "TA",
+          "……",
+          ""
+        ],
+        [
+          "",
+          "Ta cưỡi ngựa nhỏ tiếp tục lên đường, lại sờ thử túi tiền còm cõi trong ngực.",
+          ""
+        ],
+        [
+          "TA",
+          "Vài ngày nữa là vào thành rồi, phải nghĩ cách kiếm chút tiền thôi. Không biết ở đó có cho bán nghệ không.",
+          ""
+        ],
+        [
+          "",
+          "(*Bán nghệ: Biểu diễn tài năng như là cầm kỳ thi họa,..)",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Cụ à, guồng nước này của cụ hình như khác với chỗ khác. Là do cụ tự chế tác sao?",
+          ""
+        ],
+        [
+          "LÃO GIẢ",
+          "Người trẻ tuổi à, đây là tuyệt kỹ độc môn của ta đấy. Nào lại đây, để ta chỉ dạy cho cậu thật kỹ……",
+          ""
+        ],
+        [
+          "TA",
+          "……",
+          ""
+        ],
+        [
+          "",
+          "Mặt trời đã lên cao, ta nhìn quanh tìm một lối nhỏ rợp bóng cây cho dễ đi, phía sau cách đó không xa lại vọng đến tiếng khóc thê lương.",
+          ""
+        ],
+        [
+          "THIẾU NỮ ĐƯỢC CỨU",
+          "Đa tạ công tử đã ra tay tương trợ… nếu không có công tử, tiểu nữ e đã bị bọn cường hào kia bắt đi rồi…",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Chỉ là chút việc nhỏ không đáng nhắc tới. Nhân trời còn chưa tối, cô nương mau về nhà đi.",
+          ""
+        ],
+        [
+          "THIẾU NỮ ĐƯỢC CỨU",
+          "Ân tình của công tử, tiểu nữ nguyện kết cỏ ngậm vành, trọn đời không quên.",
+          ""
+        ],
+        [
+          "",
+          "(*Kết cỏ ngậm vành: chỉ sự đền ơn đáp nghĩa, xuất phát từ chuyện của cậu bé Dương Bảo thời Đông Hán)",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Kết cỏ ngậm vành thì không cần đâu…",
+          ""
+        ],
+        [
+          "THIẾU NỮ ĐƯỢC CỨU",
+          "Vậy tiểu nữ lấy thân này báo đáp thì sao?",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Sư muội, cứu ta với…",
+          ""
+        ],
+        [
+          "TA",
+          "……",
+          ""
+        ],
+        [
+          "",
+          "Cứ thế vừa đi vừa gặp đủ chuyện ngoài ý muốn mấy ngày liền, cuối cùng bọn ta cũng đến thành Cẩm Dương, tạm thời chấm dứt những ngày dãi gió dầm sương.",
+          ""
+        ],
+        [
+          "",
+          "Trên phố người qua kẻ lại đông như mắc cửi, hoa nở tựa gấm, không khí phồn thịnh lan khắp thành, đâu đâu cũng phảng phất hương hoa quyện cùng mùi thơm của đủ loại quà bánh.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Sư muội đang sợ ta bỏ đi à?",
+          ""
+        ],
+        [
+          "",
+          "Thẩm Tinh Hồi lắc lắc tay áo đang bị ta nắm chặt.",
+          ""
+        ],
+        [
+          "TA",
+          "Hoa nhiều dễ loạn mắt, ta mà không giữ chặt huynh thì biết đâu huynh lại bị thứ gì đó câu mất hồn thì sao.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Phải phải, tiểu sư muội gặp chuyện gì cũng lòng vững như đá, thật khiến ta khâm phục.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Nhưng nếu đã hành tẩu giang hồ thì chi bằng cứ thuận theo lòng mà kết giao đôi chút, như vậy mới không phụ cảnh đẹp dọc đường, đúng không?",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Để ta nói cho muội một bí mật. Lão nông chúng ta gặp mấy hôm trước thật ra là một cao thủ tuyệt đỉnh đấy. Cụ ấy còn truyền cho ta một môn tuyệt kỹ độc môn.",
+          ""
+        ],
+        [
+          "TA",
+          "Là gì thế?",
+          ""
+        ],
+        [
+          "",
+          "Thẩm Tinh Hồi nghiêm túc giơ hai ngón tay lên vạch một đường trong không trung, rồi bất chợt đâm sượt qua bên tai ta.",
+          ""
+        ],
+        [
+          "",
+          "Ta còn chưa kịp phản ứng, giữa hai ngón tay huynh ấy đã kẹp một đóa hoa rơi diễm lệ đưa đến trước mắt ta.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Chiêu này gọi là ‘Vân Gian Thám Hoa Thủ’, tinh diệu ở chỗ hư thực khó phân, trong mềm dịu ẩn phong mang*. Đây vốn là tuyệt học thất truyền đã lâu, không ngờ trời ban cơ duyên để ta lĩnh hội được chiêu này. Muội muốn học không?",
+          ""
+        ],
+        [
+          "",
+          "(*Bản gốc: nhu trung tàng phong - trong dịu dàng mềm mại ẩn chứa sắc bén)",
+          ""
+        ],
+        [
+          "",
+          "(* ── Lựa chọn 1 ──)",
+          ""
+        ],
+        [
+          "TA",
+          "…Muốn.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Một tuyệt kỹ như vậy không thể truyền không công được. Để ta nghĩ xem nào… Được rồi, nếu muội muốn lĩnh hội tuyệt học này thì phải mua cái bánh nướng lớn nhất ở quầy bên kia cho ta.",
+          ""
+        ],
+        [
+          "TA",
+          "Gì rẻ dữ vậy? Ta bắt đầu hoài nghi đây có thật sự là tuyệt học thất truyền không rồi đó.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Muội là sư muội yêu thích nhất của ta, đương nhiên ta phải ưu ái cho muội rồi. Nếu muội không muốn thì thôi vậy.",
+          ""
+        ],
+        [
+          "TA",
+          "Ồ, sư huynh thật là khoan dung độ lượng. Đa tạ đa tạ…",
+          ""
+        ],
+        [
+          "",
+          "(* ── Lựa chọn 2 ──)",
+          ""
+        ],
+        [
+          "TA",
+          "…Sư huynh à, có phải huynh đang lừa ta không vậy?",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Ta có ý tốt muốn truyền tuyệt học như vậy cho muội mà muội lại nghĩ ta như thế sao?",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Thôi vậy, là ta tự mình đa tình.",
+          ""
+        ],
+        [
+          "",
+          "(*Tự mình đa tình: ảo tưởng, tự đa tình, tưởng người kia cũng thích mình)",
+          ""
+        ],
+        [
+          "TA",
+          "Ta… ta xin lỗi mà. Là ta tự lấy lòng tiểu sư muội mà đo bụng sư huynh rồi.",
+          ""
+        ],
+        [
+          "",
+          "(*Có vẻ như là chế lại của câu: Lấy bụng tiểu nhân đo lòng quân tử)",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "…Rồi sao nữa? Muội chỉ nói suông vậy thôi sao?",
+          ""
+        ],
+        [
+          "TA",
+          "…Xin sư huynh chỉ dạy, sư muội dù vào nước sôi lửa bỏng cũng không từ.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Vào nước sôi lửa bỏng làm gì? Lỡ muội bị thương thì người đau lòng vẫn là ta mà.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Muội đi mua cho ta cái bánh nướng to nhất, nhân toàn là thịt thì ta sẽ tha lỗi cho muội.",
+          ""
+        ],
+        [
+          "TA",
+          "Ông chủ, cho hai cái bánh nướng. Một cái lớn nhất, thịt càng nhiều càng tốt, còn cái kia thì…",
+          ""
+        ],
+        [
+          "CHƯỞNG QUỸ TÚY NGUYỆT LÂU",
+          "Thẩm công tử đó ư? Ôi chao, hai năm qua ngài biệt tăm nơi nào, sao chẳng thấy ghé Túy Nguyệt Lâu bọn ta nữa vậy?",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Liễu chưởng quỹ? Quả thật đã lâu không gặp rồi.",
+          ""
+        ],
+        [
+          "TA",
+          "(Túy Nguyệt Lâu ư?)",
+          ""
+        ],
+        [
+          "",
+          "Ta giật mình quay đầu lại thì thấy một tòa lầu các rực rỡ hoa lệ. Trước cửa, vị chưởng quỹ kia đang cười phá lên đến rung rinh nhành hoa.",
+          ""
+        ],
+        [
+          "",
+          "Phóng mắt vào trong thì thấy thấp thoáng hiện ra bao ca cơ vũ kỹ phong tư yểu điệu.",
+          ""
+        ],
+        [
+          "CHƯỞNG QUỸ TÚY NGUYỆT LÂU",
+          "Từ khi công tử rời đi, Dung Cơ đã lâu không được gặp ngài, suốt ngày ủ rũ, cơm cũng ăn ít đi, gầy rộc cả người, đến mức khiến người ta không khỏi xót xa.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Là ta suy nghĩ chưa chu toàn, trước khi đi còn chưa từ biệt nàng đàng hoàng.",
+          ""
+        ],
+        [
+          "",
+          "Thẩm Tinh Hồi dường như là người quen cũ của Liễu chưởng quỹ, chuyện trò hàn huyên hồi lâu mới quay về phía ta đang ôm bánh chờ trước sạp.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Sư muội à, ta vào trong thăm Dung Cơ một lát, muội có muốn đi cùng không?",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Ta quên chưa nói, Dung Cơ chính là hoa khôi của Túy Nguyệt Lâu. Hai năm trước khi ta đi ngang qua Cẩm Dương thành có duyên gặp gỡ nàng.",
+          ""
+        ],
+        [
+          "TA",
+          "…！",
+          ""
+        ],
+        [
+          "",
+          "Lòng ta rối như tơ vò, chỉ có thể miễn cưỡng dùng giọng điềm tĩnh đáp lại.",
+          ""
+        ],
+        [
+          "TA",
+          "Sư huynh ôn chuyện với cố nhân, ta theo vào e rằng không thích hợp lắm. Ta… Ta ở ngoài chờ huynh là được.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Có gì mà không thích hợp chứ?",
+          ""
+        ],
+        [
+          "",
+          "Thẩm Tinh Hồi không truy vấn nữa, huynh ấy nhẹ nhàng xoa đầu ta, để lại một câu ‘Ta đi một chút về liền’ rồi theo thị nữ dẫn lối mà vào trong.",
+          ""
+        ],
+        [
+          "TA",
+          "……",
+          ""
+        ],
+        [
+          "TA",
+          "Thẩm Tinh Hồi, huynh là cái đồ…!",
+          ""
+        ],
+        [
+          "",
+          "Bao nhiêu lời không hay lượn lờ nơi đầu môi, cuối cùng ta chỉ có thể tức tối cắn phập một miếng bánh.",
+          ""
+        ],
+        [
+          "TA",
+          "(Huynh cứ vào trong mà hàn huyên với Dung Cơ của huynh đi, còn hai cái bánh này ta đều không chừa cho huynh đâu!)",
+          ""
+        ],
+        [
+          "TA",
+          "Sao còn chưa ra nữa? Chẳng phải đã nói ‘Ta đi một chút về liền’ cơ à!",
+          ""
+        ],
+        [
+          "",
+          "Hai cái bánh đều đã ăn hết mà ta vẫn chẳng thấy bóng dáng Thẩm Tinh Hồi đâu, lửa giận trong lòng ta bỗng dưng bừng lên dữ dội.",
+          ""
+        ],
+        [
+          "TA",
+          "(Hơn nữa chúng ta còn phải kiếm khách điếm đó, ta làm vậy tất cả cũng là vì nghĩ cho huynh thôi đấy nhé…!)",
+          ""
+        ],
+        [
+          "",
+          "Ta lấy hết dũng khí bước đến trước cửa Túy Nguyệt Lâu, cất tiếng gọi Liễu chưởng quỹ đang tiếp khách lại.",
+          ""
+        ],
+        [
+          "TA",
+          "Liễu chưởng quỹ, sư huynh của ta hiện giờ đang ở đâu vậy?",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Để muội ấy ngắm một phen xem có phải dung mạo nàng lại đẹp hơn trước rồi không đi?",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Sao lại thẹn thùng rồi? Chẳng phải trước đây nàng thích ta ôm nhất sao…",
+          ""
+        ],
+        [
+          "TA",
+          "……",
+          ""
+        ],
+        [
+          "TA",
+          "Sư huynh, nói như là đủ rồi…",
+          ""
+        ],
+        [
+          "",
+          "Ta nghiến răng đẩy cửa phòng ra, vừa toan viện cái cớ đã chuẩn bị trước thì bỗng nghẹn lời.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Nào, Dung Cơ, chào vị tỷ tỷ này một tiếng đi.",
+          ""
+        ],
+        [
+          "",
+          "Thẩm Tinh Hồi bế ‘Dung Cơ’ lên, hóa ra đó là một con thỏ trắng béo múp. Huynh ấy cầm lấy một chân trước của nó rồi vẫy vẫy về phía ta.",
+          ""
+        ],
+        [
+          "TA",
+          "…Đây… chính là Dung Cơ à?",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Phải đó, trước đây nàng ấy thật ra tên là ‘Nhung Cơ’, ‘nhung’ trong ‘lông xù mềm mại như nhung’ ấy.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Muội nhìn xem, bộ lông, đôi tai, cả đôi mắt của nó nữa. Có phải rất đẹp không? Xứng làm hoa khôi nhỉ?",
+          ""
+        ],
+        [
+          "TA",
+          "Quả thật… rất xinh đẹp.",
+          ""
+        ],
+        [
+          "",
+          "Thế rốt cuộc lúc nãy ta tức tối làm chi vậy trời? Ta bất lực ngồi bệt xuống chiếu, ôm đầu thở dài.",
+          ""
+        ],
+        [
+          "",
+          "Liếc thấy Thẩm Tinh Hồi lộ rõ vẻ ‘ta biết ngay mà’, cơn giận trong ta lại bốc lên.",
+          ""
+        ],
+        [
+          "TA",
+          "Rõ ràng là huynh cố ý.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Ta cố ý gì chứ? Ta không hiểu muội đang nói gì hết.",
+          ""
+        ],
+        [
+          "",
+          "Huynh ấy ngồi xuống sát bên ta, bàn tay thuần thục gãi lớp lông mềm trên lưng Dung Cơ.",
+          ""
+        ],
+        [
+          "TA",
+          "Nhìn nó chẳng có chút nào giống dáng vẻ ăn ít đi cả.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Sao lại không? Muội nhìn kỹ đi, nó gầy đến mức… bị cằm đôi rồi kìa.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Đây, muội ôm nó một chút đi. Đừng giận nữa được không?",
+          ""
+        ],
+        [
+          "TA",
+          "Ta không biết bế thỏ đâu…",
+          ""
+        ],
+        [
+          "",
+          "Trong lúc hoảng loạn ta không để ý lực tay, Dung Cơ kêu một tiếng rồi đạp mạnh chân, chui đầu vào lòng Thẩm Tinh Hồi đòi gãi tiếp.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Đừng sợ. Tiểu sư muội của ta là một cô nương rất rất tốt, sẽ không làm hại ngươi đâu.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Thử lại xem.",
+          ""
+        ],
+        [
+          "",
+          "Thẩm Tinh Hồi toan ôm Dung Cơ đưa cho ta, ta vô thức lùi về sau một bước.",
+          ""
+        ],
+        [
+          "TA",
+          "Thôi bỏ đi… Từ nhỏ đến lớn ta chỉ học được cách cầm kiếm mà thôi.",
+          ""
+        ],
+        [
+          "TA",
+          "Những thứ nhỏ nhắn, mấy con vật đáng yêu mà người ta thường thích… có lẽ không hợp với ta lắm.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Ai bảo thế? Để ta dạy muội.",
+          ""
+        ],
+        [
+          "",
+          "Huynh ấy xoay người ngồi đối diện ta, một tay đặt Dung Cơ lên đầu gối, tay kia nắm lấy tay ta, dẫn ta lại gần nó.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Trước hết hãy chậm rãi tiếp cận nó từ phía chính diện, để nó nhìn thấy động tác của muội mà hạ bớt cảnh giác.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Cứ vuốt theo chiều lông của nó, khẽ khàng xoa đầu nó đi… Muội nhìn kìa, nó nheo mắt lại rồi. Vậy là nó bắt đầu thích muội rồi đó.",
+          ""
+        ],
+        [
+          "",
+          "Dưới sự chỉ dẫn của Thẩm Tinh Hồi mà chẳng bao lâu sau, Dung Cơ lại trực tiếp ngủ trong lòng ta luôn.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Muội xem đó. Tay muội ngoài trừ cầm kiếm thì cũng có thể chăm sóc nâng niu một bé thỏ nhỏ mà.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Những điều muội có thể làm được nhiều hơn rất nhiều so với những gì muội vẫn nghĩ đó.",
+          ""
+        ],
+        [
+          "TA",
+          "Suỵt… huynh làm nó giật mình bây giờ.",
+          ""
+        ],
+        [
+          "",
+          "Ta cố tình lảng sang đề tài khác, tay khẽ vuốt đỉnh đầu Dung Cơ, song trong lòng lại lặng lẽ dậy sóng.",
+          ""
+        ],
+        [
+          "",
+          "Qua một lúc lâu, Dung Cơ vẫn ngủ say, ta cũng lơ mơ muốn ngủ, chợt nghe ngoài cửa vọng vào tiếng người trò chuyện.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Làm phiền rồi, đa tạ.",
+          ""
+        ],
+        [
+          "???",
+          "Thẩm công tử khách khí quá rồi, Khương mỗ sẽ lập tức sai người đi lo liệu.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Sao muội lại nhìn ta như thế?",
+          ""
+        ],
+        [
+          "TA",
+          "Không có gì hết. Muội tùy tiện nhìn một chút thôi.",
+          ""
+        ],
+        [
+          "",
+          "Ta đắn đo một lát rồi mới gượng dùng giọng điệu không để lộ ý ghen tuông mà cất tiếng.",
+          ""
+        ],
+        [
+          "TA",
+          "Vừa rồi huynh nói chuyện với ai vậy? Có chuyện gì xảy ra sao?",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Muội muốn biết à?",
+          ""
+        ],
+        [
+          "TA",
+          "…Thôi, không muốn biết nữa.",
+          ""
+        ],
+        [
+          "",
+          "Ta rất có cốt khí mà quay đầu sang một bên, nào ngờ bị xoa đầu một cái không nhẹ không nặng.",
+          ""
+        ],
+        [
+          "TA",
+          "Thì ra khi nãy huynh nhờ vị ca cơ ấy giúp đỡ… chỉ là để mua những thứ này sao?",
+          ""
+        ],
+        [
+          "",
+          "Ta há hốc mồm nhìn đủ thứ rương y phục và hộp trang sức dần dần chất đầy xung quanh.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Cẩm Dương thành không lớn, cũng chỉ có ngần ấy tiệm may mặc và cửa hàng trang sức thôi, nên ta bảo người mua hết về để thử.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Muội yên tâm, tiền bạc đã thanh toán đủ cả rồi.",
+          ""
+        ],
+        [
+          "TA",
+          "Nhưng huynh lấy đâu ra nhiều tiền thế… Thôi, chuyện đó không quan trọng. Huynh mua mấy thứ này làm gì?",
+          ""
+        ],
+        [
+          "",
+          "Đưa mắt nhìn quanh chỉ thấy toàn là xiêm y và trang sức của nữ tử, có vài món ta còn chẳng biết gọi tên gì.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Đương nhiên là dành cho muội rồi.",
+          ""
+        ],
+        [
+          "TA",
+          "？",
+          ""
+        ],
+        [
+          "",
+          "Thẩm Tinh Hồi cầm một chiếc áo ngắn lên ướm thử trên người ta.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Lại đây, ta sẽ chứng minh cho muội xem ngay bây giờ.",
+          ""
+        ],
+        [
+          "TA",
+          "Đừng mà! Sư huynh, huynh bình tĩnh đã… Cứu mạng!!",
+          ""
+        ],
+        [
+          "",
+          "Cuối cùng, vì đánh không lại Thẩm Tinh Hồi nên ta đành bị ép thay sang bộ xiêm y phiêu dật thanh tú, trên người đeo đầy trang sức ngân vang.",
+          ""
+        ],
+        [
+          "TA",
+          "Xiêm váy với khăn choàng lụa dài quá, hoàn toàn không hợp để múa đao vung kiếm. Còn mấy miếng ngọc này nữa, trông như chỉ chạm nhẹ một cái là vỡ vậy…",
+          ""
+        ],
+        [
+          "",
+          "Ở khách điếm nên ta có phần lúng túng với bộ trang phục này, nhưng khi thoáng nhìn thấy bản thân trong gương thì ta lại không nhịn được mà bước lại gần bình phong.",
+          ""
+        ],
+        [
+          "TA",
+          "À không, dù sao khi trở về Lãm Tinh Môn ta chỉ mặc mỗi môn bào thôi, mấy bộ xiêm y hoa lệ này cũng chẳng có dịp dùng đến đâu.",
+          ""
+        ],
+        [
+          "",
+          "Ta lắc đầu, đang định tháo những món trang sức trên người xuống thì tay chợt khựng lại.",
+          ""
+        ],
+        [
+          "TA",
+          "(Sau này trở về Lãm Tinh Môn… e rằng cũng không còn được thấy một Thẩm Tinh Hồi phóng khoáng tùy ý như bây giờ nữa.)",
+          ""
+        ],
+        [
+          "TA",
+          "(Ta không thể không nghe theo mệnh lệnh của sư môn, nhưng… đối với Thẩm Tinh Hồi mà nói, như vậy thật sự là chuyện tốt sao?)",
+          ""
+        ],
+        [
+          "",
+          "Thuở còn tại Lãm Tinh Môn, Thẩm Tinh Hồi trong mắt đông đảo đệ tử giống như người đứng nơi tầng mây cao đến mức không thể với tới vậy.",
+          ""
+        ],
+        [
+          "",
+          "Huynh ấy thiên phú dị bẩm, kiếm thuật xuất chúng, là đệ tử được chưởng môn và chư vị trưởng lão coi trọng nhất, cũng là sư huynh được tất cả đệ tử kính trọng nhất.",
+          ""
+        ],
+        [
+          "",
+          "Tuy huynh ấy đối xử với mọi người ôn hòa, chưa từng ra vẻ bề trên, song quanh thân vẫn phảng phất một cảm giác xa cách mơ hồ, khiến người ta không dám tùy tiện lại gần.",
+          ""
+        ],
+        [
+          "",
+          "Chỉ có điều, thái độ huynh ấy đối với ta thì lại chẳng khác bây giờ là mấy. Cứ thi thoảng lại buông lời “ức hiếp” ta…",
+          ""
+        ],
+        [
+          "TA",
+          "(Đói quá…)",
+          ""
+        ],
+        [
+          "",
+          "Trăng đã lên đến giữa trời, ta ôm một cái vại lớn ngồi xổm trong rừng, tứ chi và bả vai gần như tê dại hết cả.",
+          ""
+        ],
+        [
+          "",
+          "Nhưng ta không dám nhúc nhích nửa bước. Phàm là người không vượt qua được khảo luyện định kỳ trong môn đều phải đến diện bích sau núi chịu phạt theo môn quy.",
+          ""
+        ],
+        [
+          "TA",
+          "(Không được gục ngã… nếu không ngày mai lại không qua được thử luyện, còn phải chịu phạt thêm lần nữa mất…)",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "……",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Ta chỉ mới xuống núi mấy ngày mà sao muội đã bị hành hạ đến mức này rồi?",
+          ""
+        ],
+        [
+          "",
+          "Gió lướt qua làm lá rung động, một bóng người nhẹ nhàng đáp xuống trước mặt ta.",
+          ""
+        ],
+        [
+          "TA",
+          "Thẩm… sư huynh?",
+          ""
+        ],
+        [
+          "",
+          "Tay ta chợt nhẹ đi, cái vại lớn đã bị Thẩm Tinh Hồi tùy ý quăng xuống hồ bên cạnh. Sau đó…",
+          ""
+        ],
+        [
+          "TA",
+          "Á đau, đau quá!!!",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Muội ráng nhịn chút. Nếu ta không giúp muội nắn chỉnh gân cốt, e rằng nửa tháng tới muội muốn bước đi thôi cũng khó.",
+          ""
+        ],
+        [
+          "",
+          "Ta thì xuýt xoa vì đau, còn huynh ấy lại ung dung vận lực hướng về phía ta.",
+          ""
+        ],
+        [
+          "TA",
+          "Sư huynh à, huynh làm vậy… cũng sẽ bị phạt đó..",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Phạt thì phạt thôi. Họ còn trông mong ta tham gia Đại Hội Vấn Kiếm lần sau mà, ắt sẽ không dám làm khó ta đâu.",
+          ""
+        ],
+        [
+          "",
+          "Giúp ta nắn giãn gân cốt xong, Thẩm Tinh Hồi lấy ra một bọc giấy từ ngực áo, bên trong là hai cái màn thầu đã nguội cứng.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Ta nghe nói muội đang chịu phạt, cơm cũng không được ăn, nên đã mang phần của muội tới đây.",
+          ""
+        ],
+        [
+          "TA",
+          "Cảm ơn sư huynh…",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Vừa khéo ta cũng chưa ăn tối, sư muội không ngại chia cho ta vài miếng chứ?",
+          ""
+        ],
+        [
+          "TA",
+          "?",
+          ""
+        ],
+        [
+          "",
+          "Hai miếng của huynh ấy, mỗi miếng bằng nguyên một cái màn thầu. Khi ta hoàn hồn lại thì trong gói giấy đã chẳng còn gì.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Thật là khó nuốt…",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Giận rồi à?",
+          ""
+        ],
+        [
+          "TA",
+          "…Không có.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "……",
+          ""
+        ],
+        [
+          "",
+          "Huynh ấy như làm ảo thuật mà rút ra một gói giấy khác rồi tháo dây buộc, để lộ một miếng giò heo kho tương còn âm ấm bên trong.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Đây, cái này mới là phần của muội.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Mau ăn đi. Ăn xong ta dạy muội hai chiêu, đảm bảo giúp muội vượt qua được buổi thử luyện ngày mai.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Được rồi, luyện đến đây thôi.",
+          ""
+        ],
+        [
+          "",
+          "Thẩm Tinh Hồi thu kiếm lại, đưa tay xoa đầu ta.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Về ngủ đi. Có ta ở đây, chưởng môn sẽ không làm khó muội nữa đâu.",
+          ""
+        ],
+        [
+          "TA",
+          "…Cảm ơn sư huynh.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Sư muội.",
+          ""
+        ],
+        [
+          "",
+          "Ta vừa định xoay người rời đi thì huynh ấy chợt gọi ta lại, trên mặt hiếm thấy mà thoáng hiện ý tứ muốn nói lại thôi.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Nếu ta hỏi muội rằng… muội có muốn rời khỏi nơi này không… thì muội sẽ thấy thế nào?",
+          ""
+        ],
+        [
+          "TA",
+          "Chuyện này…",
+          ""
+        ],
+        [
+          "",
+          "Ta sững người, nhất thời không kịp phản ứng.",
+          ""
+        ],
+        [
+          "TA",
+          "Nếu rời khỏi nơi này… ta còn có thể đi đâu được chứ?",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Không có gì, ta chỉ hỏi vậy thôi.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Muội đi đi.",
+          ""
+        ],
+        [
+          "",
+          "Rất lâu sau đó ta mới nhận ra, khi ấy Thẩm Tinh Hồi đã quyết định rời khỏi Lãm Tinh Môn rồi.",
+          ""
+        ],
+        [
+          "",
+          "Chỉ là khi ngày ấy thật sự đến, trong lòng ta ngoại trừ kinh ngạc thì còn chất đầy nỗi buồn không sao nói thành lời nhiều hơn.",
+          ""
+        ],
+        [
+          "",
+          "Huynh ấy cứ thế rời đi, bỏ lại cả môn phái, bỏ lại mọi kỳ vọng của mọi người, và… bỏ lại cả ta nữa.",
+          ""
+        ],
+        [
+          "",
+          "Tới tận bây giờ, ta vẫn không thể buông bỏ chuyện ấy. Vì thế, ta quyết định…",
+          ""
+        ],
+        [
+          "TA",
+          "Sư huynh, mau dậy đi!",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "……?",
+          ""
+        ],
+        [
+          "",
+          "Trời còn chưa sáng, ta đã xông vào phòng khách của Thẩm Tinh Hồi, hất chăn lên lôi huynh ấy dậy.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Sao vậy, có chuyện gì xảy ra à…?",
+          ""
+        ],
+        [
+          "TA",
+          "Chẳng phải huynh đã nói sẽ giành hạng nhất ở Đại Hội Vấn Kiếm sao? Sắp tới thời gian tỷ thí rồi đó, huynh phải tranh thủ luyện công đi!",
+          ""
+        ],
+        [
+          "",
+          "Ta vừa kéo vừa lôi huynh ấy dậy, rồi nở một nụ cười “hiền hòa” với huynh ấy.",
+          ""
+        ],
+        [
+          "TA",
+          "Không cần cảm ơn. Thân là sư muội thì việc giám sát sư huynh luyện công là chuyện muội nên làm mà.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "…Ây dà!",
+          ""
+        ]
+      ]
+    },
+    "ep3": {
+      "title": "EPISODE · 3",
+      "titleEn": "EPISODE · 3",
+      "lines": [
+        [
+          "",
+          "Càng đến gần Vấn Kiếm sơn, hào kiệt bốn phương xuất hiện càng nhiều, và người tìm đến kết giao với Thẩm Tinh Hồi cũng càng đông.",
+          ""
+        ],
+        [
+          "",
+          "Đương nhiên, trong số đó không thiếu các nữ đệ tử của các môn các phái.",
+          ""
+        ],
+        [
+          "TA",
+          "Sư huynh, dù sao chúng ta cũng mang danh nghĩa của Lãm Tinh Môn, huynh… huynh chú ý một chút đi.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Ý muội muốn nói là gì?",
+          ""
+        ],
+        [
+          "TA",
+          "Ý ta là… huynh thu liễm lại chút đi. Đừng có tùy tiện liếc mắt đưa tình, chớ mê hoặc mấy cô nương mới bước chân vào giang hồ còn chưa rành thế sự!",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "“Tùy tiện liếc mắt đưa tình” là sao?",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Thế này có tính không?",
+          ""
+        ],
+        [
+          "TA",
+          "…Huynh như vậy mới là vấn đề lớn nhất đó.",
+          ""
+        ],
+        [
+          "",
+          "Chờ đến khi tới chân Vấn Kiếm Sơn, khách điếm xung quanh đều đã kín chỗ, đến cả phòng chứa củi cũng bị ngăn vách thành ba phòng một sảnh.",
+          ""
+        ],
+        [
+          "",
+          "Cũng may là một người quen cũ của Thẩm Tinh Hồi đã ra tay giúp đỡ, mời bọn ta đến phủ trạch của hắn ở.",
+          ""
+        ],
+        [
+          "",
+          "Vì để sáng hôm sau dậy sớm đến dự Đại Hội Vấn Kiếm, ta vừa tẩy rửa xong đang định nghỉ ngơi thì bỗng nghe bên song cửa vang lên một tiếng động lạ.",
+          ""
+        ],
+        [
+          "TA",
+          "Ai đấy?",
+          ""
+        ],
+        [
+          "",
+          "Cơ thể ta phản ứng còn nhanh hơn cả suy nghĩ nữa. Đến khi hoàn hồn lại, ta đã đá văng ấm trà, lao thẳng về phía cửa sổ…",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "A!",
+          ""
+        ],
+        [
+          "",
+          "Thẩm Tinh Hồi nhanh tay lẹ mắt đón lấy ấm trà, thuận thế xoay người vượt qua song cửa bước vào trong phòng.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Nửa đêm nửa hôm, muội định mưu sát sư huynh, khi sư diệt tổ sao?",
+          ""
+        ],
+        [
+          "TA",
+          "Ai bảo huynh trèo cửa sổ vào… Bộ chỗ này không có cửa chính hay gì.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Chẳng lẽ muội chưa từng xem hí kịch trên đài à? Mấy cuộc hẹn lãng mạn dưới trăng trước hoa thế này xưa nay đều là trèo cửa sổ mà vào đấy.",
+          ""
+        ],
+        [
+          "",
+          "Ta nghĩ ngợi một hồi.",
+          ""
+        ],
+        [
+          "TA",
+          "Sư huynh à, mấy cái huynh nói nghe chẳng khác gì lời của mấy tên dê xồm* hết.",
+          ""
+        ],
+        [
+          "",
+          "(*bản gốc là Đăng Đồ Tử: đồ dê xồm, háo sắc =))) Đây vốn là một vị đại phu nước Sở thời Chiến Quốc, sau chỉ chung những kẻ ham mê nữ sắc)",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Tóm lại, ta đến là để hỏi… muội có muốn cùng ta ra ngoài sân ngắm trăng không?",
+          ""
+        ],
+        [
+          "",
+          "Ta thoáng sững người, rồi ngẩng đầu nhìn bầu trời đang mây đen giăng kín ngoài cửa sổ.",
+          ""
+        ],
+        [
+          "TA",
+          "…Trăng ở đâu ra mà ngắm?",
+          ""
+        ],
+        [
+          "",
+          "Nhưng với tư cách là một sư muội hiểu chuyện, ta vẫn theo Thẩm Tinh Hồi ra ngoài sân, cùng huynh ấy ngắm vầng trăng còn chả biết đang lạc trôi ở phương nào nữa.",
+          ""
+        ],
+        [
+          "",
+          "Huynh ấy đưa chén rượu đến trước mặt ta, nhưng bản thân lại không uống, chỉ cầm một chén trong tay rồi khẽ vuốt ve vành chén.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Muội còn nhớ lần chúng ta đến Tây Bắc không? Chúng ta đã đi bộ rất lâu giữa cánh đồng hoang, đi mãi mới thấy được cái hồ nước sáng như vầng trăng ấy.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Mục dân bảo rằng, hồ kia vốn là một mảnh vỡ của mặt trăng vô tình rơi xuống khi trăng tròn khuyết đổi thay mà hóa thành.",
+          ""
+        ],
+        [
+          "TA",
+          "Ừm. Ta có nếm thử một ngụm nước hồ, mặn đến mức suýt nữa thì ngất xỉu luôn.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Khi chúng ta đến Nam Cương, mặt trăng lại trở thành chiếc gương do nữ thần đánh rơi rồi hóa thành khối bạch ngọc kết từ nước tuyết tan nơi núi cao.",
+          ""
+        ],
+        [
+          "TA",
+          "Còn có nơi nói nó là một cái bánh bị lão thần trên trời lỡ tay nướng cháy nữa.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Muội vẫn nhớ à? Câu chuyện cuối cùng đó thật ra là do ta bịa ra thôi.",
+          ""
+        ],
+        [
+          "TA",
+          "Ta biết mà.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "?",
+          ""
+        ],
+        [
+          "TA",
+          "Nào là “đá ngũ sắc vá trời đã nhuộm mưa thành đủ màu, tưới xuống nhân gian để sinh ra những dãy núi rực rỡ”...",
+          ""
+        ],
+        [
+          "TA",
+          "‘Kiếm thánh trăm năm trước đã chôn kiếm của mình dưới một ngọn núi tuyết ở phương Bắc, rồi kiếm linh lại hóa thành sơn thần”… ta biết hết, đều là huynh bịa ra cả.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Vậy sao muội lại nhớ rõ đến thế?",
+          ""
+        ],
+        [
+          "",
+          "Ta cúi đầu nhấp một ngụm rượu.",
+          ""
+        ],
+        [
+          "TA",
+          "Huynh đã đi qua nhiều nơi hơn ta, quen biết nhiều người hơn ta, câu chuyện chứa trong đầu cũng phong phú hơn ta rất nhiều.",
+          ""
+        ],
+        [
+          "TA",
+          "Những chuyện đó đều là những thứ ta chưa từng nghe qua khi ở Lãm Tinh Môn. Ta… thích nghe lắm.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "……",
+          ""
+        ],
+        [
+          "TA",
+          "À, dĩ nhiên là mấy chuyện kiểu như “cái bánh bị lão thần trên trời lỡ tay nướng cháy” nghe là biết vô lý rồi, ta vẫn phân biệt được nha.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Chỉ cần muội muốn, ta có thể đưa muội đến tất cả những nơi từng được nhắc tới trong các câu chuyện đó.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Núi tuyết, sa mạc, biển cả, thảo nguyên… trên đời này còn vô số cảnh sắc chúng ta chưa từng thấy mà. Ta sẽ đưa muội đi xem cho bằng hết.",
+          ""
+        ],
+        [
+          "",
+          "Giữa đêm tối, ánh mắt huynh ấy rạng rỡ tựa mặt hồ phản chiếu ánh nguyệt quang năm xưa vậy.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Hai năm nay, muội đã thấy được quần sơn trùng điệp, tinh hải vô tận; đã đi qua chốn nhân gian náo nhiệt, cũng từng lặng bước nơi u sơn hạp cốc rồi.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Muội thật sự vẫn muốn quay trở về Lãm Tinh Môn, khép mình ở cái chốn đất hẹp trời thấp ấy sao?",
+          ""
+        ],
+        [
+          "TA",
+          "Ta…",
+          ""
+        ],
+        [
+          "",
+          "…Ta rốt cuộc cũng chẳng thể dứt khoát thốt ra một chữ “muốn” được.",
+          ""
+        ],
+        [
+          "",
+          "Ta định vịn vào ơn nghĩa sư môn và mệnh lệnh của chưởng môn làm cớ, nhưng lời vừa lên đến đầu môi đã bị Thẩm Tinh Hồi chặn lại.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Ta biết muội định nói gì, nhưng e rằng đó chỉ là lời trái lòng mình… ta không muốn nghe.",
+          ""
+        ],
+        [
+          "",
+          "Huynh ấy cúi đầu, buộc bên eo ta một mảnh ngọc oánh nhuận trong trẻo.",
+          ""
+        ],
+        [
+          "",
+          "Nhìn chất ngọc thì dường như đây chính là mảnh ngọc quyết mà huynh ấy từng thắng được từ vị ‘Kim Đao La Hán’ kia.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Bao giờ muội chịu thành tâm nói ra điều trong lòng… lúc ấy hẵng cho ta hay.",
+          ""
+        ],
+        [
+          "",
+          "Nói xong, huynh ấy ngửa cổ uống cạn chén rượu, rồi bật người đứng dậy. Trường kiếm rời vỏ, hàn quang lóe sáng.",
+          ""
+        ],
+        [
+          "",
+          "Kiếm theo thân chuyển động, khi thì quyết liệt như lôi phong, khi lại ôn hòa tựa tùng đào.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Nhất kiếm phá thanh sương, nguyệt tùy trường không tẩu.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Tửu tỉnh thiên sơn lãnh, tâm hướng ngũ hồ lưu.",
+          ""
+        ],
+        [
+          "",
+          "(*Tạm dịch: Một kiếm phá tan màn sương biếc, / Bóng trăng vượt chân trời mênh mang. / Men tàn, muôn núi đầy lạnh lẽo, / Lòng gửi năm hồ mặc nước xuôi.)",
+          ""
+        ],
+        [
+          "",
+          "Ta sững sờ nhìn bóng dáng huynh ấy múa kiếm. Buổi đêm vốn tĩnh lặng đến thế, vậy mà ta lại nghe rõ từng nhịp tim mình đập dồn dập.",
+          ""
+        ],
+        [
+          "",
+          "Một thoáng ngẩn ngơ, vầng trăng đã xuất hiện rồi.",
+          ""
+        ],
+        [
+          "",
+          "Đại Hội Vấn Kiếm được chia thành Quần Anh Lôi và Lăng Vân Hội. Chỉ có những cao thủ nhiều lần thắng trên Quần Anh Lôi mới có tư cách bước vào Lăng Vân Hội so tài cao thấp.",
+          ""
+        ],
+        [
+          "",
+          "Thẩm Tinh Hồi một đường quá quan trảm tướng*, không một trận bại, giành được tư cách tham dự Lăng Vân Hội.",
+          ""
+        ],
+        [
+          "",
+          "(*Quá quan trảm tướng: vào vòng trong, từ điển tích \"quá ngũ quan trảm lục tướng\" - Quan Vũ thời Tam quốc vượt 5 cửa ải chém 6 tướng)",
+          ""
+        ],
+        [
+          "HIỆP KHÁCH NHIỆT TÌNH",
+          "Thẩm thiếu hiệp, sau khi tỷ thí xong cùng đi uống rượu chứ?",
+          ""
+        ],
+        [
+          "NỮ HIỆP THẲNG THẮN",
+          "Thẩm thiếu hiệp, tại hạ mới nghĩ ra vài chiêu kiếm muốn luận bàn với ngài một chút!",
+          ""
+        ],
+        [
+          "TRƯỞNG LÃO HÒA ÁI",
+          "Thẩm thiếu hiệp có hứng gia nhập Thiên Cương giáo của bọn ta không? Mỗi bữa bốn món một canh, gia nhập bây giờ còn được trợ cấp năm lượng bạc…",
+          ""
+        ],
+        [
+          "",
+          "Nhưng Thẩm Tinh Hồi chỉ đặt chiếc cúp vào lòng ta, khoác tay qua vai ta rồi kéo xuống núi.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Đi thôi, chúng ta xuống núi ăn bồ câu nướng.",
+          ""
+        ],
+        [
+          "",
+          "Nhìn gương mặt đầy khí phách của huynh ấy, lòng ta càng thêm mâu thuẫn.",
+          ""
+        ],
+        [
+          "",
+          "Có lẽ… huynh ấy thật sự không nên ở lại một sơn môn quy củ nghiêm ngặt, nặng nề và gò bó như Lãm Tinh Môn.",
+          ""
+        ],
+        [
+          "",
+          "Tại Lăng Vân Hội, Thẩm Tinh Hồi vẫn phong mang hiển lộ, nổi bật giữa quần hùng. Còn trong lòng ta lại nảy sinh một nỗi mông lung khó gọi tên.",
+          ""
+        ],
+        [
+          "",
+          "Nhưng chưa bao lâu sau, trong một trận tỷ thí, huynh ấy lại bất ngờ bị thương.",
+          ""
+        ],
+        [
+          "ĐẠI PHU",
+          "Thẩm thiếu hiệp, tay phải của ngài thương thế không nhẹ. Vài tháng tới cần tĩnh dưỡng, không thể tiếp tục tham gia tỷ thí được.",
+          ""
+        ],
+        [
+          "",
+          "Đại phu thu dọn hòm thuốc rồi cáo từ. Ta ngồi bên mép giường, nhẹ nhàng lau đi lớp mồ hôi lạnh đẫm đầy đầu đầy mặt của Thẩm Tinh Hồi.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Mắt muội sao lại đỏ thế kia? Muội khóc à?",
+          ""
+        ],
+        [
+          "TA",
+          "Làm gì có… Là do bị gió thổi vào mắt thôi.",
+          ""
+        ],
+        [
+          "",
+          "Ta dùng sức dụi mặt, cẩn thận tránh né cánh tay phải đang được băng bó kín mít của huynh ấy.",
+          ""
+        ],
+        [
+          "TA",
+          "May mà còn chữa trị được. Nếu không, một thân võ công của huynh e rằng đã… Sau này huynh tuyệt đối không được khinh suất như vậy nữa!",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Được rồi, ta xin ghi nhớ lời giáo huấn của sư muội.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Chỉ tiếc là ta không thể tiếp tục tham gia Đại Hội Vấn Kiếm nữa. Nếu không đoạt được hạng nhất… e rằng không thể cùng muội trở về Lãm Tinh Môn được.",
+          ""
+        ],
+        [
+          "TA",
+          "Đến nước này thì còn quan trọng chuyện về hay không gì nữa? Quan trọng nhất là huynh phải dưỡng thương cho tốt… A, không đúng!",
+          ""
+        ],
+        [
+          "",
+          "Ta sững người kinh ngạc.",
+          ""
+        ],
+        [
+          "TA",
+          "Một khi tin huynh bị thương truyền ra ngoài thì chưởng môn nhất định sẽ phái người đến túm huynh về đấy!",
+          ""
+        ],
+        [
+          "",
+          "Xưa nay Thẩm Tinh Hồi có thể vô tư tung hoành giang hồ, cốt bởi trên dưới Lãm Tinh Môn đều đánh không lại huynh ấy.",
+          ""
+        ],
+        [
+          "",
+          "Nay huynh ấy lại bị thương nặng không thể cầm kiếm. Nếu Lãm Tinh Môn hay được chuyện này, ắt sẽ nhân cơ hội tốt hiếm có ấy mà trói huynh ấy áp giải trở về.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Chẳng phải như vậy càng hợp ý muội sao? Sao muội lại khẩn trương thế?",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Hay là… muội vốn không muốn ta trở về đó?",
+          ""
+        ],
+        [
+          "TA",
+          "Ta… ta đương nhiên muốn huynh trở về, chỉ là…",
+          ""
+        ],
+        [
+          "TA",
+          "Chỉ là… ta lại muốn huynh cam tâm tình nguyện quay lại Lãm Tinh Môn hơn.",
+          ""
+        ],
+        [
+          "",
+          "Ngay cả ta cũng biết lời mình nói chẳng có mấy phần chắc chắn, vậy mà Thẩm Tinh Hồi vẫn nhẹ nhàng gật đầu.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Ừ. Vì thế ta vẫn cần phải đoạt lấy vị trí đứng đầu tại Đại Hội Vấn Kiếm. Trước mắt nhờ muội giữ kín giúp ta chuyện ta bị thương.",
+          ""
+        ],
+        [
+          "TA",
+          "Như vậy sao được! Đại phu đã nói chàng phải tĩnh dưỡng rồi mà!",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Đương nhiên là được. Có điều còn phải xem tiểu sư muội đây có chịu giúp ta hay không thôi.",
+          ""
+        ],
+        [
+          "TA",
+          "Khoan đã, sư huynh… muội không làm được đâu…!",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Ta bảo được là được.",
+          ""
+        ],
+        [
+          "",
+          "Bị Thẩm Tinh Hồi cứng rắn đẩy lên lôi đài, ta ôm kiếm, ngây người nhìn quanh bốn phía, mồ hôi thoáng chốc đã thấm ướt y sam.",
+          ""
+        ],
+        [
+          "",
+          "Chẳng biết huynh ấy đã làm cách nào mà các vị trưởng lão trong Đại Hội Vấn Kiếm lại đồng ý để ta thay mặt Thẩm Tinh Hồi tiếp tục tham gia tỷ thí.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Ta chỉ nói là cho tiểu sư muội của ta một cơ hội để rèn luyện. Nếu thắng thì tính là của công muội ấy, thua thì tính vào đầu ta thôi.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Muội xem kìa, người đứng đối diện vừa thấy muội xuất trận thay ta thì rõ ràng đã thở phào một hơi rồi. Chẳng phải đây chính là cơ hội tốt để muội trổ hết tài năng à?",
+          ""
+        ],
+        [
+          "TA",
+          "Nhưng… đến cả Quần Anh Lôi muội còn chưa từng tham dự nữa, nếu như thua thì…",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Sư muội, muội đã không còn là tiểu cô nương vì chịu phạt mà rưng rưng nước mắt ở sau núi năm xưa nữa rồi.",
+          ""
+        ],
+        [
+          "",
+          "Huynh ấy hơi dùng lực xoa giãn hàng mày đang nhíu chặt của ta.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Bất luận là thuở còn ở Lãm Tinh Môn, hay suốt hai năm qua… muội đã học được bao nhiêu điều khi ở bên ta rồi… Chẳng lẽ muội không muốn xem thử hiện giờ bản thân mình đã trở thành dáng vẻ ra sao ư?",
+          ""
+        ],
+        [
+          "TA",
+          "……",
+          ""
+        ],
+        [
+          "",
+          "Thẩm Tinh Hồi đưa tay chỉnh lại cây trâm cài lệch trên tóc ta, rồi vỗ nhẹ sau lưng ta.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Dù có thua cũng chẳng sao cả. Sư huynh vẫn sẽ dẫn muội đi ăn bồ câu nướng như thường.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Đi thôi nào.",
+          ""
+        ],
+        [
+          "NGƯỜI VÂY XEM",
+          "Thật không ngờ… vị sư muội kia của Thẩm Tinh Hồi lại thắng rồi…!",
+          ""
+        ],
+        [
+          "NGƯỜI VÂY XEM",
+          "Chiêu ‘Phi Hồng Đạp Tuyết’ của nàng ấy vậy mà không hề kém cạnh Thẩm Tinh Hồi chút nào luôn… quả thật không thể trông mặt mà bắt hình dong mà!",
+          ""
+        ],
+        [
+          "",
+          "Bên tai ta vang tiếng ù ù không dứt. Ta nhìn thanh kiếm trong tay, nhất thời vẫn chưa hoàn hồn, chợt thân thể bỗng nhẹ bẫng.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Ta biết ngay muội nhất định sẽ thắng mà. Quả không hổ là sư muội của ta, thật lợi hại quá!",
+          ""
+        ],
+        [
+          "",
+          "Huynh ấy dùng một tay nhấc bổng lên xoay liền mấy vòng. Ta choáng váng đến hoa cả mắt, vừa chóng mặt vừa kêu lên thất thanh.",
+          ""
+        ],
+        [
+          "TA",
+          "A, sư huynh, sư huynh! Cẩn thận tay của huynh…!",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Thì đã sao? Chỉ cần một tay thôi ta cũng vẫn ôm được muội đấy!",
+          ""
+        ],
+        [
+          "",
+          "Suốt mấy ngày sau đó, ta thế như chẻ tre, thắng liền ba trận liên tiếp, danh tiếng nhất thời nổi lên, dần dần cũng có chút tên tuổi.",
+          ""
+        ],
+        [
+          "",
+          "Không ít người bắt đầu chủ động đến bắt chuyện, ngỏ ý muốn cùng ta luận bàn. Ta vốn chưa quen với sự nhiệt tình ấy, nhưng đáy lòng lại không kìm được mà hân hoan.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Khụ Khụ.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Sư muội à, rốt cuộc muội đang đút thuốc cho ta hay là muốn tiện thể tắm rửa giúp ta luôn vậy?",
+          ""
+        ],
+        [
+          "",
+          "Đến khi tỉnh táo lại, ta mới phát hiện muỗng thuốc trong tay suýt nữa đã đổ thẳng lên người Thẩm Tinh Hồi. Ta vội vàng giữ chặt cán muỗng, rồi lập tức đưa lên miệng huynh ấy.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "……",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Chỉ vì thắng trận thôi mà đã vui mừng đến vậy sao?",
+          ""
+        ],
+        [
+          "TA",
+          "Hình như… cũng không phải hoàn toàn là vì thắng trận.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Vậy muội nghĩ là vì điều gì?",
+          ""
+        ],
+        [
+          "TA",
+          "Muội cũng không rõ lắm. Chỉ là… hình như muội cũng không tệ như bản thân vẫn nghĩ.",
+          ""
+        ],
+        [
+          "",
+          "Hoá ra, ta cũng có ngày khoác được lên người những bộ xiêm y lộng lẫy đó.",
+          ""
+        ],
+        [
+          "",
+          "Hoá ra, ta cũng đã có thể phân tranh cao thấp cùng bao cao thủ.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Không cần vội trả lời đâu, muội cứ từ từ suy nghĩ đi.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Có lẽ vào ngày mai, ngày kia, tháng sau, hay năm tới… muội sẽ nghĩ ra những đáp án khác nhau lắm.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Bất kể câu trả lời ấy là gì, ta đều sẽ ở đây lắng nghe muội nói.",
+          ""
+        ]
+      ]
+    },
+    "ep4": {
+      "title": "EPISODE · 4",
+      "titleEn": "EPISODE · 4",
+      "lines": [
+        [
+          "",
+          "Song, võ công của ta so với Thẩm Tinh Hồi, so với những bậc cao thủ tuyệt thế chân chính rốt cuộc vẫn còn kém một khoảng xa.",
+          ""
+        ],
+        [
+          "",
+          "Về sau ta cũng thua liền vài trận, cuối cùng dừng lại ở một thứ hạng lưng chừng, chẳng cao chẳng thấp.",
+          ""
+        ],
+        [
+          "",
+          "Còn Thẩm Tinh Hồi thì trực tiếp rút khỏi những trận tỷ thí còn lại, thương thế của huynh ấy vì thế cũng không tránh khỏi bị phơi bày.",
+          ""
+        ],
+        [
+          "",
+          "Khi toàn bộ các trận so tài của Đại Hội Vấn Kiếm khép lại, trên Vấn Thương Sơn mở ra yến tiệc linh đình.",
+          ""
+        ],
+        [
+          "",
+          "Thẩm Tinh Hồi khéo léo từ chối mọi lời mời, rồi dẫn ta xuống trấn nhỏ dưới chân núi. Huynh ấy nói rằng muốn một mình chúc mừng ta.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Hồ lô ngào đường, bánh mật ong, chè viên đậu đỏ… có muốn gọi thêm một chén sữa mơ nữa không?",
+          ""
+        ],
+        [
+          "TA",
+          "Đủ rồi, đủ rồi mà! Sư huynh, huynh mà còn cho ta ăn nữa, e là ta sẽ tròn vo như viên bánh trôi mất.",
+          ""
+        ],
+        [
+          "",
+          "Lúc ấy Thẩm Tinh Hồi mới thôi rút bạc khỏi túi tiền rồi dắt ta chậm rãi dạo bước men theo bờ sông.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Ta thấy hình như muội vẫn chưa vui lắm?",
+          ""
+        ],
+        [
+          "TA",
+          "Không phải… Thôi được rồi, đúng là có hơi.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Đúng là bình thường không nhìn ra được là tiểu sư muội lại có chí hướng muốn làm đệ nhất cao thủ giang hồ cơ đấy.",
+          ""
+        ],
+        [
+          "TA",
+          "Muội không có ý đó.",
+          ""
+        ],
+        [
+          "",
+          "Mấy ngày ngắn ngủi tham gia Đại Hội Vấn Kiếm vừa qua tựa như một giấc mộng đầy thăng trầm mà lại vô cùng rực rỡ vậy.",
+          ""
+        ],
+        [
+          "",
+          "Ta được chiêm ngưỡng phong thái của bao người, lĩnh giáo chiêu thức của bao người, giữa tiếng đao kiếm giao nhau lại nghe được câu chuyện của bao người.",
+          ""
+        ],
+        [
+          "",
+          "Nhưng thiên hạ nào có bữa tiệc nào không tàn. Rốt cuộc ta vẫn phải trở về làm một đệ tử nhỏ bé, chẳng mấy ai để ý trong Lãm Tinh Môn.",
+          ""
+        ],
+        [
+          "TA",
+          "……",
+          ""
+        ],
+        [
+          "TA",
+          "Huynh vẫn nên lo cho mình trước đi. Không ít người đã biết huynh bị thương ở tay phải, tạm thời không thi triển được võ công rồi.",
+          ""
+        ],
+        [
+          "TA",
+          "Biết đâu chẳng bao lâu nữa, chưởng môn sẽ phái người trói huynh lại rồi áp giải thẳng về Lãm Tinh Môn đấy.",
+          ""
+        ],
+        [
+          "",
+          "Huynh ấy lại nhét vào miệng ta một viên bánh tròn mềm mềm, tiện tay phủi đi cánh hoa rơi trên đỉnh đầu ta.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Nếu ta thật sự bị đưa về Lãm Tinh Môn thì muội định làm thế nào?",
+          ""
+        ],
+        [
+          "TA",
+          "Ta cũng không biết nữa…",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Vậy ta biết muội nghĩ thế nào rồi.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Đưa tay cho ta.",
+          ""
+        ],
+        [
+          "",
+          "Lòng bàn tay ta chợt trĩu xuống, trên đó là một tấm lệnh bài hình dạng kỳ lạ.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Vài vị trưởng lão của Đại hội Vấn Kiếm nhờ ta giao lại cho muội.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Từ trước đến nay, chỉ những hiệp khách đoạt được năm vị trí đầu trong Lăng Vân Hội mới có thể nhận được tấm lệnh bài này.",
+          ""
+        ],
+        [
+          "TA",
+          "Vậy vì sao lại…?",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Tất nhiên là vì muội xứng đáng.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Có nó rồi, sau này dù thỉnh thoảng muội không hoàn toàn nghe theo Lãm Tinh Môn, cũng sẽ không ai dám làm gì muội.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Vì thế, từ nay về sau, muội muốn đi đâu, muốn ở lại nơi nào đều có thể tự mình quyết định theo lòng mình.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Muội không còn chỉ có một con đường là ở lại Lãm Tinh Môn nữa.",
+          ""
+        ],
+        [
+          "TA",
+          "……",
+          ""
+        ],
+        [
+          "TA",
+          "Huynh… là vì chuyện này nên mới cố chấp bắt ta thay huynh ra thi đấu sao?",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Ừ. Nhưng ta không ngờ muội thể hiện còn tốt hơn cả những gì ta dự liệu nữa.",
+          ""
+        ],
+        [
+          "",
+          "Mắt ta bỗng cay xè. Ta cố sức chớp hai mắt, ép xuống làn lệ vừa dâng lên, rồi trịnh trọng cất kỹ tấm lệnh bài đi.",
+          ""
+        ],
+        [
+          "TA",
+          "Thế còn huynh… sau này huynh dự định như thế nào?",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Ta à? Định lát nữa đi mua một vò Tuyết Nhưỡng, rồi gọi thêm một đĩa thịt dê nướng chăng?",
+          ""
+        ],
+        [
+          "",
+          "Ta nhất thời vừa tức vừa buồn cười.",
+          ""
+        ],
+        [
+          "TA",
+          "Thôi được rồi. Thế thì cứ đi một bước tính một bước vậy.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "!",
+          ""
+        ],
+        [
+          "",
+          "Vài thân ảnh đột ngột từ trên trời đáp xuống, tay cầm đao thương kiếm kích, còn có cả một chiếc bao tải lớn. Chỉ trong chớp mắt, bọn chúng đã bao vây bọn ta.",
+          ""
+        ],
+        [
+          "ĐỆ TỬ LÃM TINH MÔN",
+          "Thẩm sư huynh, chúng đệ phụng mệnh chưởng môn đến thỉnh sư huynh hồi sơn.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Vậy sao? Nhưng bày ra trận thế “mời người” kiểu này e là không được lịch sự cho lắm đâu.",
+          ""
+        ],
+        [
+          "ĐỆ TỬ LÃM TINH MÔN",
+          "Xin sư huynh thứ tội. Chúng đệ cũng chỉ phụng mệnh hành sự. Đợi sư huynh hồi sơn, ắt sẽ đích thân đến tạ lỗi.",
+          ""
+        ],
+        [
+          "ĐỆ TỬ LÃM TINH MÔN",
+          "Lên nào!",
+          ""
+        ],
+        [
+          "",
+          "Ta còn chưa kịp phản ứng thì thanh kiếm trong tay ta đã chắn ngang trước người Thẩm Tinh Hồi.",
+          ""
+        ],
+        [
+          "TA",
+          "Huynh đi đi, để muội đối phó với họ. Huynh cẩn thận tay của mình…",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Sư muội vừa nói gì cơ?",
+          ""
+        ],
+        [
+          "",
+          "Ta trợn mắt nhìn mấy vị đồng môn thoáng chốc đã bị trói thành đòn bánh tét, còn bị nhét gọn vào bao tải, rồi lại nhìn sang Thẩm Tinh Hồi đang bình thản phủi tay áo.",
+          ""
+        ],
+        [
+          "TA",
+          "Tay của huynh không bị thương hả…?",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Sơ suất rồi…",
+          ""
+        ],
+        [
+          "",
+          "Ta hít sâu một hơi, xoay người bỏ đi.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Sư muội, xin lỗi muội mà. Ta không cố ý… à không, đúng là ta cố ý lừa muội, nhưng thật ra ta…",
+          ""
+        ],
+        [
+          "TA",
+          "Trời đã tối rồi, ta phải về ngủ đây. Cáo từ.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Muội đừng giận nữa mà! Ta sai rồi, sư muội ơi…!",
+          ""
+        ],
+        [
+          "",
+          "Ta hiểu rằng Thẩm Tinh Hồi giả vờ bị thương và lừa ta suốt thời gian qua là vì muốn ta có được một phần tự do, để ta có thể tham gia Đại Hội Vấn Kiếm.",
+          ""
+        ],
+        [
+          "",
+          "Nhưng huynh ấy lừa ta lâu như vậy, nếu ta dễ dàng nguôi giận thế này thì chẳng phải quá hời cho huynh ấy rồi sao?",
+          ""
+        ],
+        [
+          "",
+          "Vì thế ta lạnh nhạt với huynh ấy suốt một ngày. Đến khi tự ước chừng cũng đã đến lúc nên hết giận rồi, ta mới đi hỏi người của Đại Hội Vấn Kiếm về tung tích của Thẩm Tinh Hồi.",
+          ""
+        ],
+        [
+          "",
+          "Nghe nói huynh ấy lên đỉnh Vấn Thương Sơn, ta suy nghĩ một chút, rồi cũng cầm lấy bội kiếm bước lên núi theo hướng ấy.",
+          ""
+        ]
+      ]
+    },
+    "k1": {
+      "title": "KINDLED · 1",
+      "titleEn": "KINDLED · 1",
+      "lines": [
+        [
+          "TA",
+          "Cái người này lại chạy đi đâu mất tiêu rồi…",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Hung dữ thật đấy.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Sư muội vẫn chưa nguôi giận sao?",
+          ""
+        ],
+        [
+          "TA",
+          "Nguôi rồi. Muội đến để thỉnh giáo sư huynh vài chiêu kiếm.",
+          ""
+        ]
+      ]
+    },
+    "k2": {
+      "title": "KINDLED · 2",
+      "titleEn": "KINDLED · 2",
+      "lines": [
+        [
+          "THẨM TINH HỒI",
+          "Chăm chỉ thế cơ à? Muội định đoạt lấy hạng nhất Đại hội Vấn Kiếm sao?",
+          ""
+        ],
+        [
+          "TA",
+          "Ta không cần hạng nhất. Chỉ cần sư huynh sau này đáp ứng ta một việc là đủ.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Sư muội đã có lòng tiến thủ, sư huynh tất nhiên không thể giấu nghề rồi.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Kiếm chiêu khi thực chiến, phải biết tùy cơ ứng biến.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Điều chỉnh hướng xuất kiếm mới có thể khiến đối phương không đoán trước được.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Quả nhiên, trước mặt muội không thể lơ là chút nào.",
+          ""
+        ],
+        [
+          "TA",
+          "Học là áp dụng mà.",
+          ""
+        ]
+      ]
+    },
+    "k3": {
+      "title": "KINDLED · 3",
+      "titleEn": "KINDLED · 3",
+      "lines": [
+        [
+          "THẨM TINH HỒI",
+          "Thật ra muội vẫn còn giận đúng không…?",
+          ""
+        ],
+        [
+          "TA",
+          "Huynh nghĩ sao?",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Mải lo bên này mà lơ bên kia… không phải cách làm sáng suốt đâu.",
+          ""
+        ],
+        [
+          "TA",
+          "Nhưng lần này là ta thắng!",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Ra tay thật là tàn nhẫn…",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Nói đi. Muội muốn ta đáp ứng chuyện gì?",
+          ""
+        ],
+        [
+          "TA",
+          "Ta muốn huynh hứa rằng sau này bất kể huynh đi đâu, cũng phải luôn mang theo ta cùng đi.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Cuối cùng cũng nghe được lời thật lòng của muội rồi.",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Có điều…",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Quan Nguyên, Kinh Môn, Khí Hải*… đều là sơ hở chí mạng đấy. Nếu lúc nãy ta tiện tay điểm một cái…",
+          ""
+        ],
+        [
+          "",
+          "(*Các tử huyệt trên cơ thể người, ở vùng bụng, sườn lưng…)",
+          ""
+        ],
+        [
+          "TA",
+          "Vậy… người thua thì không được đưa ra yêu cầu à?",
+          ""
+        ],
+        [
+          "TA",
+          "Lúc nãy ta cũng đâu có nói rằng người thua phải nghe lệnh người thắng đâu?",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Đúng thật. Hơn nữa, lời thật lòng của ta cũng giống hệt muội…",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Núi rộng sông dài, biển cả đầm hồ…",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "Muội hãy cùng ta đi ngắm hết nhé.",
+          ""
+        ]
+      ]
+    },
+    "end": {
+      "title": "END",
+      "titleEn": "END",
+      "lines": [
+        [
+          "",
+          "Rất lâu sau đó, lâu đến mức ta và Thẩm Tinh Hồi đều đã cùng nhau đặt chân qua núi tuyết, sa mạc, biển lớn, thảo nguyên… Có một ngày, ta bỗng nhớ lại câu hỏi từng khiến mình canh cánh trong lòng.",
+          ""
+        ],
+        [
+          "TA",
+          "“Thẩm sư huynh, lúc huynh rời khỏi Lãm Tinh Môn… vì sao không mang ta theo?”",
+          ""
+        ],
+        [
+          "THẨM TINH HỒI",
+          "“Khi ấy ta không biết muội có muốn rời đi hay không nên không dám tùy tiện đưa muội đi. Vì vậy sau này ta mới cho người liên tục ám chỉ với chưởng môn rằng ta nghe lời muội nhất. Đợi đến khi muội được phái tới bên cạnh ta, ta mới từng bước tính tiếp…”",
+          ""
+        ],
+        [
+          "TA",
+          "“Cái tên đại bịp bợm này…!”",
+          ""
+        ]
+      ]
+    }
+  }
+}

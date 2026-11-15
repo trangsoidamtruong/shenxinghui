@@ -5,6 +5,7 @@ import {
   CREDITS,
   ABOUT_SOCIAL_LINKS,
   ABOUT_FEEDBACK_ENDPOINT,
+  FEEDBACK_TARGET_EMAIL,
   type CreditTuple,
 } from '../data/aboutData';
 
@@ -30,7 +31,7 @@ interface WindowState {
 }
 
 const INITIAL_REL_POS: Record<WindowId, { rx: number; ry: number; width: number }> = {
-  'w-host': { rx: 0.12, ry: 0.06, width: 420 },
+  'w-host': { rx: 0.12, ry: 0.06, width: 460 },
   'w-cred': { rx: 0.22, ry: 0.08, width: 500 },
   'w-disc': { rx: 0.2, ry: 0.12, width: 460 },
   'w-node': { rx: 0.26, ry: 0.16, width: 420 },
@@ -84,6 +85,10 @@ const I18N = {
       title: 'Giới thiệu',
       intro:
         'Admin: Lys.\nMột trạm dừng nhỏ lưu giữ ánh sáng của Thẩm Tinh Hồi giữa dải ngân hà rộng lớn.',
+      note1:
+        'Bản dịch trên web đã được đối chiếu Anh-Việt-Trung để bám sát ngữ cảnh và lời thoại hơn nên có thể sẽ khác bản Anh một vài chỗ.',
+      note2:
+        'Nếu các bạn có điều muốn góp ý, hay đóng góp cho web thì có thể liên hệ mình ở tab Kết Nối.',
       status: 'TRẠNG THÁI: HOẠT ĐỘNG',
     },
     cred: {
@@ -104,15 +109,19 @@ const I18N = {
       aria: 'Kết nối',
       title: 'Kênh liên lạc',
       feedbackLabel: 'Hòm thư góp ý',
-      placeholder: 'Viết góp ý, báo lỗi hoặc lời nhắn…',
+      emailLabel: 'Gmail / Email của bạn (không bắt buộc)',
+      emailPlaceholder: 'Nhập Gmail để nhận phản hồi (hoặc để trống)…',
+      placeholder: 'Viết góp ý, báo lỗi hoặc lời nhắn gửi đến admin…',
       sendBtn: 'GỬI TÍN HIỆU',
       sendingBtn: 'ĐANG GỬI...',
       status: 'KÊNH: MỞ',
-      emptyToast: 'Hòm thư đang trống.',
+      emptyToast: 'Hòm thư đang trống, vui lòng nhập nội dung.',
+      invalidEmailToast: 'Email chưa đúng định dạng. Vui lòng kiểm tra lại hoặc để trống.',
       demoToast: 'Đã gửi tín hiệu (bản demo).',
-      sentToast: 'Đã gửi tín hiệu thành công!',
+      sentToast: 'Đã gửi tín hiệu thành công tới hòm thư!',
       errToast: 'Không thể gửi tín hiệu lúc này, vui lòng thử lại sau.',
       linkPendingToast: 'Liên kết đang được cập nhật.',
+      directMailHint: 'Gửi thư trực tiếp:',
     },
     dos: {
       aria: 'Hồ sơ',
@@ -146,6 +155,10 @@ const I18N = {
       title: 'About',
       intro:
         "Admin: Lys.\nA small relay station preserving Xavier's light amidst the vast galaxy.",
+      note1:
+        'Translations on this site have been cross-referenced across English, Vietnamese, and Chinese to stay faithful to the original context and dialogue, so some parts may differ slightly from the English version.',
+      note2:
+        'If you have any feedback or would like to contribute to the site, feel free to reach out via the Node tab.',
       status: 'STATUS: ONLINE',
     },
     cred: {
@@ -166,15 +179,19 @@ const I18N = {
       aria: 'Node',
       title: 'Communication Node',
       feedbackLabel: 'Feedback Mailbox',
-      placeholder: 'Write feedback, bug reports, or a message…',
+      emailLabel: 'Your Gmail / Email (optional)',
+      emailPlaceholder: 'Enter Gmail to receive reply (or leave blank)…',
+      placeholder: 'Write feedback, bug reports, or a message to admin…',
       sendBtn: 'SEND SIGNAL',
       sendingBtn: 'TRANSMITTING...',
       status: 'CHANNEL: OPEN',
-      emptyToast: 'Mailbox is empty.',
+      emptyToast: 'Mailbox is empty, please write a message.',
+      invalidEmailToast: 'Invalid email format. Please check or leave blank.',
       demoToast: 'Signal transmitted (demo mode).',
-      sentToast: 'Signal transmitted successfully!',
+      sentToast: 'Signal transmitted successfully to mailbox!',
       errToast: 'Could not transmit signal right now, please try again.',
       linkPendingToast: 'Link will be updated soon.',
+      directMailHint: 'Send direct email:',
     },
     dos: {
       aria: 'Dossier',
@@ -269,6 +286,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
   const [hostStartedTyping, setHostStartedTyping] = useState<boolean>(false);
 
   const [feedbackMsg, setFeedbackMsg] = useState<string>('');
+  const [feedbackEmail, setFeedbackEmail] = useState<string>('');
   const [isSendingFeedback, setIsSendingFeedback] = useState<boolean>(false);
   const [toastText, setToastText] = useState<string | null>(null);
   const toastTimerRef = useRef<number | null>(null);
@@ -1012,16 +1030,24 @@ export const AboutPage: React.FC<AboutPageProps> = ({
   };
 
   const handleSendFeedback = async () => {
-    const trimmed = feedbackMsg.trim();
-    if (!trimmed) {
+    const trimmedMsg = feedbackMsg.trim();
+    if (!trimmedMsg) {
       soundFx.playBack();
       showToast(t.node.emptyToast);
+      return;
+    }
+
+    const trimmedEmail = feedbackEmail.trim();
+    if (trimmedEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      soundFx.playBack();
+      showToast(t.node.invalidEmailToast);
       return;
     }
 
     soundFx.playSelect();
     if (!ABOUT_FEEDBACK_ENDPOINT) {
       setFeedbackMsg('');
+      setFeedbackEmail('');
       showToast(t.node.demoToast);
       return;
     }
@@ -1031,11 +1057,17 @@ export const AboutPage: React.FC<AboutPageProps> = ({
       const res = await fetch(ABOUT_FEEDBACK_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ message: trimmed, source: 'TSDT About Node' }),
+        body: JSON.stringify({
+          message: trimmedMsg,
+          email: trimmedEmail,
+          source: 'TSDT About Node',
+        }),
       });
       if (!res.ok) throw new Error('Request failed');
+      const data = await res.json().catch(() => ({}));
       setFeedbackMsg('');
-      showToast(t.node.sentToast);
+      setFeedbackEmail('');
+      showToast(data?.message || t.node.sentToast);
     } catch {
       showToast(t.node.errToast);
     } finally {
@@ -1260,7 +1292,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
           id="w-host"
           role="dialog"
           aria-label={t.host.aria}
-          style={getWindowStyle('w-host', 420)}
+          style={getWindowStyle('w-host', 460)}
           onPointerDown={() => bringToFront('w-host')}
         >
           <div
@@ -1313,6 +1345,14 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                   {displayedHostIntro}
                 </p>
               </div>
+            </div>
+            <div className="mt-4 border-t border-[var(--about-line)] pt-3 space-y-2.5">
+              <p className="!my-0 border-l-2 border-[var(--about-cyan)] pl-3 text-[14px] leading-relaxed text-[#d9d2f5]">
+                {t.host.note1}
+              </p>
+              <p className="!my-0 border-l-2 border-[var(--about-amber)] pl-3 text-[14px] leading-relaxed text-[#d9d2f5]">
+                {t.host.note2}
+              </p>
             </div>
           </div>
           <div className="about-sbar">
@@ -1548,12 +1588,39 @@ export const AboutPage: React.FC<AboutPageProps> = ({
             <div className="about-mono about-feedback-label">
               {t.node.feedbackLabel}
             </div>
+            <div style={{ marginBottom: '8px' }}>
+              <label
+                htmlFor="about-feedback-email"
+                className="about-mono"
+                style={{
+                  display: 'block',
+                  fontSize: '11px',
+                  letterSpacing: '0.06em',
+                  opacity: 0.8,
+                  marginBottom: '4px',
+                  color: 'var(--about-ink)',
+                }}
+              >
+                {t.node.emailLabel}
+              </label>
+              <input
+                id="about-feedback-email"
+                type="email"
+                className="about-fi"
+                value={feedbackEmail}
+                onChange={(e) => setFeedbackEmail(e.target.value)}
+                placeholder={t.node.emailPlaceholder}
+                autoComplete="email"
+                style={{ resize: 'none' }}
+              />
+            </div>
             <textarea
               className="about-fi"
               rows={4}
               value={feedbackMsg}
               onChange={(e) => setFeedbackMsg(e.target.value)}
               placeholder={t.node.placeholder}
+              aria-label={t.node.placeholder}
             />
             <button
               type="button"
@@ -1563,6 +1630,33 @@ export const AboutPage: React.FC<AboutPageProps> = ({
             >
               {isSendingFeedback ? t.node.sendingBtn : t.node.sendBtn}
             </button>
+            <div
+              className="about-mono"
+              style={{
+                marginTop: '12px',
+                fontSize: '11px',
+                opacity: 0.75,
+                display: 'flex',
+                alignItems: 'center',
+                gap: '6px',
+                flexWrap: 'wrap',
+              }}
+            >
+              <span>{t.node.directMailHint}</span>
+              <a
+                href={`mailto:${FEEDBACK_TARGET_EMAIL}?subject=${encodeURIComponent(
+                  '[TSDT] Góp ý từ độc giả Moonstride'
+                )}`}
+                style={{
+                  color: 'var(--about-cyan)',
+                  textDecoration: 'underline',
+                  wordBreak: 'break-all',
+                }}
+                onClick={() => soundFx.playSelect()}
+              >
+                {FEEDBACK_TARGET_EMAIL}
+              </a>
+            </div>
           </div>
           <div className="about-sbar">
             <span>{t.node.status}</span>

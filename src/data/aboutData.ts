@@ -76,4 +76,5 @@ export const ABOUT_SOCIAL_LINKS: AboutSocialLink[] = [
   { id: 'notion', label: 'Notion', href: '#' },
 ];
 
-export const ABOUT_FEEDBACK_ENDPOINT = '';
+export const ABOUT_FEEDBACK_ENDPOINT = '/api/feedback';
+export const FEEDBACK_TARGET_EMAIL = 'cuoironghaisao@gmail.com';

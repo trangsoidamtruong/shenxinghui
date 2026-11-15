@@ -87,7 +87,7 @@ export const MemoriaPage: React.FC<MemoriaPageProps> = ({
             },
           },
           {
-            label: 'MEMORIA',
+            label: lang === 'VI' ? 'TƯ NIỆM' : 'MEMORIA',
           },
         ]}
         langLabel={onToggleLang ? lang : undefined}
@@ -102,4 +102,3 @@ export const MemoriaPage: React.FC<MemoriaPageProps> = ({
     </div>
   );
 };
-

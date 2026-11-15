@@ -1,0 +1,2038 @@
+{
+  "id": "mem_17",
+  "title": "Từng Tầng Nhiệt Cao",
+  "titleEn": "Feverish Attempts",
+  "stars": 5,
+  "accent": "#9d7bff",
+  "bgImage": "https://res.cloudinary.com/trangsoidamtruong/video/upload/so_0,f_webp,q_auto,w_720/v1794754167/feverish-attempts.webp",
+  "poster": "https://res.cloudinary.com/trangsoidamtruong/video/upload/so_0,f_webp,q_auto,w_720/v1794754167/feverish-attempts.webp",
+  "youtube": "",
+  "totalChapters": 8,
+  "nodes": [
+    {
+      "id": "start",
+      "title": "START",
+      "titleEn": "START",
+      "next": [
+        "ep1"
+      ],
+      "x": 75,
+      "y": 0,
+      "w": 150,
+      "h": 30,
+      "kind": "start",
+      "hasBg": false,
+      "translated": false,
+      "end": false
+    },
+    {
+      "id": "ep1",
+      "title": "Episode · 1",
+      "titleEn": "Episode · 1",
+      "next": [
+        "ep2"
+      ],
+      "x": 75,
+      "y": 58,
+      "w": 150,
+      "h": 34,
+      "hasBg": false,
+      "translated": true,
+      "end": false
+    },
+    {
+      "id": "ep2",
+      "title": "Episode · 2",
+      "titleEn": "Episode · 2",
+      "next": [
+        "ep3"
+      ],
+      "x": 75,
+      "y": 120,
+      "w": 150,
+      "h": 34,
+      "hasBg": false,
+      "translated": true,
+      "end": false
+    },
+    {
+      "id": "ep3",
+      "title": "Episode · 3",
+      "titleEn": "Episode · 3",
+      "next": [
+        "ep4"
+      ],
+      "x": 75,
+      "y": 182,
+      "w": 150,
+      "h": 34,
+      "hasBg": false,
+      "translated": true,
+      "end": false
+    },
+    {
+      "id": "ep4",
+      "title": "Episode · 4",
+      "titleEn": "Episode · 4",
+      "next": [
+        "k1"
+      ],
+      "x": 50,
+      "y": 244,
+      "w": 200,
+      "h": 60,
+      "hasBg": true,
+      "translated": true,
+      "end": false
+    },
+    {
+      "id": "k1",
+      "title": "Kindled · 1",
+      "titleEn": "Kindled · 1",
+      "next": [
+        "k2",
+        "k3"
+      ],
+      "x": 75,
+      "y": 332,
+      "w": 150,
+      "h": 34,
+      "hasBg": false,
+      "translated": true,
+      "end": false
+    },
+    {
+      "id": "k2",
+      "title": "Kindled · 2",
+      "titleEn": "Kindled · 2",
+      "next": [
+        "end"
+      ],
+      "x": 8,
+      "y": 400,
+      "w": 136,
+      "h": 34,
+      "hasBg": false,
+      "translated": true,
+      "end": false
+    },
+    {
+      "id": "k3",
+      "title": "Kindled · 3",
+      "titleEn": "Kindled · 3",
+      "next": [
+        "end"
+      ],
+      "x": 156,
+      "y": 400,
+      "w": 136,
+      "h": 34,
+      "hasBg": false,
+      "translated": true,
+      "end": false
+    },
+    {
+      "id": "end",
+      "title": "END",
+      "titleEn": "END",
+      "next": [],
+      "x": 75,
+      "y": 468,
+      "w": 150,
+      "h": 34,
+      "hasBg": false,
+      "translated": true,
+      "end": true
+    }
+  ],
+  "chapters": {
+    "ep1": {
+      "title": "EPISODE · 1",
+      "titleEn": "EPISODE · 1",
+      "lines": [
+        [
+          "",
+          "Ánh nắng sớm len qua tán lá, đổ xuống những con đường rải sỏi hẹp và thảm cỏ cắt tỉa gọn gàng, tạo thành những mảng sáng tối đan xen như tranh vẽ.",
+          ""
+        ],
+        [
+          "",
+          "Bệnh viện tâm thần này nằm ở vùng rìa thành phố Linkon.",
+          ""
+        ],
+        [
+          "",
+          "Cửa tự động của sảnh chính trượt mở. Hai chàng trai trẻ bước tới quầy lễ tân, đưa giấy tờ tùy thân giả mạo cho nhân viên.",
+          ""
+        ],
+        [
+          "Y TÁ",
+          "Ngài Xavon, ngài Jeremy, hai người tới để làm thủ tục xuất viện cho bạn mình à?",
+          ""
+        ],
+        [
+          "Y TÁ",
+          "Vì hai người không phải thân nhân ruột thịt, tôi cần xem giấy tờ ủy quyền.",
+          ""
+        ],
+        [
+          "",
+          "Người chăm sóc dẫn họ ra sân sau.",
+          ""
+        ],
+        [
+          "",
+          "Một chàng trai trẻ trong bộ đồ bệnh nhân xanh nhạt đang ngồi một mình trên xích đu. Anh vui vẻ dùng một tay lăn quả bóng cao su qua lại.",
+          ""
+        ],
+        [
+          "JEREMIAH",
+          "Tôi vẫn không hiểu vì sao lúc đó cậu lại nhất quyết tha cho hắn.",
+          ""
+        ],
+        [
+          "JEREMIAH",
+          "Chuyện xảy ra ở Philos là một chuyện. Nhưng từ lúc đến đây, Isaiah chưa từng nương tay với cậu.",
+          ""
+        ],
+        [
+          "JEREMIAH",
+          "Mỗi lần ra đòn là đều nhắm đến mạng sống. Hắn chưa bao giờ nương tay một chút nào.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Sao cậu còn nhớ rõ chuyện đó hơn cả tôi vậy?",
+          ""
+        ],
+        [
+          "JEREMIAH",
+          "Hừm.",
+          ""
+        ],
+        [
+          "JEREMIAH",
+          "Bây giờ thì hắn vô hại, đầu óc có vẻ cũng không tỉnh táo. Nhưng nếu một ngày ký ức quay lại, ai biết hắn sẽ trả thù kiểu gì?",
+          ""
+        ],
+        [
+          "JEREMIAH",
+          "Nếu hắn kéo theo những kẻ năm xưa vào chuyện này… cả hai ta đều không toàn mạng đâu.",
+          ""
+        ],
+        [
+          "",
+          "Xavier xoa thái dương, giả vờ như không nghe thấy lời cảnh báo của bạn mình.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Cậu đã tra xem ai đang lần theo manh mối đó chưa? Để tôi xử lý.",
+          ""
+        ],
+        [
+          "JEREMIAH",
+          "...Đừng nói với tôi là cậu vẫn chưa buông lời thề cũ “đưa tất cả mọi người trở về” nhé? Cậu điên thật rồi!",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Cậu suy diễn quá rồi. Có vài điều về hắn tôi cần phải xác minh.",
+          ""
+        ],
+        [
+          "JEREMIAH",
+          "Thôi... tôi chịu thua. Cậu muốn làm gì thì làm.",
+          ""
+        ],
+        [
+          "JEREMIAH",
+          "Chúng ta cứ theo kế hoạch. Chiều nay tôi sẽ đưa hắn đi. Cậu trông giúp tiệm hoa vài hôm.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Tôi biết rồi.",
+          ""
+        ],
+        [
+          "",
+          "Sảnh bệnh viện tâm thần chật kín người từ sáng sớm. Tôi đứng sau bàn lễ tân, đang giải thích cho mọi người cách xử lý khi gặp phải Wanderer.",
+          ""
+        ],
+        [
+          "NGƯỜI QUA ĐƯỜNG A",
+          "Tôi nghe nói mấy con Wanderer có thể phát nổ ngay tại chỗ. Có thật không vậy?",
+          ""
+        ],
+        [
+          "TÔI",
+          "Một số đúng là có thể. Với loại đó, chúng ta chỉ cần—",
+          ""
+        ],
+        [
+          "NGƯỜI QUA ĐƯỜNG B",
+          "Thế sau khi chúng phát nổ thì sao? Cô từng chứng kiến chưa?",
+          ""
+        ],
+        [
+          "TÔI",
+          "...Xin hãy ngồi xuống. Tôi sẽ giải thích từng loại Wanderer trước.",
+          ""
+        ],
+        [
+          "",
+          "Cứ đến tầm này mỗi năm, Hiệp hội sẽ cử các Thợ săn đến để tổ chức những buổi tuyên truyền cộng đồng.",
+          ""
+        ],
+        [
+          "",
+          "Chúng tôi cũng kết hợp kiểm tra các cơ sở để phát hiện nguy cơ tiềm ẩn. Có thể xem đây như một chương trình tiếp cận cộng đồng.",
+          ""
+        ],
+        [
+          "",
+          "Cả buổi sáng tôi bận túi bụi. Đến khi xong việc, một nhân viên chăm sóc bước đến dẫn tôi ra ngoài.",
+          ""
+        ],
+        [
+          "NHÂN VIÊN CHĂM SÓC",
+          "Cô vất vả rồi. Tôi xin lỗi vì không thể hỗ trợ nhiều hơn.",
+          ""
+        ],
+        [
+          "NHÂN VIÊN CHĂM SÓC",
+          "Nhưng sao năm nay Hiệp hội chỉ cử mình cô? Mỗi năm đều có hai người mà.",
+          ""
+        ],
+        [
+          "",
+          "Câu hỏi ấy khiến tôi nhớ đến Xavier – cộng sự của tôi, người dạo gần đây cứ mãi biệt tăm. Chắc anh ấy lại đang thực hiện một nhiệm vụ tuyệt mật nào đó.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Dạo này bận quá, nên họ chỉ cử mình tôi thôi.",
+          ""
+        ],
+        [
+          "",
+          "Khi chúng tôi ra đến cổng, tôi chào tạm biệt nhân viên rồi cuối cùng cũng kiểm tra điện thoại.",
+          ""
+        ],
+        [
+          "",
+          "Một loạt tin nhắn từ Jeremiah hiện lên trên thanh thông báo gửi từ sáng sớm.",
+          ""
+        ],
+        [
+          "",
+          "Cậu ấy phải ra ngoài nhưng không yên tâm để mặc những chậu hoa quý hiếm mới nhập, nên nhờ tôi trông giùm.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Chúng cần tưới nước mỗi ngày, và lịch tưới thì ghi rõ trên nhãn từng bình...",
+          ""
+        ],
+        [
+          "",
+          "Khi tôi đang đọc danh sách việc cần làm mà Jeremiah gửi, cánh cửa tự động mở ra. Tôi ngẩng đầu lên.",
+          ""
+        ],
+        [
+          "",
+          "Và đứng sững lại khi thấy người đang đứng bên ngoài.",
+          ""
+        ],
+        [
+          "",
+          "Chúng tôi nhìn nhau... cái nhìn ngượng ngập và chẳng biết nên mở lời ra sao.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Xavier, Jeremiah... Hai người làm gì ở đây vậy?",
+          ""
+        ],
+        [
+          "",
+          "Một quả bóng cao su bật lên rồi lăn tròn trên sàn. Lúc đó tôi mới nhận ra – phía sau họ là một chàng trai trẻ.",
+          ""
+        ],
+        [
+          "",
+          "Ánh mắt cậu ta trống rỗng, hệt như tâm trí không ở đây. Nhưng mái tóc và màu mắt giống hệt Xavier – sắc màu rất hiếm thấy.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Bạn của hai người à?",
+          ""
+        ],
+        [
+          "XAVIER",
+          "...",
+          ""
+        ],
+        [
+          "JEREMIAH",
+          "...Ờ, cũng gần giống như vậy.",
+          ""
+        ],
+        [
+          "TÔI",
+          "(Một người bạn... có vấn đề thần kinh?)",
+          ""
+        ],
+        [
+          "",
+          "Như thể đọc được suy nghĩ của tôi, Xavier bình thản giải thích.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Cậu ấy từng là một diễn viên hài độc thoại. Nhưng sau khi sự nghiệp sụp đổ thì tinh thần cũng không còn hồi phục được nữa.",
+          ""
+        ],
+        [
+          "JEREMIAH",
+          "Chính xác! Số phận ghen tị với tài năng của cậu ấy! Nhìn cậu ấy mà xem – đứng yên thôi cũng buồn cười rồi. Sinh ra là để làm diễn viên hài đấy.",
+          ""
+        ],
+        [
+          "",
+          "Họ ăn ý đến kỳ lạ. Xavier vẫn giữ vẻ điềm tĩnh, còn Jeremiah thì nhìn chỗ khác với ánh mắt đầy áy náy.",
+          ""
+        ],
+        [
+          "",
+          "Trực giác của tôi mách bảo – họ đang che giấu điều gì đó. Và dường như cả hai đã cùng đưa ra quyết định: “Đừng nói với cô ấy gì cả.”",
+          ""
+        ],
+        [
+          "",
+          "Bất chợt, chàng trai trẻ chen lên đứng giữa họ, nhìn chằm chằm vào tôi. Trên khuôn mặt cậu ta là một biểu cảm kỳ lạ khó đoán.",
+          ""
+        ],
+        [
+          "ISAIAH",
+          "Tôi biết cô.",
+          ""
+        ],
+        [
+          "TÔI",
+          "...Hả?",
+          ""
+        ],
+        [
+          "ISAIAH",
+          "Cô không biết à? Cô không thuộc về nơi này. Cô giống bọn tôi—",
+          ""
+        ],
+        [
+          "JEREMIAH",
+          "Đến giờ cho cậu ta uống thuốc rồi...!",
+          ""
+        ],
+        [
+          "",
+          "Jeremiah nhanh chóng chắn giữa tôi và cậu trai, rồi ép cậu ngồi vào chiếc xe lăn đặt dưới gốc cây.",
+          ""
+        ],
+        [
+          "",
+          "Những sợi dây cố định tự động bật ra từ tay vịn, quấn chặt lấy hai cánh tay cậu.",
+          ""
+        ],
+        [
+          "",
+          "Chỉ trong một khoảnh khắc thoáng qua, ánh mắt cậu ta sáng lên như tỉnh táo trở lại. Cơn thịnh nộ bùng lên trong đáy mắt.",
+          ""
+        ],
+        [
+          "ISAIAH",
+          "Xavier, tao sẽ giết mày! Cả mày nữa, cái tên ngu ngốc Jer—Agh!",
+          ""
+        ],
+        [
+          "",
+          "Xavier ra tay cực nhanh, đánh vào gáy cậu trai một cách chuẩn xác. Isaiah gục xuống, như một cỗ máy vừa bị tắt nguồn.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Chắc thuốc an thần bắt đầu có tác dụng rồi. Bọn anh sẽ đưa cậu ấy về phòng.",
+          ""
+        ],
+        [
+          "JEREMIAH",
+          "...Ừ, đúng vậy. Cậu ấy cần nghỉ ngơi nhiều.",
+          ""
+        ],
+        [
+          "",
+          "Jeremiah vội vàng xoay xe lăn và đẩy nó về phía tòa nhà trắng phía sau lưng họ.",
+          ""
+        ],
+        [
+          "JEREMIAH",
+          "Tiệm hoa giao cho cậu vài ngày tới nhé! Nhớ đọc kỹ hướng dẫn chăm sóc tôi gửi đó!",
+          ""
+        ],
+        [
+          "",
+          "Họ nhanh chóng biến mất sau cánh cửa tự động. Sân sau lại trở về với sự tĩnh lặng.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "...",
+          ""
+        ],
+        [
+          "",
+          "Trong khoảng lặng đó, Xavier nhìn xa xăm, rồi ánh mắt anh dừng lại ở những luống hoa gần đó – cuối cùng, dừng lại nơi tôi đang đứng.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Trùng hợp thật. Em cũng ở đây.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Ừ, em đến thay mặt Hiệp hội, làm tình nguyện viên. Còn cộng sự của em thì đang làm gì thế?",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Anh—",
+          ""
+        ],
+        [
+          "",
+          "Bỗng, một chiếc thẻ ID trượt ra khỏi túi áo của anh.",
+          ""
+        ],
+        [
+          "",
+          "Cả hai chúng tôi cùng đưa tay ra, nhưng tôi nhanh hơn – và nhặt nó lên trước.",
+          ""
+        ],
+        [
+          "",
+          "Đó là chiếc thẻ căn cước của thành phố Linkon. Ở góc trên bên trái là ảnh của Xavier.",
+          ""
+        ],
+        [
+          "",
+          "Nhưng tên ghi bên cạnh đó...",
+          ""
+        ],
+        [
+          "",
+          "Tôi hít một hơi thật sâu, rồi đưa thẻ lại cho anh.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Chiều nay gặp nhau ở Philo nhé. Đừng trễ hẹn đấy, ngài Xavon.",
+          ""
+        ]
+      ]
+    },
+    "ep2": {
+      "title": "EPISODE · 2",
+      "titleEn": "EPISODE · 2",
+      "lines": [
+        [
+          "",
+          "[Tiệm hoa Philo, thành phố Linkon]",
+          ""
+        ],
+        [
+          "KHÁCH HÀNG (NÓI CHUYỆN QUA ĐIỆN THOẠI)",
+          "Ai mà biết được anh ta đang làm gì. Lúc nào cũng là tớ nhắn tin trước, nhắn xong cũng chẳng thèm trả lời lại.",
+          ""
+        ],
+        [
+          "KHÁCH HÀNG",
+          "Hừ. Chắc hắn tưởng mình là Lumiere không bằng. Làm như phải đi cứu thế giới ấy.",
+          ""
+        ],
+        [
+          "KHÁCH HÀNG",
+          "Bạn trai kiểu đó chẳng đáng. Tối nay chia tay luôn cho rồi!",
+          ""
+        ],
+        [
+          "XAVIER",
+          "...",
+          ""
+        ],
+        [
+          "TÔI",
+          "Hoa của bạn đây.",
+          ""
+        ],
+        [
+          "",
+          "Với đơn giao cuối cùng hoàn tất, chúng tôi đóng cửa tiệm cho ngày hôm nay.",
+          ""
+        ],
+        [
+          "",
+          "Tôi bước đến cửa và lật tấm bảng “Mở cửa” sang “Đóng cửa”.",
+          ""
+        ],
+        [
+          "",
+          "Vừa lúc cánh cửa đóng lại, tôi nghe thấy giọng nói dịu dàng vang lên phía sau:",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Em vẫn đang nghĩ về chuyện lúc nãy à?",
+          ""
+        ],
+        [
+          "TÔI",
+          "Không hẳn.",
+          ""
+        ],
+        [
+          "",
+          "Tôi mỉm cười lắc đầu, rồi quay lại đứng sau quầy.",
+          ""
+        ],
+        [
+          "",
+          "Cuộc điều tra ở Đại học Prestara đã kết thúc. Tôi từng nghĩ Xavier, người không khác gì một cuốn sách bí ẩn, cuối cùng cũng để tôi xem được ít nhất “mục lục” của anh.",
+          ""
+        ],
+        [
+          "",
+          "Nhưng những chương trong cuộc đời anh sẽ dẫn tôi đi đâu? Câu chuyện đằng sau chúng là gì? Mọi thứ vẫn còn mơ hồ.",
+          ""
+        ],
+        [
+          "",
+          "Backtrackers. Người du hành thời gian. Tuổi tác đáng ngờ của anh ấy...",
+          ""
+        ],
+        [
+          "",
+          "Tất cả những điều đó như bước ra từ một bộ phim khoa học viễn tưởng, lại đang hiện diện nơi người đàn ông này, người vẫn khăng khăng rằng mình chỉ mới hai mươi ba tuổi.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Thẻ ID đó là giả. Bọn anh cần nó để làm thủ tục cho “người bạn” kia xuất viện.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Còn về tên của anh... Anh là Xavier. Và sẽ luôn là Xavier.",
+          ""
+        ],
+        [
+          "",
+          "Tôi lật quyển “Hướng dẫn chăm sóc hoa” một cách vô thức, nhưng từng lời anh nói, tôi đều ghi nhớ.",
+          ""
+        ],
+        [
+          "TÔI",
+          "...Còn gì nữa không?",
+          ""
+        ],
+        [
+          "XAVIER",
+          "“Người bạn” mà em gặp ở bệnh viện tâm thần... là một thành viên cũ của nhóm Backtrackers.",
+          ""
+        ],
+        [
+          "",
+          "Anh nói điều đó bằng giọng trầm thấp, nhưng sóng bất an dội mạnh trong lòng tôi.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Giống như Soren á?!",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Ừ.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Nhóm Backtrackers đã ở Trái Đất quá lâu. Tất cả bọn anh đều chọn cho mình một con đường riêng.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Còn về hắn ta...",
+          ""
+        ],
+        [
+          "XAVIER",
+          "EVER từng đặt cược tất cả vào hắn. Nhưng rồi hắn đào ngũ – trong tay vẫn giữ tài liệu tuyệt mật. Giờ thì hắn trở thành cái gai trong mắt họ.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Hắn từng biến mất một thời gian. Ai cũng nghĩ hắn chết rồi. Nhưng đến khi bọn anh tìm lại được thì...",
+          ""
+        ],
+        [
+          "",
+          "Anh ngừng dựa vào kệ sách, đứng thẳng dậy, rồi gõ nhẹ vào thái dương.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "...Thì hắn đã phát điên rồi.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "EVER đã đánh hơi được chuyện này. Nên Jeremiah đang chuyển hắn tới một nơi an toàn hơn. Phòng trường hợp có chuyện.",
+          ""
+        ],
+        [
+          "TÔI",
+          "...Em hiểu rồi.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Anh đã giấu em chuyện này, vì anh không muốn những việc như vậy ảnh hưởng đến cuộc sống của em.",
+          ""
+        ],
+        [
+          "",
+          "Trong tôi là một mớ cảm xúc hỗn độn. Anh bước đến gần, khẽ đưa tay móc nhẹ ngón tay mình vào tay tôi.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "...Em giận anh à?",
+          ""
+        ],
+        [
+          "TÔI",
+          "Không. Chỉ là sáng nay bận đến kiệt sức. Em chưa có lấy một phút để nghỉ ngơi.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Nhưng nhìn em vẫn buồn.",
+          ""
+        ],
+        [
+          "",
+          "Anh đặt hai tay lên quầy, nhìn thẳng vào tôi. Tôi cố tình tránh ánh mắt ấy.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Nếu anh chắc chắn như vậy... nói xem, vì sao em lại buồn?",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Anh đã xử lý những chuyện nguy hiểm mà không nói cho em biết. Và đến khi em phát hiện ra, anh vẫn tiếp tục giấu em.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Thật sao? Vậy giờ anh định thế nào?",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Anh sẽ chuộc lỗi và cập nhật cho em mọi thứ… 24/7?",
+          ""
+        ],
+        [
+          "",
+          "Cách anh dừng lại ở cuối câu thật kỳ lạ, ánh mắt lảng sang chậu cây treo gần đó.",
+          ""
+        ],
+        [
+          "",
+          "Tôi khẽ nâng mặt Xavier bằng hai tay. Khi ánh mắt chúng tôi chạm nhau, cái nhìn lưỡng lự của anh dần trở lại, hướng về tôi.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Để em cho anh biết câu trả lời nhé. Em cần biết tất cả về anh.",
+          ""
+        ],
+        [
+          "",
+          "Xavier khựng lại một nhịp, rồi dường như hiểu ra ý tôi muốn nói. Anh đáp bằng giọng rất khẽ:",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Tất cả... luôn à?",
+          ""
+        ],
+        [
+          "TÔI",
+          "Đúng thế, từng chi tiết một.",
+          ""
+        ],
+        [
+          "",
+          "Anh gật đầu.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Anh hiểu rồi.",
+          ""
+        ],
+        [
+          "TÔI",
+          "(Hy vọng lần này anh thật sự hiểu...)",
+          ""
+        ],
+        [
+          "",
+          "Nút thắt trong ngực tôi dần nới lỏng, và tôi tập trung trở lại vào những việc còn dang dở.",
+          ""
+        ],
+        [
+          "",
+          "Tôi cúi đầu, vừa đọc hướng dẫn Jeremiah gửi, vừa sắp xếp lại mấy bó hoa.",
+          ""
+        ],
+        [
+          "TÔI",
+          "(Nếu chỉ vài cánh bị héo thì nhặt bỏ. Nếu gần hết cánh rụng thì vứt cả bông...)",
+          ""
+        ],
+        [
+          "",
+          "Xavier quay lại với một xô nước mới. Tôi lén liếc nhìn anh khi đang cúi xuống kiểm tra một xô khác.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Anh tưới nước xong rồi.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Tốt lắm.",
+          ""
+        ],
+        [
+          "",
+          "Tôi không quay lại, chỉ tiếp tục đọc hướng dẫn và nhặt từng bông hoa đã héo ra khỏi lọ.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Anh kiểm tra mấy bình hoa đằng kia nha.",
+          ""
+        ],
+        [
+          "TÔI",
+          "...Ừm.",
+          ""
+        ],
+        [
+          "",
+          "Xong xô nước đó, tôi chuyển sang cái tiếp theo.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Có mấy con mèo con đi ngang qua cửa nè.",
+          ""
+        ],
+        [
+          "",
+          "Tôi liếc mắt về phía cửa. Không thấy gì cả.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Giờ tụi nó đi rồi. Nếu quay lại, anh sẽ báo cho em biết.",
+          ""
+        ],
+        [
+          "TÔI",
+          "...Okay.",
+          ""
+        ],
+        [
+          "",
+          "Tôi lặng lẽ loại ra thêm vài bông hoa không cần thiết, thả vào thùng rác gần đó.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Có một con ong nhỏ vừa đậu lên hoa.",
+          ""
+        ],
+        [
+          "",
+          "Tôi ngẩng lên. Xavier đang đứng cạnh tôi, trên tay là một bông hồng.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Bông này nè.",
+          ""
+        ],
+        [
+          "TÔI",
+          "...Anh kiểm tra hết hoa rồi à?",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Chưa. Anh định nói với em đây.",
+          ""
+        ],
+        [
+          "",
+          "Anh kéo một xô hoa từ phía sau tôi lại gần.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Giờ anh sẽ bắt đầu kiểm tra xô này.",
+          ""
+        ],
+        [
+          "",
+          "Xavier ngồi xổm xuống, cầm một bông hoa lên, rồi lại ngẩng đầu nhìn tôi.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Anh vừa phát hiện ra...",
+          ""
+        ],
+        [
+          "",
+          "Nếu anh còn tiếp tục báo cáo từng chuyện nhỏ nhặt thế này, chắc chẳng bao giờ làm xong nổi.",
+          ""
+        ],
+        [
+          "",
+          "Tôi cúi người, nâng khuôn mặt anh lên bằng cả hai tay và đặt môi mình lên môi anh.",
+          ""
+        ],
+        [
+          "",
+          "Cả thế giới như ngừng trôi trong vài giây.",
+          ""
+        ],
+        [
+          "",
+          "Tôi buông ra, nhìn Xavier. Anh đang thở hơi gấp.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Xavier, hôm nay chúng ta ở bên nhau cả ngày.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Em nhìn thấy hết những gì anh làm, nên không cần phải kể chi tiết từng chút một đâu.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Vả lại, em đang định nói là...",
+          ""
+        ],
+        [
+          "",
+          "Xavier đứng dậy, khẽ hôn nhẹ lên má tôi.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Anh hiểu rồi.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Vậy... lần sau muốn làm thế này, anh có cần báo cáo trước không?",
+          ""
+        ]
+      ]
+    },
+    "ep3": {
+      "title": "EPISODE · 3",
+      "titleEn": "EPISODE · 3",
+      "lines": [
+        [
+          "",
+          "Sau khi hoàn thành hết công việc ở tiệm hoa của Jeremiah, tôi tham gia một khóa huấn luyện chuyên sâu dành cho Thợ săn – khóa học yêu cầu các thành viên phải cách ly hoàn toàn.",
+          ""
+        ],
+        [
+          "",
+          "Khóa huấn luyện kéo dài hai tuần, và trong suốt khoảng thời gian đó, chúng tôi bị cắt đứt mọi liên lạc với thế giới bên ngoài. Không điện thoại, không bất kỳ phương tiện giao tiếp nào.",
+          ""
+        ],
+        [
+          "",
+          "Khi cuối cùng cũng được rời khỏi đó, việc đầu tiên tôi làm sau khi lấy lại điện thoại là nhắn cho Xavier.",
+          ""
+        ],
+        [
+          "",
+          "Thông báo dồn dập hiện lên màn hình. Ở trên cùng là dự báo thời tiết.",
+          ""
+        ],
+        [
+          "",
+          "[Thông báo]",
+          ""
+        ],
+        [
+          "BẢN TIN THỜI TIẾT",
+          "Một khối không khí lạnh đang di chuyển xuống phía nam, ảnh hưởng đến khu vực thành phố Linkon, khiến nhiệt độ giảm mạnh.",
+          ""
+        ],
+        [
+          "DỰ BÁO THỜI TIẾT",
+          "Dự kiến trong vài ngày tới sẽ có mưa lớn và sự chênh lệch nhiệt độ giữa ngày và đêm rõ rệt. Nguy cơ cảm cúm cao. Hãy giữ ấm và chăm sóc sức khoẻ.",
+          ""
+        ],
+        [
+          "",
+          "[Tin nhắn]",
+          ""
+        ],
+        [
+          "",
+          "[0:20]",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Tự nhiên đói giữa đêm nên anh kiếm gói mì ăn liền. Giờ ăn đây nè.",
+          ""
+        ],
+        [
+          "",
+          "[1:15]",
+          ""
+        ],
+        [
+          "XAVIER",
+          "No rồi~ Đến giờ ngủ rồi, anh ngủ đây nha.",
+          ""
+        ],
+        [
+          "",
+          "[9:45]",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Anh dậy rồi nè.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Em vẫn chưa kết thúc khoá huấn luyện sao?",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Anh nhớ em quá à",
+          ""
+        ],
+        [
+          "XAVIER",
+          "...Hiếm khi anh dậy sớm thế này đấy",
+          ""
+        ],
+        [
+          "",
+          "[10:15]",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Nãy anh chiên trứng",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Mà không hiểu sao một mặt lại cháy xém trong khi mặt còn lại còn lòng đào",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Anh mới tưới hoa xong còn hái được hai quả cà chua nhỏ nữa",
+          ""
+        ],
+        [
+          "TÔI",
+          "Anh nói nhiều ghê ha",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Em không thích hả?",
+          ""
+        ],
+        [
+          "TÔI",
+          "Em thích chứ",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Em sao rồi?",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Hôm nay có tính làm gì không?",
+          ""
+        ],
+        [
+          "",
+          "Ngay khi tôi vừa gửi tin nhắn đi, hai tin khác từ Xavier cũng xuất hiện.",
+          ""
+        ],
+        [
+          "",
+          "Những lời anh viết khiến trái tim tôi ấm lên qua từng dòng chữ trên màn hình.",
+          ""
+        ],
+        [
+          "",
+          "Bước vào thang máy, tôi không suy nghĩ nhiều mà nhấn nút lên tầng nhà anh.",
+          ""
+        ],
+        [
+          "TÔI",
+          "(Dựa vào mấy tin nhắn này... chắc là anh ấy đang ở nhà. Có khi mình ghé ăn tối luôn.)",
+          ""
+        ],
+        [
+          "",
+          "Khi đến nơi, tôi gõ cửa. Nhưng không có động tĩnh gì.",
+          ""
+        ],
+        [
+          "",
+          "Hoang mang, tôi lấy chiếc chìa khóa dự phòng anh để lại và mở cửa.",
+          ""
+        ],
+        [
+          "",
+          "Căn hộ tối om. Xavier thì không có ở đây.",
+          ""
+        ],
+        [
+          "TÔI",
+          "(Anh ấy trả lời ngay lập tức và còn hỏi mình định làm gì. Nhưng giờ lại không có ở nhà?)",
+          ""
+        ],
+        [
+          "TÔI",
+          "(Rõ ràng đã hứa sẽ luôn báo cho nhau biết mọi chuyện. Vậy mà anh ấy lại rời đi mà không nói một lời nào...)",
+          ""
+        ],
+        [
+          "TÔI",
+          "(Anh ấy lại đang làm việc nguy hiểm gì đó sao? Hay là... không muốn để mình biết?)",
+          ""
+        ],
+        [
+          "",
+          "Tôi nhìn vào điện thoại. Tin nhắn của Xavier vẫn hiện rõ trên màn hình.",
+          ""
+        ],
+        [
+          "",
+          "\"Anh không có ở nhà à? Anh đang ở đâu?\"",
+          ""
+        ],
+        [
+          "",
+          "Tôi gõ đi gõ lại tin nhắn đó... rồi lại xóa. Cuối cùng, tôi thở dài và cất điện thoại đi, cảm giác bất lực dâng lên trong lòng.",
+          ""
+        ],
+        [
+          "TÔI",
+          "(Chắc chắn lại giấu mình làm chuyện gì đó rồi!)",
+          ""
+        ],
+        [
+          "",
+          "Điện thoại rung lên, như thể đọc được suy nghĩ của tôi.",
+          ""
+        ],
+        [
+          "TÔI",
+          "(Là Xavier...!)",
+          ""
+        ],
+        [
+          "",
+          "Tôi chần chừ một giây trước khi nhận cuộc gọi.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Em xong khóa huấn luyện rồi à?",
+          ""
+        ],
+        [
+          "TÔI",
+          "Xong rồi.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Vậy thì tốt.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Chỉ “tốt” thôi sao?",
+          ""
+        ],
+        [
+          "XAVIER",
+          "...Sao vậy?",
+          ""
+        ],
+        [
+          "TÔI",
+          "Anh không còn gì khác để nói với em à?",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Thật ra thì, anh có.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Em… có thể đến đón anh không?",
+          ""
+        ],
+        [
+          "TÔI",
+          "Anh đang ở đâu? Có chuyện gì xảy ra với anh à?!",
+          ""
+        ],
+        [
+          "TÔI",
+          "Gửi vị trí cho em ngay!",
+          ""
+        ],
+        [
+          "XAVIER",
+          "...",
+          ""
+        ],
+        [
+          "TÔI",
+          "Xavier, gửi cho em đi!",
+          ""
+        ],
+        [
+          "",
+          "Tiếng nhiễu trong cuộc gọi bắt đầu lớn dần, xen lẫn là hơi thở ngày càng yếu ớt của anh.",
+          ""
+        ],
+        [
+          "",
+          "Cuộc gọi bị ngắt. Tôi còn chưa kịp gọi lại thì một thông báo bật lên — Xavier đã gửi tọa độ cho tôi.",
+          ""
+        ],
+        [
+          "TÔI",
+          "(...Đây chẳng phải là nơi hai đứa từng làm nhiệm vụ chung sao?)",
+          ""
+        ],
+        [
+          "",
+          "Làn gió đêm đưa ánh trăng lướt qua những tán trúc, chiếu xuống mặt đất phủ rêu dưới chân tôi.",
+          ""
+        ],
+        [
+          "",
+          "Những cột đá đổ nát nằm vùi trong một góc rừng trúc. Mặt đất rêu phong in dấu chân người... và cả dấu vết của thứ gì đó bị kéo lê.",
+          ""
+        ],
+        [
+          "TÔI",
+          "(Trường lực Protofield ở đây hỗn loạn quá...)",
+          ""
+        ],
+        [
+          "TÔI",
+          "(Là lối này.)",
+          ""
+        ],
+        [
+          "",
+          "Rừng trúc bất ngờ rẽ ra dữ dội khi một con Wanderer khổng lồ bị ném văng ra ngoài. Nó rơi xuống đất với một tiếng động chấn động cuốn theo bụi đất mù mịt.",
+          ""
+        ],
+        [
+          "",
+          "Một tia sáng chói lóa lao vụt qua khu rừng, rọi thẳng xuống một khoảng trống phía trước.",
+          ""
+        ],
+        [
+          "TÔI",
+          "!",
+          ""
+        ],
+        [
+          "",
+          "Những đốm sáng nhỏ li ti bay lơ lửng trong không khí, như dẫn đường. Tôi lập tức lao theo giữa màn sương mờ.",
+          ""
+        ],
+        [
+          "",
+          "Xavier đang dùng thanh kiếm để chống đỡ cơ thể mình. Anh gần như không còn đứng vững, rõ ràng vừa trải qua một trận chiến khốc liệt.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Xavier, là em đây!",
+          ""
+        ],
+        [
+          "",
+          "Sự ngạc nhiên lóe lên trên gương mặt anh, nhưng nhanh chóng được che giấu. Như một phản xạ, anh đưa tay chạm vào cổ áo, cố che đi ánh sáng đỏ đang phát ra dưới đó.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Trường lực Protofield quanh đây đang hỗn loạn. Em có bị chúng phục kích không?",
+          ""
+        ],
+        [
+          "TÔI",
+          "Có, cũng khá căng thẳng. Nhưng em đã hạ gục chúng và để ngổn ngang trong đống đổ nát kia rồi.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Vậy tốt rồi.",
+          ""
+        ],
+        [
+          "",
+          "Có vẻ như không biết phải nói gì thêm. Anh ấy tiến đến, nắm lấy tay tôi và dẫn tôi đi đâu đó.",
+          ""
+        ],
+        [
+          "",
+          "Ngay cả ánh sáng từ Đồng hồ Thợ săn cũng không thể xuyên qua lớp sương mù dày đặc sâu trong rừng.",
+          ""
+        ],
+        [
+          "",
+          "Những biến động Metaflux giờ đã dịu đi nhiều. Gió nhẹ nhàng lùa qua, thổi tán cây xào xạc qua từng chiếc lá.",
+          ""
+        ],
+        [
+          "",
+          "Cảm nhận có điều gì đó không ổn, Xavier đột ngột dừng bước. Giọng anh nghiêm trọng hơn hẳn.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Ở đây đợi anh.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Xavier...!",
+          ""
+        ],
+        [
+          "",
+          "Ánh sáng lóe lên từ thanh kiếm của anh, xuyên thẳng qua lớp sương mù dày đặc khi anh nhảy vút vào bóng tối. Một cơn mưa ánh sáng rực rỡ đổ xuống.",
+          ""
+        ],
+        [
+          "",
+          "Chỉ sau vài giây, một tia sáng chói lọi xé toạc khu rừng, xua tan màn sương. Giờ đây, Xavier đang đứng ngay trước mặt tôi.",
+          ""
+        ],
+        [
+          "",
+          "Thanh kiếm ánh sáng biến mất chỉ với một cái vẩy tay, chỉ còn lại những chấm sáng nhỏ li ti lơ lửng trong không gian.",
+          ""
+        ],
+        [
+          "",
+          "Như thường lệ, sau trận chiến, Xavier vẫn giữ vẻ bình tĩnh. Anh phủi bụi trên tay áo.",
+          ""
+        ],
+        [
+          "",
+          "Mối đe dọa đã được xử lý. Lẽ ra tôi nên thấy nhẹ nhõm. Nhưng thay vào đó, tôi lại có chút khó chịu trong người.",
+          ""
+        ],
+        [
+          "",
+          "Có lẽ, với những tình huống như thế này, anh không cần đến tôi.",
+          ""
+        ],
+        [
+          "",
+          "Gần đó, một mặt hồ lặng lẽ ánh lên sắc bạc dưới ánh trăng. Chúng tôi cùng ngồi xuống bãi cỏ ven hồ.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Nếu nơi đó nguy hiểm đến vậy, sao anh lại giả vờ như chẳng có chuyện gì trong tin nhắn?",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Vì nếu để em biết, em sẽ lo.",
+          ""
+        ],
+        [
+          "",
+          "Câu trả lời quá thẳng thắn khiến tôi chẳng biết nói gì.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Vậy tại sao anh lại gọi cho em?",
+          ""
+        ],
+        [
+          "XAVIER",
+          "…Vì anh muốn nghe giọng em.",
+          ""
+        ],
+        [
+          "",
+          "Câu trả lời vẫn mơ hồ như thường lệ. Anh ngừng một lúc, rồi khẽ chạm vào một nhánh cỏ còn đọng sương.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Anh lúc nào cũng có lý do của mình.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Em quen rồi… việc anh lúc nào cũng biến mất mà chẳng nói rõ. Lần sau mà anh còn mất hút mấy ngày, em không đi tìm anh nữa đâu.",
+          ""
+        ],
+        [
+          "",
+          "Ánh mắt Xavier thoáng chùng xuống, rồi anh khẽ cúi đầu.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Anh xin lỗi.",
+          ""
+        ],
+        [
+          "",
+          "…Lại một lời xin lỗi trống rỗng. Tôi không biết mình đang giận hay buồn nữa, chỉ biết giơ tay đấm nhẹ vào vai anh.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Đừng nói mấy lời đó nữa! Anh chẳng bao giờ thay đổi—",
+          ""
+        ],
+        [
+          "",
+          "Chưa kịp nói hết, đầu anh đã gục xuống vai tôi. Trán anh ướt đẫm mồ hôi, áp sát vào bả vai tôi.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Anh sao vậy?",
+          ""
+        ],
+        [
+          "",
+          "Tôi vội cúi xuống nhìn. Xavier chớp mắt chậm rãi, hơi thở trở nên nặng nhọc và yếu ớt.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Anh đã không giữ được lời hứa. Là lỗi của anh.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Nhưng... anh chưa từng nói dối em.",
+          ""
+        ],
+        [
+          "",
+          "Làn da anh nóng rực dưới lòng bàn tay tôi. Vội đưa tay sờ nhẹ trán anh, tim tôi như thắt lại.",
+          ""
+        ],
+        [
+          "TÔI",
+          "…Xavier, anh đang sốt sao?",
+          ""
+        ],
+        [
+          "XAVIER",
+          "…Ừ.",
+          ""
+        ],
+        [
+          "",
+          "Gió đêm lạnh lẽo lùa qua tán lá. Tôi không thể để anh ở lại đây thêm một giây nào nữa.",
+          ""
+        ],
+        [
+          "",
+          "Tôi vòng tay anh qua vai mình, một tay khác siết lấy eo anh để đỡ anh đứng dậy.",
+          ""
+        ],
+        [
+          "",
+          "Một vật gì đó rơi khỏi tay anh. Cúi xuống nhìn kỹ, tôi nhận ra đó là một ống tiêm.",
+          ""
+        ],
+        [
+          "",
+          "Và rồi, tôi lại thấy ánh đỏ mờ mờ phát ra từ dưới cổ áo anh. Tất cả cuối cùng cũng sáng tỏ.",
+          ""
+        ],
+        [
+          "TÔI",
+          "…Thứ đó… là nguyên nhân khiến anh phát sốt sao?",
+          ""
+        ],
+        [
+          "",
+          "Thấy ánh mắt tôi dừng lại nơi cổ anh, Xavier khẽ nhấc tay kéo cổ áo xuống.",
+          ""
+        ],
+        [
+          "",
+          "Một chiếc vòng gần như trong suốt đang siết chặt quanh cổ anh, ánh sáng đỏ trên đó nhấp nháy đều đặn.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "…Đây là thiết bị dùng để ức chế Evol. Anh không thể tháo nó ra, và nếu lạm dụng Evol quá mức sẽ có tác dụng phụ.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Anh có mang theo thứ có thể giúp được. Trong túi áo của anh...",
+          ""
+        ],
+        [
+          "",
+          "Tôi cúi xuống nhặt lấy ống tiêm và lục túi áo anh — tìm thấy một lọ thuốc nhỏ được niêm phong cẩn thận.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Anh yếu quá rồi… không thể tự làm được. Giúp anh… với.",
+          ""
+        ],
+        [
+          "",
+          "Xavier dựa hẳn vào tôi, hơi thở anh phả nóng bên tai. Giọng anh đã khản đi vì kiệt sức.",
+          ""
+        ],
+        [
+          "",
+          "Tôi cố giữ tay thật vững khi rút thuốc vào ống tiêm, rồi đưa đầu kim vào cổ anh.",
+          ""
+        ],
+        [
+          "",
+          "Xavier không hề nhăn mặt, như thể anh đã quá quen với những cơn đau kiểu này.",
+          ""
+        ],
+        [
+          "",
+          "Tôi từ từ đẩy pít-tông, tiêm lượng thuốc cần thiết vào. Anh thoáng chau mày lại.",
+          ""
+        ],
+        [
+          "",
+          "Tôi không muốn thấy anh ấy chịu đựng như vậy. Khẽ vuốt vành tai đang nóng ran của anh, tôi đưa đầu anh tựa lên vai mình.",
+          ""
+        ],
+        [
+          "",
+          "Chẳng mấy chốc, gương mặt anh dịu lại đôi chút, hơi thở cũng dần ổn định. Tình trạng đã khá hơn, nhưng tôi vẫn chưa thể yên tâm.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Chúng ta phải rời khỏi đây thôi.",
+          ""
+        ],
+        [
+          "",
+          "Anh ấy sốt nặng. Tôi nhớ lại lần anh phải tự tiêm thuốc trong con tàu bỏ hoang trước khi gục ngã.",
+          ""
+        ],
+        [
+          "",
+          "Lúc đó, không có ai bên cạnh anh. Nhưng lần này thì khác. Tôi nén nỗi bất an xuống.",
+          ""
+        ]
+      ]
+    },
+    "ep4": {
+      "title": "EPISODE · 4",
+      "titleEn": "EPISODE · 4",
+      "lines": [
+        [
+          "",
+          "Ngoài ban công, những đóa hướng dương ủ rũ như thể đang chia sẻ cùng nỗi mệt mỏi của người chủ nhân của chúng dưới bầu trời xám xịt. Tay và cổ anh lạnh ngắt, nhưng trán lại nóng hầm hập...",
+          ""
+        ],
+        [
+          "TÔI",
+          "(Anh ấy không bị thương. Chỉ là đang sốt thôi.)",
+          ""
+        ],
+        [
+          "",
+          "Tôi dìu Xavier lên giường, nhẹ nhàng kéo chăn sạch phủ kín người anh từ đầu đến chân.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Anh còn nhớ cất thuốc hạ sốt ở đâu không?",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Ở ngăn kéo cạnh giường.",
+          ""
+        ],
+        [
+          "",
+          "Anh kéo chiếc chăn dày khỏi mặt và thở sâu vài lần, như thể cuối cùng cũng có thể hít thở được.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Anh thấy khá hơn nhiều rồi. Ngủ một chút là hết sốt thôi. Anh hứa đấy.",
+          ""
+        ],
+        [
+          "",
+          "Tôi lục trong ngăn kéo tìm thuốc hạ sốt, không đáp lại câu nói ấy.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Anh cứ nghỉ đi, đừng cử động. Em đi lấy nước.",
+          ""
+        ],
+        [
+          "",
+          "Chiếc ly vừa rót được nửa thì cánh cửa sau lưng tôi bật mở. Tiếng động nhanh chóng kéo theo tiếng bước chân chậm rãi.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Gì vậy, anh sợ em không biết chỗ lấy nước à?",
+          ""
+        ],
+        [
+          "",
+          "Tôi quay người lại, thấy Xavier đang đứng đó, chớp mắt nhìn tôi. Anh không nói được lời nào.",
+          ""
+        ],
+        [
+          "",
+          "Anh nghiêng người, tựa vào tủ lạnh, lặng lẽ quan sát sắc mặt tôi.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Cầm lấy.",
+          ""
+        ],
+        [
+          "",
+          "Tôi đưa cho anh ly nước và lọ thuốc.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Uống đi, rồi uống thuốc vào.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "...Ừm, được rồi.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Em sẽ về nhà sớm à?",
+          ""
+        ],
+        [
+          "TÔI",
+          "Ý của anh là...?",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Nếu em đi rồi, nửa đêm anh sốt lại... lỡ anh chết thì sao? Liệu có ai biết không?",
+          ""
+        ],
+        [
+          "",
+          "Tôi khẽ thở dài, bỏ qua sự bực dọc trong lòng. Rồi tôi mỉm cười, chạm mắt vào ánh nhìn vừa trêu chọc vừa mong ngóng của anh.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Anh nói vậy... nghe buồn cười thật đấy.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Em cũng vốn định ở lại để chăm sóc cho anh hàng xóm mong manh dễ vỡ này.",
+          ""
+        ],
+        [
+          "",
+          "Hàng mi dài của anh khẽ rung dưới ánh đèn vàng ấm. Những mảng tối tưởng chừng luôn bám trên gương mặt anh cũng dần nhạt đi.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Nhưng... anh chỉ có một cái giường thôi.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Vậy thì anh ngủ trên giường, em ra sofa.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Nhưng mà—",
+          ""
+        ],
+        [
+          "",
+          "Không để anh viện cớ thêm nữa, tôi đặt tay lên vai anh và nhẹ nhàng đẩy anh về phía phòng ngủ.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Trật tự. Tập trung vào việc nghỉ ngơi đi.",
+          ""
+        ],
+        [
+          "",
+          "Tôi đưa Xavier đến bên giường rồi xoay người định rời đi. Nhưng khi tay tôi vừa chạm vào cánh cửa, vòng tay anh đã siết lấy eo tôi từ phía sau.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Em không định hỏi anh tại sao à?",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Em có thể hỏi anh đã đi đâu, gặp ai, làm gì mà không nói với em…",
+          ""
+        ],
+        [
+          "",
+          "Anh không để tôi đẩy ra. Ngược lại, anh nhẹ nhàng nắm lấy các ngón tay tôi.",
+          ""
+        ],
+        [
+          "",
+          "Thuốc dường như vẫn chưa có tác dụng. Hơi thở của anh càng lúc càng nóng, phả vào cổ tôi.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Nếu em hỏi, anh có kể cho em mọi chuyện không?",
+          ""
+        ],
+        [
+          "TÔI",
+          "Dù sao thì lúc nào anh cũng chuẩn bị sẵn câu trả lời trong đầu rồi.",
+          ""
+        ],
+        [
+          "",
+          "Hơi thở anh khựng lại. Tôi thôi vùng vẫy, quay lại nhìn anh.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Em có nên cảm thấy vinh dự không, khi anh nghĩ đến em lúc cận kề cái chết?",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Nếu em giận, thì cứ trút lên anh đi.",
+          ""
+        ],
+        [
+          "",
+          "Giờ anh yếu lắm, chẳng đánh trả được đâu.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Đừng lo. Khi anh hết sốt, em sẽ tính sổ đầy đủ với anh. Nhưng hiện tại thì…",
+          ""
+        ],
+        [
+          "",
+          "Tôi ngừng lại khi bàn tay anh khẽ lơi ra. Nhưng ngay lập tức, anh siết tôi lại chặt hơn nữa.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "…Không.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Đây đâu đơn giản là cảm lạnh. Em biết mà.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Chẳng phải em vừa nói là anh cần được chăm sóc sao? Vậy bỏ anh một mình trong căn phòng này… là cách em chăm sóc à?",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Anh sẽ hồi phục nhanh hơn nếu có người ở bên cạnh, một người khiến anh cảm thấy an toàn.",
+          ""
+        ],
+        [
+          "",
+          "Nơi hai chúng tôi chạm vào nhau, hơi ấm càng lúc càng lan rộng. Nhịp tim tôi dần hòa theo những hơi thở yếu ớt của anh.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Anh muốn em ở lại.",
+          ""
+        ],
+        [
+          "",
+          "Gió sớm len vào phòng, khẽ làm lay động rèm cửa. Ánh sáng xuyên qua kẽ hở, lặng lẽ đổ lên bầu mi mắt của Xavier khi tôi mở mắt.",
+          ""
+        ],
+        [
+          "",
+          "Tôi chạm tay lên trán anh.",
+          ""
+        ],
+        [
+          "TÔI",
+          "(Anh ấy vẫn còn hơi nóng...)",
+          ""
+        ],
+        [
+          "",
+          "Xavier cựa mình, từ từ mở mắt ra.",
+          ""
+        ],
+        [
+          "",
+          "Ánh nhìn mơ màng hướng về phía tôi. Cơn sốt lại quay lại rồi.",
+          ""
+        ],
+        [
+          "",
+          "Tôi kéo chăn lên đắp cho anh, rồi lặng lẽ bước ra phòng khách. Một lát sau, tôi trở lại với khăn lạnh và thuốc hạ sốt.",
+          ""
+        ]
+      ]
+    },
+    "k1": {
+      "title": "KINDLED · 1",
+      "titleEn": "KINDLED · 1",
+      "lines": [
+        [
+          "TÔI",
+          "(Phải làm gì để anh dễ chịu hơn đây...?)",
+          ""
+        ]
+      ]
+    },
+    "k2": {
+      "title": "KINDLED · 2",
+      "titleEn": "KINDLED · 2",
+      "lines": [
+        [
+          "XAVIER",
+          "Em thay đổi rồi. Trước đây, mỗi lần anh bệnh, em toàn ép anh uống thuốc rồi bắt anh đi ngủ.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Là anh nói... lần này sẽ khác mà.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Một Thợ săn chẳng phải nên quen với việc đùa với lửa rồi sao...?",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Nhưng càng tiến gần đến nó, họ lại càng nhạy cảm hơn…",
+          ""
+        ]
+      ]
+    },
+    "k3": {
+      "title": "KINDLED · 3",
+      "titleEn": "KINDLED · 3",
+      "lines": [
+        [
+          "",
+          "Tôi cúi xuống, khẽ thì thầm bên tai anh.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Khi anh tỉnh lại, điều đầu tiên anh nhìn thấy... sẽ là em.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Anh không chỉ muốn thấy em... Anh muốn cảm nhận được hơi ấm của em, trong tay anh... ngay cả trước khi mở mắt ra.",
+          ""
+        ],
+        [
+          "",
+          "Ký ức cuối cùng còn rõ ràng trong tôi… là hình ảnh Xavier siết chặt tôi trong vòng tay. Trong cơn mê nửa tỉnh nửa mê, tôi chẳng còn cảm nhận được gì, chỉ còn lại hơi ấm ấy, vòng ôm ấy… duy nhất, dịu dàng, và khiến tôi thấy bình yên đến lạ.",
+          ""
+        ]
+      ]
+    },
+    "end": {
+      "title": "END",
+      "titleEn": "END",
+      "lines": [
+        [
+          "XAVIER",
+          "Em tỉnh rồi à?",
+          ""
+        ],
+        [
+          "",
+          "Một cảm giác ấm áp chạm nhẹ lên trán tôi. Khi mở mắt ra, tôi bắt gặp ánh nhìn của Xavier.",
+          ""
+        ],
+        [
+          "",
+          "Không nghĩ gì nhiều, tôi áp trán mình vào trán anh.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Lúc em ngủ, anh kiểm tra lại thân nhiệt rồi. Đừng lo.",
+          ""
+        ],
+        [
+          "",
+          "Vẫn trong tư thế ấy, Xavier kéo tôi lại gần hơn. Giờ tôi đang nằm trên người anh, cảm nhận rõ ràng từng nhịp hô hấp đều đặn phập phồng nơi lồng ngực.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Ít nhất… lần sau nếu có chuyện gì, hãy báo trước một tiếng. Để em không phải thấp thỏm cả ngày cả đêm như thế này.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Nếu biết rõ tình hình lại càng khiến em lo hơn thì sao?",
+          ""
+        ],
+        [
+          "TÔI",
+          "Vậy thì em càng cần phải biết.",
+          ""
+        ],
+        [
+          "",
+          "Tôi siết chặt tay anh hơn một chút, như thể muốn truyền đi điều gì đó không thể nói bằng lời.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Em không muốn trở thành người chỉ biết đón anh về sau khi mọi chuyện tồi tệ đã xảy ra...",
+          ""
+        ],
+        [
+          "TÔI",
+          "Em muốn là người ngăn điều đó xảy ra ngay từ đầu.",
+          ""
+        ],
+        [
+          "",
+          "Xavier nhìn tôi. Trong ánh mắt anh, một cảm xúc thoáng qua như dao động nơi đáy hồ – ngắn ngủi nhưng đủ để khiến tôi im lặng.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Anh đã hứa với em. Anh sẽ nói cho em biết bất cứ điều gì em muốn biết về anh.",
+          ""
+        ],
+        [
+          "TÔI",
+          "Anh nói rồi thì phải giữ lời đấy.",
+          ""
+        ],
+        [
+          "",
+          "Tôi áp lòng bàn tay lên da anh – nơi đó, từng nhịp tim đập dồn dập đến mức khiến tôi nghẹn thở.",
+          ""
+        ],
+        [
+          "TÔI",
+          "…Xavier, người anh lại nóng hơn rồi.",
+          ""
+        ],
+        [
+          "XAVIER",
+          "Ưm... Em ở bên anh một chút nữa được không? Để chắc rằng sẽ không có chuyện gì bất ngờ xảy ra nữa.",
+          ""
+        ]
+      ]
+    }
+  }
+}

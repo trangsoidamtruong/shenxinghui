@@ -8,6 +8,67 @@ async function startServer() {
   const PORT = Number(process.env.PORT) || 3000;
   const server = http.createServer(app);
 
+  app.use(express.json());
+
+  app.post('/api/feedback', async (req, res) => {
+    try {
+      const { message, email, source } = req.body || {};
+      const trimmedMessage = typeof message === 'string' ? message.trim() : '';
+      const trimmedEmail = typeof email === 'string' ? email.trim() : '';
+
+      if (!trimmedMessage) {
+        return res.status(400).json({ ok: false, error: 'Nội dung góp ý không được để trống.' });
+      }
+
+      const payload: Record<string, string> = {
+        message: trimmedMessage,
+        sender_email: trimmedEmail || 'Không cung cấp (Người dùng ẩn danh)',
+        source: source || 'Hòm thư trạm Moonstride (TSDT)',
+        time: new Date().toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' }),
+        _subject: `[TSDT Moonstride] Thư góp ý mới từ ${trimmedEmail || 'Độc giả ẩn danh'}`,
+        _captcha: 'false',
+        _template: 'table',
+      };
+
+      if (trimmedEmail) {
+        payload.email = trimmedEmail;
+        payload._replyto = trimmedEmail;
+      }
+
+      const response = await fetch('https://formsubmit.co/ajax/cuoironghaisao@gmail.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+          'Origin': 'https://formsubmit.co',
+          'Referer': 'https://formsubmit.co/',
+        },
+        body: JSON.stringify(payload),
+      });
+
+      const data = (await response.json().catch(() => ({}))) as { success?: string | boolean; message?: string };
+      const isSuccess = data?.success === 'true' || data?.success === true;
+      const isActivation = typeof data?.message === 'string' && data.message.includes('Activate Form');
+
+      if (response.ok || isSuccess || isActivation) {
+        return res.json({
+          ok: true,
+          message: 'Tín hiệu đã được gửi tới hòm thư!',
+          needsActivation: isActivation,
+        });
+      }
+
+      return res.status(502).json({
+        ok: false,
+        error: data?.message || 'Không thể chuyển tiếp thư tới máy chủ mail.',
+      });
+    } catch (err: unknown) {
+      const errMessage = err instanceof Error ? err.message : String(err);
+      console.error('Feedback forward error:', errMessage);
+      return res.status(500).json({ ok: false, error: 'Lỗi hệ thống khi gửi thư góp ý.' });
+    }
+  });
+
   if (process.env.NODE_ENV !== 'production') {
     const vite = await createViteServer({
       server: {
