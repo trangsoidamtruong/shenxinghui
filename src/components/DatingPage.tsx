@@ -7,6 +7,7 @@ import {
   DATING_CARD_ID_TO_SLUG,
   type DatingSubTabId,
 } from '../utils/router';
+import { getAnecdoteById } from '../data/anecdotes';
 
 const loadMemoriaPage = () => import('./MemoriaPage');
 const MemoriaPage = lazy(() =>
@@ -16,6 +17,11 @@ const MemoriaPage = lazy(() =>
 const loadByYourSidePage = () => import('./ByYourSidePage');
 const ByYourSidePage = lazy(() =>
   loadByYourSidePage().then((m) => ({ default: m.ByYourSidePage }))
+);
+
+const loadAnecdoteReaderPage = () => import('./AnecdoteReaderPage');
+const AnecdoteReaderPage = lazy(() =>
+  loadAnecdoteReaderPage().then((m) => ({ default: m.AnecdoteReaderPage }))
 );
 
 interface DatingPageProps {
@@ -99,7 +105,7 @@ const ANECDOTE_CARDS: AnecdoteCard[] = [
       'Một kỳ nghỉ hiếm hoi giữa nhịp sống hối hả của thành phố, nơi những khoảnh khắc bình yên bất ngờ mở ra góc nhìn mới về người đồng hành trầm lặng.',
     summaryEN:
       'A rare holiday amidst the bustling city rhythm, where quiet moments unexpectedly reveal a new side of your silent companion.',
-    disabled: true,
+    disabled: false,
   },
   {
     id: 'anec-2',
@@ -126,13 +132,13 @@ const ANECDOTE_CARDS: AnecdoteCard[] = [
   {
     id: 'anec-4',
     image: '/assets/aistudio/anec4_54b2635d.webp',
-    titleVI: 'Tiếng Vọng từ Tàn Tích',
+    titleVI: 'Tiếng Vọng Từ Tàn Tích',
     titleEN: 'Echoes of the Ruins',
     summaryVI:
       'Dư âm vọng về từ tàn tích cổ xưa, nơi chiếc mặt nạ bạc và lưỡi kiếm ánh sáng khắc ghi sứ mệnh vượt qua hàng vạn năm ánh sáng.',
     summaryEN:
       'Echoes resonating from ancient ruins, where the silver mask and blade of light bear witness to a mission spanning ten thousand light-years.',
-    disabled: true,
+    disabled: false,
   },
 ];
 
@@ -486,9 +492,11 @@ export const DatingPage: React.FC<DatingPageProps> = ({
       ? externalTenderMomentsOpen
       : internalTenderMomentsOpen;
 
-  const selectedCard: AnecdoteCard | null = currentCardId
-    ? ALL_DATING_CARDS.find((c) => c.id === currentCardId) ?? null
-    : null;
+  const activeAnecdote = getAnecdoteById(currentCardId);
+  const selectedCard: AnecdoteCard | null =
+    currentCardId && !activeAnecdote
+      ? ALL_DATING_CARDS.find((c) => c.id === currentCardId) ?? null
+      : null;
 
   const handleSelectSubTab = useCallback(
     (nextTab: DatingSubTab) => {
@@ -598,6 +606,36 @@ export const DatingPage: React.FC<DatingPageProps> = ({
               setInternalTenderMomentsOpen(false);
               if (onNavigate) {
                 onNavigate('dating/by-your-side');
+              }
+            }}
+          />
+        </Suspense>
+      </div>
+    );
+  }
+
+  if (activeAnecdote) {
+    return (
+      <div className="relative z-20 h-full w-full overflow-hidden bg-[var(--void)]">
+        <Suspense fallback={<div className="h-full w-full bg-[var(--void)]" />}>
+          <AnecdoteReaderPage
+            anecdote={activeAnecdote}
+            lang={lang}
+            isPhone={isPhone}
+            onToggleLang={onToggleLang}
+            onBackHome={onBackHome}
+            onBackToDating={() => {
+              setInternalCardId(null);
+              setInternalSubTab('FALLING FOR YOU');
+              if (onNavigate) {
+                onNavigate('dating');
+              }
+            }}
+            onBackToAnecdotes={() => {
+              setInternalCardId(null);
+              setInternalSubTab('ANECDOTES');
+              if (onNavigate) {
+                onNavigate('dating/anecdotes');
               }
             }}
           />
@@ -801,14 +839,11 @@ export const DatingPage: React.FC<DatingPageProps> = ({
                     />
                   </div>
 
-                  {/* Bottom Info Area: shrink-0 so text & bottom border are never clipped */}
-                  <div className="flex shrink-0 w-full items-center justify-between gap-2 border-t border-[var(--line)] bg-[var(--void)] px-3 py-2.5 sm:px-2.5 sm:py-2 md:px-3 md:py-2.5 lg:px-4 lg:py-3">
-                    <div className="truncate font-[var(--font-sans)] text-[13px] sm:text-[12px] md:text-[13px] lg:text-[15px] font-semibold text-[var(--text-1)]">
+                  {/* Bottom Info Area: uniform height across all cards so image frames and borders always align */}
+                  <div className="flex h-[48px] sm:h-[46px] md:h-[48px] lg:h-[52px] shrink-0 w-full items-center border-t border-[var(--line)] bg-[var(--void)] px-2.5 sm:px-2.5 md:px-3 lg:px-4">
+                    <div className="w-full font-[var(--font-sans)] text-[12px] min-[420px]:text-[13px] sm:text-[12px] md:text-[13px] lg:text-[15px] font-semibold leading-[1.25] text-[var(--text-1)]">
                       {cardTitle}
                     </div>
-                    <span className="site-badge shrink-0 rounded-none px-1.5 py-0.5 lg:px-2 font-[var(--font-mono)] text-[9px] lg:text-[10px] uppercase tracking-[0.12em] lg:tracking-[0.14em]">
-                      {lang === 'VI' ? 'MỞ' : 'OPEN'}
-                    </span>
                   </div>
                 </button>
               );

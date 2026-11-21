@@ -235,6 +235,8 @@ export const MemoriaTranslationPage: React.FC<MemoriaTranslationPageProps> = ({
     };
   }, [cardKey, markVisited]);
 
+  const [lastParentId, setLastParentId] = useState<string | null>(null);
+
   const translatedOrder = useMemo(() => {
     if (!data) return [];
     const fromNodes = data.nodes
@@ -254,9 +256,41 @@ export const MemoriaTranslationPage: React.FC<MemoriaTranslationPageProps> = ({
   const currentIdx = Math.max(0, translatedOrder.indexOf(currentChapterId));
   const currentChapter = data?.chapters[currentChapterId] ?? null;
 
+  const currentNode = useMemo(
+    () => data?.nodes.find((n) => n.id === currentChapterId) ?? null,
+    [data, currentChapterId]
+  );
+
+  const nextNodes = useMemo(() => {
+    if (!data || !currentNode || !Array.isArray(currentNode.next)) return [];
+    return currentNode.next
+      .map((nextId) => data.nodes.find((n) => n.id === nextId))
+      .filter((n): n is MemoriaMapNode =>
+        Boolean(n && n.translated && data.chapters[n.id])
+      );
+  }, [data, currentNode]);
+
+  const prevNode = useMemo(() => {
+    if (!data) return null;
+    const parents = data.nodes.filter(
+      (n) =>
+        n.kind !== 'start' &&
+        n.id !== 'start' &&
+        n.translated &&
+        Boolean(data.chapters[n.id]) &&
+        Array.isArray(n.next) &&
+        n.next.includes(currentChapterId)
+    );
+    if (parents.length === 0) return null;
+    if (parents.length === 1) return parents[0];
+    const fromLast = parents.find((p) => p.id === lastParentId);
+    return fromLast || parents[0];
+  }, [data, currentChapterId, lastParentId]);
+
   const goToChapter = useCallback(
     (chapId: string) => {
       if (!data || !data.chapters[chapId]) return;
+      setLastParentId(currentChapterId);
       setCurrentChapterId(chapId);
       markVisited(chapId);
       setIsPlaying(false);
@@ -265,7 +299,7 @@ export const MemoriaTranslationPage: React.FC<MemoriaTranslationPageProps> = ({
         scrollContainerRef.current.scrollTop = 0;
       }
     },
-    [data, markVisited]
+    [data, currentChapterId, markVisited]
   );
 
   useEffect(() => {
@@ -294,22 +328,18 @@ export const MemoriaTranslationPage: React.FC<MemoriaTranslationPageProps> = ({
         return;
       }
 
-      if (e.key === 'ArrowLeft' && currentIdx > 0) {
+      if (e.key === 'ArrowLeft' && prevNode) {
         e.preventDefault();
-        goToChapter(translatedOrder[currentIdx - 1]);
-      } else if (
-        e.key === 'ArrowRight' &&
-        currentIdx >= 0 &&
-        currentIdx < translatedOrder.length - 1
-      ) {
+        goToChapter(prevNode.id);
+      } else if (e.key === 'ArrowRight' && nextNodes.length === 1) {
         e.preventDefault();
-        goToChapter(translatedOrder[currentIdx + 1]);
+        goToChapter(nextNodes[0].id);
       }
     };
 
     window.addEventListener('keydown', onKeyDown, true);
     return () => window.removeEventListener('keydown', onKeyDown, true);
-  }, [mapOpen, currentIdx, translatedOrder, goToChapter, onNavigate, cardId]);
+  }, [mapOpen, prevNode, nextNodes, goToChapter, onNavigate, cardId]);
 
   const { computedNodes, svgPaths, svgDots, mapHeight } = useMemo(() => {
     if (!data) {
@@ -370,10 +400,13 @@ export const MemoriaTranslationPage: React.FC<MemoriaTranslationPageProps> = ({
     ? youtubeThumbUrl || bgImageUrl
     : primaryPosterUrl;
   const cardVideoSrc = !youtubeId && cardMeta?.src ? cardMeta.src : '';
-  const progressPct = Math.min(
-    100,
-    Math.round(((currentIdx + 1) / Math.max(1, totalChapters)) * 100)
-  );
+  const progressPct =
+    currentNode?.end || nextNodes.length === 0
+      ? 100
+      : Math.min(
+          100,
+          Math.round(((currentIdx + 1) / Math.max(1, totalChapters)) * 100)
+        );
 
   return (
     <div
@@ -712,28 +745,67 @@ export const MemoriaTranslationPage: React.FC<MemoriaTranslationPageProps> = ({
                     type="button"
                     className="btn"
                     id="md-prevBtn"
-                    disabled={currentIdx <= 0}
+                    disabled={!prevNode}
                     onClick={() => {
-                      if (currentIdx > 0) {
-                        goToChapter(translatedOrder[currentIdx - 1]);
+                      if (prevNode) {
+                        goToChapter(prevNode.id);
                       }
                     }}
                   >
                     &lt; {lang === 'VI' ? 'CHƯƠNG TRƯỚC' : 'PREV CHAPTER'}
                   </button>
-                  <button
-                    type="button"
-                    className="btn next"
-                    id="md-nextBtn"
-                    disabled={currentIdx >= translatedOrder.length - 1}
-                    onClick={() => {
-                      if (currentIdx < translatedOrder.length - 1) {
-                        goToChapter(translatedOrder[currentIdx + 1]);
-                      }
-                    }}
-                  >
-                    {lang === 'VI' ? 'CHƯƠNG SAU' : 'NEXT CHAPTER'} &gt;
-                  </button>
+
+                  {nextNodes.length === 1 && (
+                    <button
+                      type="button"
+                      className="btn next"
+                      id="md-nextBtn"
+                      onClick={() => goToChapter(nextNodes[0].id)}
+                    >
+                      {lang === 'VI' ? 'CHƯƠNG SAU' : 'NEXT CHAPTER'} &gt;
+                    </button>
+                  )}
+
+                  {nextNodes.length === 0 && (
+                    <button
+                      type="button"
+                      className="btn next"
+                      id="md-nextBtn"
+                      disabled
+                    >
+                      {lang === 'VI' ? 'CHƯƠNG SAU' : 'NEXT CHAPTER'} &gt;
+                    </button>
+                  )}
+
+                  {nextNodes.length > 1 && (
+                    <div className="branch-box">
+                      <div className="branch-label">
+                        &gt;{' '}
+                        {lang === 'VI'
+                          ? 'CHỌN NHÁNH RẼ TIẾP THEO'
+                          : 'CHOOSE NEXT BRANCH'}
+                      </div>
+                      <div className="branch-options">
+                        {nextNodes.map((bNode) => {
+                          const bTitle =
+                            lang === 'EN' && bNode.titleEn
+                              ? bNode.titleEn
+                              : bNode.title;
+                          return (
+                            <button
+                              key={bNode.id}
+                              type="button"
+                              className="branch-btn"
+                              onClick={() => goToChapter(bNode.id)}
+                            >
+                              <span>{bTitle}</span>
+                              <span aria-hidden="true">&gt;</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
             </main>
