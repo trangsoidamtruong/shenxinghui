@@ -21,11 +21,11 @@ export interface ContactRouteAppMeta {
 
 export function resolveLocalizedText(
   value: LocalizedText | undefined,
-  lang: 'VI' | 'EN'
+  lang: 'VI' | 'EN' | 'SCN'
 ): string {
   if (!value) return '';
   if (typeof value === 'string') return value;
-  return lang === 'EN' ? value.en : value.vi;
+  return lang === 'VI' ? value.vi : value.en;
 }
 
 export const CONTACT_ROUTE_APPS: ContactRouteAppMeta[] = [

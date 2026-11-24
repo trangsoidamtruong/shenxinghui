@@ -1,3 +1,4 @@
+import compression from 'compression';
 import express from 'express';
 import http from 'http';
 import path from 'path';
@@ -8,6 +9,7 @@ async function startServer() {
   const PORT = Number(process.env.PORT) || 3000;
   const server = http.createServer(app);
 
+  app.use(compression());
   app.use(express.json());
 
   app.post('/api/feedback', async (req, res) => {
@@ -86,8 +88,28 @@ async function startServer() {
     app.use(vite.middlewares);
   } else {
     const distPath = path.join(import.meta.dirname, 'dist');
-    app.use(express.static(distPath));
+    app.use(
+      express.static(distPath, {
+        etag: true,
+        setHeaders(res, filePath) {
+          const normalized = filePath.replace(/\\/g, '/');
+          if (normalized.endsWith('/index.html')) {
+            res.setHeader('Cache-Control', 'no-cache');
+          } else if (
+            normalized.includes('/assets/') &&
+            !normalized.includes('/assets/aistudio/')
+          ) {
+            // Content-hashed Vite JS/CSS bundles can be cached immutably for 1 year
+            res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+          } else {
+            // Images, media, and JSON archives cached for 1 day
+            res.setHeader('Cache-Control', 'public, max-age=86400');
+          }
+        },
+      })
+    );
     app.get('*', (_req, res) => {
+      res.setHeader('Cache-Control', 'no-cache');
       res.sendFile(path.join(distPath, 'index.html'));
     });
   }

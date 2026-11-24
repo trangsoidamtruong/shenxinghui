@@ -1,5 +1,6 @@
 import React from 'react';
 import { soundFx } from '../utils/soundFx';
+import { isSiteLang, getSiteLangSwitchTitle } from '../utils/lang';
 
 export interface BreadcrumbItem {
   label: string;
@@ -39,6 +40,12 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({
   subTabsAriaLabel = 'Sub Navigation',
 }) => {
   const lastIndex = breadcrumbs.length - 1;
+  const resolvedLangTitle = isSiteLang(langLabel)
+    ? getSiteLangSwitchTitle(langLabel)
+    : langTitle;
+  const resolvedLangAriaLabel = isSiteLang(langLabel)
+    ? getSiteLangSwitchTitle(langLabel)
+    : langAriaLabel;
 
   return (
     <>
@@ -111,8 +118,8 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({
             <button
               type="button"
               id={langButtonId}
-              title={langTitle}
-              aria-label={langAriaLabel}
+              title={resolvedLangTitle}
+              aria-label={resolvedLangAriaLabel}
               onMouseEnter={() => soundFx.playHover()}
               onClick={
                 onToggleLang

@@ -27,7 +27,7 @@ export type MenuActionId =
 
 interface GameModalsProps {
   activeModal: MenuActionId;
-  lang?: 'VI' | 'EN';
+  lang?: 'VI' | 'EN' | 'SCN';
   onClose: () => void;
   onEnterWallpaperMode: () => void;
 }

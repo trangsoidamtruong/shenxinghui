@@ -124,6 +124,5 @@ button,input{font:inherit;color:inherit}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}}
 
-/* đoạn chưa có file âm thanh (khi DEMO_TONE = false) */
 .row.soon{opacity:.4;cursor:default}
 .row.soon:hover{background:transparent;border-left-color:transparent}

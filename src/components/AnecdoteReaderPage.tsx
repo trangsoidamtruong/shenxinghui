@@ -2,11 +2,12 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { ChevronLeft, ChevronRight, List } from 'lucide-react';
 import { SiteHeader } from './SiteHeader';
 import { soundFx } from '../utils/soundFx';
-import type { AnecdoteEntry } from '../data/anecdotes';
+import { getAnecdoteById } from '../data/anecdotes';
+import type { SiteLang } from '../utils/lang';
 
 interface AnecdoteReaderPageProps {
-  anecdote: AnecdoteEntry;
-  lang: 'VI' | 'EN';
+  anecdoteId: string;
+  lang: SiteLang;
   isPhone?: boolean;
   onToggleLang?: () => void;
   onBackHome: () => void;
@@ -17,7 +18,7 @@ interface AnecdoteReaderPageProps {
 const FONT_SIZE_STEPS = [15, 16.5, 18, 19.5] as const;
 
 export const AnecdoteReaderPage: React.FC<AnecdoteReaderPageProps> = ({
-  anecdote,
+  anecdoteId,
   lang,
   isPhone = false,
   onToggleLang,
@@ -25,21 +26,41 @@ export const AnecdoteReaderPage: React.FC<AnecdoteReaderPageProps> = ({
   onBackToDating,
   onBackToAnecdotes,
 }) => {
+  const anecdote = getAnecdoteById(anecdoteId);
   const [activeIndex, setActiveIndex] = useState(0);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [fontStepIdx, setFontStepIdx] = useState(1);
   const [mobileTocOpen, setMobileTocOpen] = useState(false);
 
   const readerScrollRef = useRef<HTMLDivElement | null>(null);
-  const chapters = anecdote.chapters;
+  const chapters = anecdote?.chapters ?? [];
   const activeChapter = chapters[activeIndex] ?? chapters[0];
   const prevChapter = activeIndex > 0 ? chapters[activeIndex - 1] : null;
   const nextChapter =
     activeIndex < chapters.length - 1 ? chapters[activeIndex + 1] : null;
 
-  const anecdoteTitle = lang === 'VI' ? anecdote.titleVI : anecdote.titleEN;
-  const anecdoteAltTitle = lang === 'VI' ? anecdote.titleEN : anecdote.titleVI;
+  const anecdoteTitle = anecdote
+    ? lang === 'VI'
+      ? anecdote.titleVI
+      : anecdote.titleEN
+    : '';
   const proseFontSize = FONT_SIZE_STEPS[fontStepIdx];
+
+  const getChapterTitle = (ch: NonNullable<typeof activeChapter>) =>
+    lang !== 'VI' ? ch.titleEN || ch.title : ch.title || ch.titleEN || '';
+  const getChapterFullTitle = (ch: NonNullable<typeof activeChapter>) =>
+    lang !== 'VI'
+      ? ch.fullTitleEN || ch.fullTitle
+      : ch.fullTitle || ch.fullTitleEN || '';
+  const activeParagraphs = !activeChapter
+    ? []
+    : lang !== 'VI'
+      ? activeChapter.paragraphsEN && activeChapter.paragraphsEN.length > 0
+        ? activeChapter.paragraphsEN
+        : activeChapter.paragraphs
+      : activeChapter.paragraphs.length > 0
+        ? activeChapter.paragraphs
+        : activeChapter.paragraphsEN ?? [];
 
   // Reset to chapter 01 when switching to a different anecdote
   useEffect(() => {
@@ -49,7 +70,7 @@ export const AnecdoteReaderPage: React.FC<AnecdoteReaderPageProps> = ({
     if (readerScrollRef.current) {
       readerScrollRef.current.scrollTop = 0;
     }
-  }, [anecdote.id]);
+  }, [anecdoteId]);
 
   const handleSelectChapter = useCallback(
     (idx: number) => {
@@ -115,6 +136,10 @@ export const AnecdoteReaderPage: React.FC<AnecdoteReaderPageProps> = ({
     return () =>
       window.removeEventListener('keydown', onKeyDown, { capture: true });
   }, [activeIndex, chapters.length, handleSelectChapter, onBackToAnecdotes]);
+
+  if (!anecdote || !activeChapter) {
+    return null;
+  }
 
   const isCompactLayout = isPhone;
 
@@ -236,7 +261,7 @@ export const AnecdoteReaderPage: React.FC<AnecdoteReaderPageProps> = ({
                             {chapter.number}
                           </span>
                           <span className="truncate font-[var(--font-prose)] text-[13px] font-medium">
-                            {chapter.title}
+                            {getChapterTitle(chapter)}
                           </span>
                         </button>
                       </li>
@@ -294,9 +319,6 @@ export const AnecdoteReaderPage: React.FC<AnecdoteReaderPageProps> = ({
                   <h1 className="font-[var(--font-sans)] text-[16px] lg:text-[17px] font-semibold leading-snug text-[var(--text-1)]">
                     {anecdoteTitle}
                   </h1>
-                  <p className="mt-0.5 font-[var(--font-mono)] text-[10.5px] uppercase tracking-[0.14em] text-[var(--text-3)]">
-                    {anecdoteAltTitle}
-                  </p>
                 </div>
               </div>
 
@@ -320,7 +342,7 @@ export const AnecdoteReaderPage: React.FC<AnecdoteReaderPageProps> = ({
                           }}
                           onClick={() => handleSelectChapter(idx)}
                           aria-current={isActive ? 'true' : undefined}
-                          title={chapter.fullTitle}
+                          title={getChapterFullTitle(chapter)}
                           className={`group flex w-full cursor-pointer items-center gap-2 border px-2.5 py-1.5 text-left transition-colors duration-150 focus:outline-none focus-visible:border-[var(--lilac)] ${
                             isActive
                               ? 'border-[var(--violet)] bg-[var(--indigo-tint)]/85 text-[var(--text-1)]'
@@ -337,7 +359,7 @@ export const AnecdoteReaderPage: React.FC<AnecdoteReaderPageProps> = ({
                             {chapter.number}
                           </span>
                           <span className="min-w-0 flex-1 truncate whitespace-nowrap font-[var(--font-prose)] text-[12.5px] lg:text-[13px] leading-snug font-medium">
-                            {chapter.title}
+                            {getChapterTitle(chapter)}
                           </span>
                         </button>
                       </li>
@@ -379,7 +401,7 @@ export const AnecdoteReaderPage: React.FC<AnecdoteReaderPageProps> = ({
                     >
                       |
                     </span>
-                    <span>{activeChapter.title}</span>
+                    <span>{getChapterTitle(activeChapter)}</span>
                   </h2>
 
                   {/* Quiet font size adjuster */}
@@ -431,7 +453,7 @@ export const AnecdoteReaderPage: React.FC<AnecdoteReaderPageProps> = ({
                     lineHeight: 1.9,
                   }}
                 >
-                  {activeChapter.paragraphs.map((paragraph, pIdx) => {
+                  {activeParagraphs.map((paragraph, pIdx) => {
                     if (paragraph === '') {
                       return (
                         <div
@@ -448,6 +470,17 @@ export const AnecdoteReaderPage: React.FC<AnecdoteReaderPageProps> = ({
                       );
                     }
 
+                    if (paragraph.startsWith('(*)')) {
+                      return (
+                        <p
+                          key={`note-${pIdx}`}
+                          className="text-[0.86em] italic leading-relaxed text-[var(--text-2)]/85"
+                        >
+                          {paragraph}
+                        </p>
+                      );
+                    }
+
                     return (
                       <p key={`p-${pIdx}`} className="text-pretty">
                         {paragraph}
@@ -456,13 +489,12 @@ export const AnecdoteReaderPage: React.FC<AnecdoteReaderPageProps> = ({
                   })}
                 </div>
 
-                {/* Bottom Chapter Navigation (< Chương trước | Chương sau >) */}
                 <footer className="mt-12 border-t border-[var(--line)]/75 pt-7 pb-10">
                   <div className="flex items-center justify-between gap-3 sm:gap-4">
                     <button
                       type="button"
                       disabled={!prevChapter}
-                      title={prevChapter?.fullTitle}
+                      title={prevChapter ? getChapterFullTitle(prevChapter) : undefined}
                       onMouseEnter={() => {
                         if (prevChapter) soundFx.playHover();
                       }}
@@ -484,7 +516,7 @@ export const AnecdoteReaderPage: React.FC<AnecdoteReaderPageProps> = ({
                     <button
                       type="button"
                       disabled={!nextChapter}
-                      title={nextChapter?.fullTitle}
+                      title={nextChapter ? getChapterFullTitle(nextChapter) : undefined}
                       onMouseEnter={() => {
                         if (nextChapter) soundFx.playHover();
                       }}

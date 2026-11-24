@@ -25,8 +25,11 @@ const REDUCED_TIMELINE_REVEAL_MS = 550; // 150 + 400
 
 let hasRadarTypedOnPageLoad = false;
 
+const NOTION_NEWSFEED_URL =
+  'https://ambitious-dryer-0b2.notion.site/41fc7ba37fbb805e910fff290e42ce21?v=41fc7ba37fbb8010bfd0000cef900d2e';
+
 interface EventsPageProps {
-  lang: 'VI' | 'EN';
+  lang: 'VI' | 'EN' | 'SCN';
   isPhone: boolean;
   activeYear?: '2024' | '2025' | '2026' | null;
   activeEventId?: string | null;
@@ -1427,6 +1430,64 @@ export const EventsPage: React.FC<EventsPageProps> = ({
               )}
             </div>
 
+            {(isTimelineVisible || transitionPhase === 'idle') && (
+              <div
+                className={`sticky top-[48px] min-[761px]:top-[56px] z-40 h-[44px] border-b border-[var(--line)] bg-[rgba(7,6,15,0.88)] backdrop-blur-[10px] ${
+                  !isTimelineVisible ? 'mb-6 sm:mb-8' : ''
+                }`}
+              >
+                <nav
+                  aria-label="Year Archive Tabs"
+                  className="site-subtabs-nav"
+                >
+                  {YEAR_ARCHIVES.map((yr) => {
+                    const isCurrent = isTimelineVisible && yr.year === activeYearData?.year;
+                    return (
+                      <button
+                        key={yr.year}
+                        type="button"
+                        onMouseEnter={() => {
+                          if (!isCurrent) soundFx.playHover();
+                        }}
+                        onClick={() => handleSelectYearTab(yr.year)}
+                        className={`site-subtab-btn ${isCurrent ? 'is-active' : ''}`}
+                      >
+                        {yr.year}
+                      </button>
+                    );
+                  })}
+
+                  <button
+                    type="button"
+                    onMouseEnter={() => {
+                      if (isTimelineVisible) soundFx.playHover();
+                    }}
+                    onClick={() => handleSelectYearTab(null)}
+                    className={`site-subtab-btn ${!isTimelineVisible ? 'is-active' : ''}`}
+                  >
+                    {lang === 'VI' ? 'Tất cả' : 'All'}
+                  </button>
+
+                  <span
+                    className="my-auto h-3.5 w-[1px] shrink-0 bg-[var(--line)]"
+                    aria-hidden="true"
+                  />
+
+                  <a
+                    href={NOTION_NEWSFEED_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="LADS Newsfeed (Notion)"
+                    onMouseEnter={() => soundFx.playHover()}
+                    onClick={() => soundFx.playSelect()}
+                    className="site-subtab-btn no-underline"
+                  >
+                    Notion
+                  </a>
+                </nav>
+              </div>
+            )}
+
             {/* =================================================================
                 VIEW MODE A: THE 3 YEAR PORTAL CARDS & LOCKING COORDINATE STEP
                ================================================================= */}
@@ -1569,40 +1630,6 @@ export const EventsPage: React.FC<EventsPageProps> = ({
                  VIEW MODE B: VERTICAL ORBIT TIMELINE FOR SELECTED YEAR (2024 / 2025 / 2026)
                  ================================================================= */
               <div className="relative z-10 flex w-full flex-col">
-                {/* Timeline Sub-Tab Bar (sticky below .site-header, 44px height, 1px var(--line) bottom border) */}
-                <div className="sticky top-[48px] min-[761px]:top-[56px] z-40 h-[44px] border-b border-[var(--line)] bg-[rgba(7,6,15,0.88)] backdrop-blur-[10px]">
-                  <nav
-                    aria-label="Year Archive Tabs"
-                    className="site-subtabs-nav"
-                  >
-                    {YEAR_ARCHIVES.map((yr) => {
-                      const isCurrent = yr.year === activeYearData.year;
-                      return (
-                        <button
-                          key={yr.year}
-                          type="button"
-                          onMouseEnter={() => {
-                            if (!isCurrent) soundFx.playHover();
-                          }}
-                          onClick={() => handleSelectYearTab(yr.year)}
-                          className={`site-subtab-btn ${isCurrent ? 'is-active' : ''}`}
-                        >
-                          {yr.year}
-                        </button>
-                      );
-                    })}
-
-                    <button
-                      type="button"
-                      onMouseEnter={() => soundFx.playHover()}
-                      onClick={() => handleSelectYearTab(null)}
-                      className="site-subtab-btn"
-                    >
-                      {lang === 'VI' ? 'Tất cả các năm' : 'All years'}
-                    </button>
-                  </nav>
-                </div>
-
                 {/* VERTICAL ORBIT TIMELINE TRACK */}
                 <div
                   ref={orbitTrackRef}

@@ -1,8 +1,3 @@
-/* Kể bên người — trang nghe audio kèm script.
-   Dữ liệu các đoạn nằm trong tracks.json (xem README.md). */
-
-/* true: đoạn chưa có file âm thanh (src: null) sẽ phát một tiếng nền thử để kiểm tra giao diện.
-   Đặt false khi chạy thật: đoạn chưa có file sẽ mờ đi và không bấm được. */
 var DEMO_TONE=true;
 
 fetch('tracks.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
@@ -20,10 +15,8 @@ var UI={
 };
 function lang(){return (document.documentElement.lang||'vi').slice(0,2)}
 function U(k){var d=UI[lang()]||UI.vi;return d[k]!==undefined?d[k]:UI.vi[k]}
-/* nội dung đoạn có thể là chuỗi/mảng, hoặc {vi:..., en:...} */
 function T(v){if(v==null)return '';if(typeof v==='string'||Array.isArray(v))return v;var l=lang();return v[l]||v.vi||v[Object.keys(v)[0]]||''}
 
-/* ===== danh sách ===== */
 var played={};try{played=JSON.parse(localStorage.getItem('bys-played')||'{}')}catch(e){}
 function fmt(s){s=Math.max(0,Math.floor(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
 var rowsEl=$('#rows'),rowEls=[],bgImg=$('#bgimg'),defaultBg=bgImg?bgImg.src:'';
@@ -74,7 +67,6 @@ rowsEl.addEventListener('keydown',function(e){
 });
 $('#q').addEventListener('input',function(){buildRows(this.value)});
 
-/* ===== đa ngôn ngữ: đọc <html lang>; khi đổi ngôn ngữ, gọi document.dispatchEvent(new Event('langchange')) ===== */
 function nextPlayable(i,d){var n=TR.length,k=0;i=((i%n)+n)%n;while(k++<n&&!DEMO_TONE&&!TR[i].src)i=(i+d+n)%n;return k>n?-1:i}
 function applyUI(){
   [].forEach.call(document.querySelectorAll('[data-ui]'),function(e){e.textContent=U(e.dataset.ui)});
@@ -86,7 +78,6 @@ document.addEventListener('langchange',function(){applyUI();buildRows($('#q').va
 applyUI();
 buildRows();
 
-/* ===== âm thanh ===== */
 var AC,master,an,FD,TD,au=$('#au'),fileEl=false,synth=null,vol=1.0;
 function ctx(){if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=0;an=AC.createAnalyser();an.fftSize=256;an.smoothingTimeConstant=.7;
   FD=new Uint8Array(an.frequencyBinCount);TD=new Uint8Array(an.fftSize);master.connect(an);an.connect(AC.destination)}if(AC.state==='suspended')AC.resume();return AC}
@@ -104,7 +95,6 @@ function synthStart(i){
 function synthStop(){if(synth){synth.forEach(function(n){try{n.stop()}catch(e){}});synth=null}}
 function fade(v,s){if(!AC)return;var t=AC.currentTime;master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);master.gain.linearRampToValueAtTime(v,t+s)}
 
-/* ===== trạng thái phát ===== */
 var cur=-1,playing=false,sT=0,last=0,auto=true;
 function curTime(){return fileEl?au.currentTime:sT}
 function curDur(){return fileEl&&isFinite(au.duration)&&au.duration>0?au.duration:(TR[cur].dur>0?TR[cur].dur:40)}
@@ -156,7 +146,6 @@ function stopAll(){synthStop();if(fileEl){au.pause()}playing=false;fade(0,.2);if
 function back(){stopAll();var lc=cur;cur=-1;if(bgImg&&defaultBg&&bgImg.src!==defaultBg)bgImg.src=defaultBg;if(defaultBg)document.documentElement.style.setProperty('--img','url("'+defaultBg+'")');applyBgFocus(-1);stageEl.classList.remove('play');buildRows($('#q').value,lc)}
 function markPlayed(){if(cur>=0&&!played[cur]){played[cur]=1;try{localStorage.setItem('bys-played',JSON.stringify(played))}catch(e){}}}
 
-/* file thật: đặt đường dẫn vào src của từng đoạn trong TR */
 function attachFile(){
   if(au){
     au.muted=false;
@@ -168,7 +157,6 @@ au.addEventListener('error',function(){console.warn('Không tải được file 
 
 function onEnd(){markPlayed();if(auto)select(cur+1);else{setPlaying(false)}}
 
-/* ===== vòng lặp ===== */
 var amp=0,rafId=0,isRafRunning=false,lastFormattedSec=-1,lastPercent=-1;
 
 function ensureRaf(){
@@ -197,7 +185,6 @@ function frame(now){
         }
       }
       if(curTime()>8)markPlayed();
-      // biên độ
       if(AC&&playing&&!fileEl){an.getByteFrequencyData(FD);an.getByteTimeDomainData(TD);var sum=0,v;for(v=0;v<TD.length;v++){var x=(TD[v]-128)/128;sum+=x*x}amp=Math.min(1,Math.sqrt(sum/TD.length)*5);
         }else if(fileEl&&playing){amp=0.25+0.1*Math.sin(now/500)}else{amp*=.88}
       pulseEl.style.opacity=reduce?0:(.18+amp*.6)*(playing?1:0)
@@ -212,7 +199,6 @@ function frame(now){
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 requestAnimationFrame(frame);
 
-/* ===== script nằm bên trái, không khung ===== */
 var sbody=$('#sbody');
 function buildScript(){
   sbody.innerHTML='';
@@ -231,7 +217,6 @@ function showScript(o){$('#stage').classList.toggle('noscript',!o);$('#bscript')
 $('#bscript').addEventListener('click',function(){showScript($('#stage').classList.contains('noscript'))});
 addEventListener('resize',setBarH);showScript(true);setBarH();
 
-/* ===== điều khiển ===== */
 $('#bplay').innerHTML=IC.play;
 $('#bplay').addEventListener('click',function(){if(cur<0)return;if(!playing&&!fileEl&&sT>=curDur())sT=0;setPlaying(!playing)});
 $('#bprev').addEventListener('click',function(){if(curTime()>4){seekTo(0)}else select(cur-1)});

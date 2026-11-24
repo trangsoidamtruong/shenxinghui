@@ -7,7 +7,7 @@ import {
   DATING_CARD_ID_TO_SLUG,
   type DatingSubTabId,
 } from '../utils/router';
-import { getAnecdoteById } from '../data/anecdotes';
+const READABLE_ANECDOTE_IDS = new Set(['anec-1', 'anec-2', 'anec-4']);
 
 const loadMemoriaPage = () => import('./MemoriaPage');
 const MemoriaPage = lazy(() =>
@@ -25,7 +25,7 @@ const AnecdoteReaderPage = lazy(() =>
 );
 
 interface DatingPageProps {
-  lang: 'VI' | 'EN';
+  lang: 'VI' | 'EN' | 'SCN';
   isPhone?: boolean;
   activeSubTab?: DatingSubTabId;
   activeCardId?: string | null;
@@ -116,7 +116,7 @@ const ANECDOTE_CARDS: AnecdoteCard[] = [
       'Những cuộc lướt qua tưởng chừng tình cờ dưới hàng cây rợp bóng, nhưng lại là sự dõi theo âm thầm qua biết bao mùa nắng gió.',
     summaryEN:
       'Seemingly chance encounters beneath the shaded avenues that were, in truth, a silent vigil across countless seasons.',
-    disabled: true,
+    disabled: false,
   },
   {
     id: 'anec-3',
@@ -492,9 +492,12 @@ export const DatingPage: React.FC<DatingPageProps> = ({
       ? externalTenderMomentsOpen
       : internalTenderMomentsOpen;
 
-  const activeAnecdote = getAnecdoteById(currentCardId);
+  const activeAnecdoteId =
+    currentCardId && READABLE_ANECDOTE_IDS.has(currentCardId)
+      ? currentCardId
+      : null;
   const selectedCard: AnecdoteCard | null =
-    currentCardId && !activeAnecdote
+    currentCardId && !activeAnecdoteId
       ? ALL_DATING_CARDS.find((c) => c.id === currentCardId) ?? null
       : null;
 
@@ -614,12 +617,12 @@ export const DatingPage: React.FC<DatingPageProps> = ({
     );
   }
 
-  if (activeAnecdote) {
+  if (activeAnecdoteId) {
     return (
       <div className="relative z-20 h-full w-full overflow-hidden bg-[var(--void)]">
         <Suspense fallback={<div className="h-full w-full bg-[var(--void)]" />}>
           <AnecdoteReaderPage
-            anecdote={activeAnecdote}
+            anecdoteId={activeAnecdoteId}
             lang={lang}
             isPhone={isPhone}
             onToggleLang={onToggleLang}
@@ -759,6 +762,13 @@ export const DatingPage: React.FC<DatingPageProps> = ({
                   onMouseEnter={() => {
                     if (isCardDisabled) return;
                     soundFx.playHover();
+                    if (READABLE_ANECDOTE_IDS.has(card.id)) {
+                      loadAnecdoteReaderPage();
+                    } else if (card.id === 'ffy-2') {
+                      loadMemoriaPage();
+                    } else if (card.id === 'bys-2') {
+                      loadByYourSidePage();
+                    }
                   }}
                   onClick={() => {
                     if (isCardDisabled) return;
@@ -826,12 +836,6 @@ export const DatingPage: React.FC<DatingPageProps> = ({
                       aria-hidden="true"
                     />
 
-                    {/* Bottom 55% dark gradient to #07060f */}
-                    <div
-                      className="anecdote-card-gradient pointer-events-none absolute inset-0"
-                      aria-hidden="true"
-                    />
-
                     {/* Scanlines (hidden unless card has .is-locked) */}
                     <div
                       className="anecdote-card-scanlines pointer-events-none absolute inset-0"
@@ -882,7 +886,7 @@ export const DatingPage: React.FC<DatingPageProps> = ({
               <X className="h-4 w-4" />
             </button>
 
-            <div className="site-media-frame mx-auto w-36 sm:w-44 shrink-0 overflow-hidden rounded-none border border-[var(--line)]">
+            <div className="relative mx-auto w-36 sm:w-44 shrink-0 overflow-hidden rounded-none border border-[var(--line)] bg-[var(--void)]">
               <img
                 src={selectedCard.image}
                 alt={lang === 'VI' ? selectedCard.titleVI : selectedCard.titleEN}

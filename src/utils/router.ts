@@ -6,6 +6,7 @@ import {
 } from '../data/contactRouteMeta';
 import { FANFIC_LIST } from '../data/fanficData';
 import { MEMORIA_CARDS } from '../memoria/data/cards';
+import { WORLD_UNDERNEATH_ENTRIES } from '../data/worldUnderneathData';
 
 export type DatingSubTabId =
   | 'BY YOUR SIDE'
@@ -17,6 +18,7 @@ export type DatingSubTabId =
 
 export type MainPageId =
   | 'home'
+  | 'story'
   | 'dating'
   | 'events'
   | 'gallery'
@@ -35,13 +37,16 @@ export interface RouteConfigEntry {
   page: MainPageId;
   /** Optional modal to display when page === 'home' */
   modal?: Exclude<MenuActionId, null>;
+  /** Sub-section inside StoryPage ('world-underneath') */
+  storySection?: 'world-underneath';
+  /** Selected World Underneath entry ID ('wu1'..'wu25') */
+  wuItemId?: string;
   /** Sub-tab in DatingPage */
   datingSubTab?: DatingSubTabId;
   /** Specific card ID in DatingPage ('anec-1', 'bys-1', etc.) */
   datingCardId?: string;
   /** Whether Memoria sub-page inside DatingPage is open */
   memoriaOpen?: boolean;
-  /** Whether Kể bên người (By your side / Tender Moments) sub-page inside DatingPage is open */
   tenderMomentsOpen?: boolean;
   /** Specific Memoria card ID (1..6) */
   memoriaCardId?: number;
@@ -117,14 +122,24 @@ export const SLUG_MAP: Record<string, RouteConfigEntry> = {
   },
   story: {
     slug: 'story',
-    domId: 'page-modal-story',
-    page: 'home',
-    modal: 'story',
+    domId: 'page-story',
+    page: 'story',
     parentSlug: 'home',
     hasTransition: true,
     transitionDurationMs: 360,
     titleVI: `Cốt truyện | ${SITE_TITLE_VI}`,
     titleEN: `Storyline | ${SITE_TITLE_EN}`,
+  },
+  'story/world-underneath': {
+    slug: 'story/world-underneath',
+    domId: 'page-story-world-underneath',
+    page: 'story',
+    storySection: 'world-underneath',
+    parentSlug: 'story',
+    hasTransition: true,
+    transitionDurationMs: 320,
+    titleVI: `World Underneath · Cốt truyện | ${SITE_TITLE_VI}`,
+    titleEN: `World Underneath · Storyline | ${SITE_TITLE_EN}`,
   },
   contact: {
     slug: 'contact',
@@ -361,11 +376,11 @@ export const SLUG_MAP: Record<string, RouteConfigEntry> = {
     page: 'dating',
     datingSubTab: 'ANECDOTES',
     datingCardId: 'anec-2',
-    parentSlug: 'dating',
+    parentSlug: 'dating/anecdotes',
     hasTransition: false,
     transitionDurationMs: 0,
     titleVI: `Thoáng Qua · Giai thoại | ${SITE_TITLE_VI}`,
-    titleEN: `A Fleeting Glimpse · Anecdotes | ${SITE_TITLE_EN}`,
+    titleEN: `Passing By · Anecdotes | ${SITE_TITLE_EN}`,
   },
   'dating/anecdotes/anec3': {
     slug: 'dating/anecdotes/anec3',
@@ -793,7 +808,39 @@ export const SLUG_ALIASES: Record<string, string> = {
   'memoria/mem4': 'dating/falling-for-you/memoria/mem4',
   'memoria/mem5': 'dating/falling-for-you/memoria/mem5',
   'memoria/mem6': 'dating/falling-for-you/memoria/mem6',
+  // Storyline / World Underneath aliases
+  'world-underneath': 'story/world-underneath',
+  'story/wu': 'story/world-underneath',
 };
+
+WORLD_UNDERNEATH_ENTRIES.forEach((entry) => {
+  const entrySlug = `story/world-underneath/${entry.id}`;
+  SLUG_MAP[entrySlug] = {
+    slug: entrySlug,
+    domId: `view-story-wu-${entry.id}`,
+    page: 'story',
+    storySection: 'world-underneath',
+    wuItemId: entry.id,
+    parentSlug: 'story/world-underneath',
+    hasTransition: false,
+    transitionDurationMs: 0,
+    titleVI: `${entry.titleVI} · World Underneath | ${SITE_TITLE_VI}`,
+    titleEN: `${entry.titleEN} · World Underneath | ${SITE_TITLE_EN}`,
+  };
+  SLUG_ALIASES[`story/wu/${entry.id}`] = entrySlug;
+  if (!SLUG_ALIASES[`story/world-underneath/${entry.order}`]) {
+    SLUG_ALIASES[`story/world-underneath/${entry.order}`] = entrySlug;
+  }
+  if (!SLUG_ALIASES[`story/world-underneath/${entry.code}`]) {
+    SLUG_ALIASES[`story/world-underneath/${entry.code}`] = entrySlug;
+  }
+  if (entry.id.startsWith('wu')) {
+    const shortSuffix = entry.id.slice(2);
+    if (shortSuffix && !SLUG_ALIASES[`story/world-underneath/${shortSuffix}`]) {
+      SLUG_ALIASES[`story/world-underneath/${shortSuffix}`] = entrySlug;
+    }
+  }
+});
 
 CONTACT_ROUTE_APPS.forEach((app) => {
   const appSlug = `contact/${app.id}`;
@@ -989,7 +1036,6 @@ export function cleanRawHash(rawInput: string): string {
 const TEMPORARILY_DISABLED_SLUGS = new Set([
   'profile',
   'combat',
-  'story',
   'interact',
 ]);
 
@@ -997,7 +1043,6 @@ const TEMPORARILY_DISABLED_DATING_CARDS = new Set([
   'dating/by-your-side/bys1',
   'dating/falling-for-you/ffy1',
   'dating/falling-for-you/ffy3',
-  'dating/anecdotes/anec2',
   'dating/anecdotes/anec3',
   'dating/journal/jn1',
   'dating/journal/jn2',
@@ -1135,10 +1180,11 @@ export function buildUrlForSlug(slug: string): string {
  */
 export function syncDocumentTitle(
   entry: RouteConfigEntry,
-  lang: 'VI' | 'EN'
+  lang: 'VI' | 'EN' | 'SCN'
 ): void {
   if (typeof document === 'undefined') return;
   document.title = lang === 'VI' ? entry.titleVI : entry.titleEN;
-  document.documentElement.lang = lang === 'VI' ? 'vi' : 'en';
+  document.documentElement.lang =
+    lang === 'VI' ? 'vi' : lang === 'SCN' ? 'zh-CN' : 'en';
   document.dispatchEvent(new Event('langchange'));
 }

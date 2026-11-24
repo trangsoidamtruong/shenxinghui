@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import { SiteHeader } from './SiteHeader';
 import { MEMORIA_CARDS } from '../memoria/data/cards';
+import { optimizeCloudinaryImage } from '../utils/media';
+import '../styles/memoriaDich.css';
 
 export const MEDIA_BASE = 'https://res.cloudinary.com/trangsoidamtruong/image/upload';
 
@@ -40,7 +42,7 @@ export interface MemoriaTranslationData {
 }
 
 interface MemoriaTranslationPageProps {
-  lang: 'VI' | 'EN';
+  lang: 'VI' | 'EN' | 'SCN';
   cardId: number;
   onNavigate: (slug: string) => void;
   onToggleLang?: () => void;
@@ -53,11 +55,14 @@ function pad2(n: number): string {
 
 export function resolveMediaUrl(path?: string, fallback = ''): string {
   const clean = (path || '').trim();
-  if (!clean) return fallback;
+  if (!clean) return optimizeCloudinaryImage(fallback, 1280);
   if (/^https?:\/\//i.test(clean) || clean.startsWith('/')) {
-    return clean;
+    return optimizeCloudinaryImage(clean, 1280);
   }
-  return `${MEDIA_BASE.replace(/\/+$/, '')}/${clean.replace(/^\/+/, '')}`;
+  return optimizeCloudinaryImage(
+    `${MEDIA_BASE.replace(/\/+$/, '')}/${clean.replace(/^\/+/, '')}`,
+    1280
+  );
 }
 
 function extractYoutubeId(input?: string): string | null {
@@ -355,7 +360,7 @@ export const MemoriaTranslationPage: React.FC<MemoriaTranslationPageProps> = ({
 
   const cardDisplayTitle = useMemo(() => {
     if (!data) return `MEM_${pad2(cardId)}`;
-    return lang === 'EN' && data.titleEn ? data.titleEn : data.title;
+    return lang !== 'VI' && data.titleEn ? data.titleEn : data.title;
   }, [data, lang, cardId]);
 
   const breadcrumbs = useMemo(
@@ -607,7 +612,7 @@ export const MemoriaTranslationPage: React.FC<MemoriaTranslationPageProps> = ({
               <div className="text-col">
                 <div className="text-head">
                   <div className="chap" id="md-chapTitle">
-                    {lang === 'EN' && currentChapter?.titleEn
+                    {lang !== 'VI' && currentChapter?.titleEn
                       ? currentChapter.titleEn
                       : currentChapter?.title || currentChapterId.toUpperCase()}
                   </div>
@@ -642,7 +647,7 @@ export const MemoriaTranslationPage: React.FC<MemoriaTranslationPageProps> = ({
                       upperWho === 'ME';
 
                     let speakerLabel = rawWho.toUpperCase();
-                    if (lang === 'EN') {
+                    if (lang !== 'VI') {
                       if (upperWho === 'TÔI' || upperWho === 'TA') speakerLabel = 'ME';
                       else if (upperWho === 'THẨM TINH HỒI') speakerLabel = 'XAVIER';
                       else if (upperWho === 'BẠN') speakerLabel = 'YOU';
@@ -788,7 +793,7 @@ export const MemoriaTranslationPage: React.FC<MemoriaTranslationPageProps> = ({
                       <div className="branch-options">
                         {nextNodes.map((bNode) => {
                           const bTitle =
-                            lang === 'EN' && bNode.titleEn
+                            lang !== 'VI' && bNode.titleEn
                               ? bNode.titleEn
                               : bNode.title;
                           return (
@@ -902,7 +907,7 @@ export const MemoriaTranslationPage: React.FC<MemoriaTranslationPageProps> = ({
                     if (!isLocked) goToChapter(n.id);
                   }}
                 >
-                  <span>{lang === 'EN' && n.titleEn ? n.titleEn : n.title}</span>
+                  <span>{lang !== 'VI' && n.titleEn ? n.titleEn : n.title}</span>
                 </button>
               );
             })}

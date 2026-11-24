@@ -8,9 +8,10 @@ import {
   type ContactIconType,
 } from '../data/contactData';
 import { soundFx } from '../utils/soundFx';
+import '../styles/contactPage.css';
 
 interface ContactPageProps {
-  lang: 'VI' | 'EN';
+  lang: 'VI' | 'EN' | 'SCN';
   isPhone?: boolean;
   activeAppId?: ContactAppId | null;
   activeItemId?: string | null;
@@ -146,7 +147,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
   onToggleLang,
   onBackHome,
 }) => {
-  const T = UI_STRINGS[lang];
+  const T = UI_STRINGS[lang === 'VI' ? 'VI' : 'EN'];
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
 
   const reducedMotion = useMemo(() => {

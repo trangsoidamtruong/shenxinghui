@@ -5,15 +5,16 @@
 
 import React, { useEffect, useRef } from 'react';
 import { SiteHeader } from './SiteHeader';
+import type { SiteLang } from '../utils/lang';
 
 interface GalleryPageProps {
-  lang: 'VI' | 'EN';
+  lang: SiteLang;
   isPhone?: boolean;
   activeItem?: string | null;
   skipBoot?: boolean;
   onNavigate?: (slug: string) => void;
   onToggleLang?: () => void;
-  onSetLang?: (nextLang: 'VI' | 'EN') => void;
+  onSetLang?: (nextLang: SiteLang) => void;
   onBackHome: () => void;
 }
 
@@ -882,18 +883,12 @@ function mountExhibitionTerminal(
     const D = S[l];
     $('#c0').textContent = D.c[0];
     $('#c1').textContent = D.c[1];
-    $('#bl').textContent = l.toUpperCase();
     if (ready) typeInto(descEl, sel === null ? D.idle : I[sel].d[l]);
     cap();
     if (!fromExternal && changed && options.onLangChange) {
       options.onLangChange(l);
     }
   }
-
-  function onLangBtnClick() {
-    setLang(lang === 'vi' ? 'en' : 'vi', false);
-  }
-  $('#bl').addEventListener('click', onLangBtnClick);
 
   function onCrumbHomeClick() {
     if (options.onBackHome) options.onBackHome();
@@ -1027,7 +1022,6 @@ function mountExhibitionTerminal(
     activeIntervals.clear();
     window.removeEventListener('keydown', onWindowKeyDown);
     document.removeEventListener('visibilitychange', onVisibilityChange);
-    $('#bl')?.removeEventListener('click', onLangBtnClick);
     $('#c0')?.removeEventListener('click', onCrumbHomeClick);
     $('#c0')?.removeEventListener('keydown', onCrumbHomeKeyDown);
     if (intersectionObs) {
@@ -1084,14 +1078,14 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({
     const container = rootRef.current;
     if (!container) return;
 
-    const initialTermLang: TermLang = callbacksRef.current.lang === 'EN' ? 'en' : 'vi';
+    const initialTermLang: TermLang = callbacksRef.current.lang !== 'VI' ? 'en' : 'vi';
 
     const instance = mountExhibitionTerminal(container, {
       initialLang: initialTermLang,
       initialItem: callbacksRef.current.activeItem,
       skipBoot: callbacksRef.current.skipBoot,
       onLangChange: (nextTermLang: TermLang) => {
-        const targetAppLang = nextTermLang === 'en' ? 'EN' : 'VI';
+        const targetAppLang: SiteLang = nextTermLang === 'en' ? 'EN' : 'VI';
         if (callbacksRef.current.onSetLang) {
           callbacksRef.current.onSetLang(targetAppLang);
         } else if (
@@ -1122,7 +1116,7 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({
   useEffect(() => {
     const instance = terminalRef.current;
     if (!instance) return;
-    instance.setLang(lang === 'EN' ? 'en' : 'vi', true);
+    instance.setLang(lang !== 'VI' ? 'en' : 'vi', true);
   }, [lang]);
 
   useEffect(() => {
@@ -1149,6 +1143,7 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({
         ]}
         langButtonId="bl"
         langLabel={lang}
+        onToggleLang={onToggleLang}
       />
 
       <main className="wrap">

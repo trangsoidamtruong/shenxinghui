@@ -908,7 +908,6 @@
   }
 }
 
-/* đoạn chưa có file âm thanh (khi DEMO_TONE = false) */
 .bys-root .row.soon {
   opacity: .4;
   cursor: default;

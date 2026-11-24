@@ -1,0 +1,922 @@
+/* ==========================================================================
+   MEMORIA TRANSLATION PAGE (.memoria-dich-page)
+   Scoped strictly under .memoria-dich-page so no other pages are affected
+   ========================================================================== */
+.memoria-dich-page {
+  color-scheme: dark;
+  --accent: #9d7bff;
+  --accent-light: color-mix(in srgb, var(--accent) 68%, #ffffff);
+  --accent-glow: color-mix(in srgb, var(--accent) 28%, transparent);
+  --bg: var(--void, #07060f);
+  --panel: var(--deep, #0e0b1c);
+  --line: #2a2358;
+  --line-2: #3b2f7a;
+  --text: var(--text-1, #e6e2f5);
+  --muted: var(--text-2, #a79fc7);
+  --dim: var(--text-3, #786f99);
+  --mono: var(--font-mono, "Chakra Petch", monospace);
+  --sans: var(--font-sans, "Space Grotesk", system-ui, sans-serif);
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.memoria-dich-page *,
+.memoria-dich-page *::before,
+.memoria-dich-page *::after {
+  box-sizing: border-box;
+}
+
+.memoria-dich-page .md-bg-stage {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.memoria-dich-page .md-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  opacity: 0.58;
+  filter: saturate(0.92) contrast(1.06) brightness(0.76) hue-rotate(-4deg);
+  transform: scale(1.02);
+}
+
+.memoria-dich-page .md-bg-tint {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 82% 12%, var(--accent-glow), transparent 58%),
+    radial-gradient(ellipse at 50% 42%, rgba(22, 15, 48, 0.24) 0%, rgba(10, 8, 24, 0.62) 76%, rgba(7, 6, 15, 0.86) 100%),
+    linear-gradient(180deg, rgba(7, 6, 15, 0.52) 0%, rgba(16, 11, 36, 0.28) 48%, rgba(7, 6, 15, 0.72) 100%);
+}
+
+.memoria-dich-page .md-bg-scan {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(169, 100, 247, 0.04) 0,
+    rgba(169, 100, 247, 0.04) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+.memoria-dich-page .progress {
+  position: relative;
+  z-index: 3;
+  height: 3px;
+  background: #15112f;
+  flex-shrink: 0;
+}
+
+.memoria-dich-page .progress i {
+  display: block;
+  height: 3px;
+  width: 0;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+  transition: width 0.25s ease;
+}
+
+.memoria-dich-page .md-scroll {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-2) transparent;
+}
+
+.memoria-dich-page .head {
+  position: relative;
+  z-index: 2;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 24px 40px 0;
+}
+
+.memoria-dich-page .head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.memoria-dich-page h1 {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: clamp(28px, 3.6vw, 38px);
+  line-height: 1.1;
+  font-weight: 700;
+  color: #f6f3ff;
+  text-shadow: 0 0 24px rgba(157, 123, 255, 0.28);
+}
+
+.memoria-dich-page .tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.memoria-dich-page .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  background: rgba(10, 8, 23, 0.78);
+  color: #d9d4f2;
+  border: 1px solid var(--line-2);
+  min-height: 42px;
+  padding: 0 16px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s, color 0.2s;
+}
+
+.memoria-dich-page .btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.memoria-dich-page .btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.35;
+}
+
+.memoria-dich-page .btn:focus-visible {
+  outline: 2px solid var(--accent-light);
+  outline-offset: 2px;
+}
+
+.memoria-dich-page .btn.on {
+  background: rgba(157, 123, 255, 0.22);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.memoria-dich-page .group {
+  display: flex;
+  border: 1px solid var(--line-2);
+  background: rgba(10, 8, 23, 0.78);
+}
+
+.memoria-dich-page .group .btn {
+  border: 0;
+  border-right: 1px solid var(--line-2);
+  padding: 0;
+  min-width: 46px;
+  background: transparent;
+}
+
+.memoria-dich-page .group .btn:last-child {
+  border-right: 0;
+}
+
+.memoria-dich-page .btn svg {
+  flex-shrink: 0;
+  display: block;
+  margin: 0;
+}
+
+.memoria-dich-page .main {
+  position: relative;
+  z-index: 2;
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 40px;
+  padding: 24px 40px 56px;
+  min-height: 680px;
+}
+
+.memoria-dich-page .video-col {
+  flex: 0 0 300px;
+  max-width: 100%;
+  position: sticky;
+  top: 20px;
+  align-self: flex-start;
+}
+
+.memoria-dich-page .video-col .halo {
+  position: absolute;
+  left: -30px;
+  right: -30px;
+  top: 20px;
+  bottom: -10px;
+  pointer-events: none;
+  background: radial-gradient(ellipse, var(--accent-glow), rgba(0, 0, 0, 0) 70%);
+}
+
+.memoria-dich-page .frame {
+  position: relative;
+  width: 300px;
+  max-width: 100%;
+  aspect-ratio: 9 / 16;
+  border: 1px solid var(--accent);
+  background: var(--panel);
+  box-shadow: 0 0 24px var(--accent-glow);
+  overflow: hidden;
+}
+
+.memoria-dich-page .poster {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(170deg, #17235e 0%, #3d2a85 48%, #b87fb0 100%);
+}
+
+.memoria-dich-page .poster img,
+.memoria-dich-page .poster video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+  opacity: 0.85;
+  filter: contrast(1.04) brightness(0.88);
+}
+
+.memoria-dich-page .frame.image-only .poster img,
+.memoria-dich-page .frame.image-only .poster video {
+  opacity: 1;
+  filter: none;
+}
+
+.memoria-dich-page .poster::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 8, 23, 0.35) 0%,
+    rgba(26, 18, 51, 0.18) 50%,
+    rgba(7, 6, 15, 0.78) 100%
+  );
+  pointer-events: none;
+}
+
+.memoria-dich-page .frame.image-only .poster::after {
+  background: linear-gradient(
+    180deg,
+    rgba(10, 8, 23, 0.08) 0%,
+    transparent 50%,
+    rgba(7, 6, 15, 0.28) 100%
+  );
+}
+
+.memoria-dich-page .moon {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 12%;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.memoria-dich-page .play-wrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 20%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  z-index: 2;
+}
+
+.memoria-dich-page .play {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: rgba(8, 6, 20, 0.65);
+  border: 1px solid #d9ccff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 18px rgba(157, 123, 255, 0.5);
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s, background-color 0.2s;
+}
+
+.memoria-dich-page .play:hover {
+  transform: scale(1.06);
+  border-color: #fff;
+  background: rgba(157, 123, 255, 0.32);
+}
+
+.memoria-dich-page .play-hint {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: #e4dcff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+}
+
+.memoria-dich-page .player {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: #05040d;
+  padding: 24px;
+  text-align: center;
+  z-index: 3;
+}
+
+.memoria-dich-page .player.has-iframe {
+  padding: 0;
+}
+
+.memoria-dich-page .player iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.memoria-dich-page .player .stop-floating {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  background: rgba(8, 6, 20, 0.88);
+  min-height: 34px;
+  padding: 0 12px;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.memoria-dich-page .frame.playing .player {
+  display: flex;
+}
+
+.memoria-dich-page .frame.playing .poster,
+.memoria-dich-page .frame.playing .moon,
+.memoria-dich-page .frame.playing .play-wrap {
+  display: none;
+}
+
+.memoria-dich-page .player .a {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--accent-light);
+  line-height: 1.9;
+}
+
+.memoria-dich-page .player .b {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--dim);
+  line-height: 1.7;
+}
+
+.memoria-dich-page .scan {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.18) 0,
+    rgba(0, 0, 0, 0.18) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+.memoria-dich-page .hud {
+  position: absolute;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.memoria-dich-page .hud.tl {
+  top: 10px;
+  left: 12px;
+  color: #ffd9e6;
+}
+
+.memoria-dich-page .hud.tl i {
+  color: #ff5c8a;
+  font-style: normal;
+}
+
+.memoria-dich-page .hud.tr {
+  top: 10px;
+  right: 12px;
+  color: #e4dcff;
+}
+
+.memoria-dich-page .hud.bt {
+  bottom: 10px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  justify-content: space-between;
+  color: #c9c0f2;
+}
+
+.memoria-dich-page .corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  border: 0 solid #d9ccff;
+  z-index: 4;
+}
+
+.memoria-dich-page .corner.a {
+  top: 0;
+  left: 0;
+  border-top-width: 2px;
+  border-left-width: 2px;
+}
+
+.memoria-dich-page .corner.b {
+  top: 0;
+  right: 0;
+  border-top-width: 2px;
+  border-right-width: 2px;
+}
+
+.memoria-dich-page .corner.c {
+  bottom: 0;
+  left: 0;
+  border-bottom-width: 2px;
+  border-left-width: 2px;
+}
+
+.memoria-dich-page .corner.d {
+  bottom: 0;
+  right: 0;
+  border-bottom-width: 2px;
+  border-right-width: 2px;
+}
+
+.memoria-dich-page .cap {
+  position: relative;
+  margin-top: 10px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+.memoria-dich-page .text-col {
+  position: relative;
+  flex: 999 1 420px;
+  min-width: 0;
+  max-width: 760px;
+  background: none;
+  border: 0;
+  padding: 6px 0 24px;
+  box-shadow: none;
+}
+
+.memoria-dich-page .text-head {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid rgba(157, 123, 255, 0.35);
+  padding-bottom: 14px;
+  margin-bottom: 22px;
+}
+
+.memoria-dich-page .chap {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: var(--accent-light);
+  text-shadow: 0 2px 8px rgba(4, 3, 12, 0.95);
+}
+
+.memoria-dich-page .lines {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.memoria-dich-page .line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 16px;
+}
+
+.memoria-dich-page .who {
+  flex: 0 0 116px;
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+  text-shadow: 0 2px 8px rgba(4, 3, 12, 0.98), 0 0 12px rgba(4, 3, 12, 0.9);
+}
+
+.memoria-dich-page .who.x {
+  color: var(--accent-light);
+}
+
+.memoria-dich-page .who.y {
+  color: #a8beff;
+}
+
+.memoria-dich-page .who.npc {
+  color: #f0c4ff;
+}
+
+.memoria-dich-page .line.narr .say {
+  color: #ddd4f8;
+  font-style: italic;
+  padding-left: 12px;
+  border-left: 2px solid rgba(157, 123, 255, 0.42);
+}
+
+.memoria-dich-page .line.note .say {
+  font-family: var(--mono);
+  font-size: calc(var(--fs, 17px) - 3px);
+  color: #b9aee0;
+  opacity: 0.9;
+}
+
+.memoria-dich-page .say {
+  flex: 1 1 280px;
+  min-width: 0;
+  font-size: var(--fs, 17px);
+  line-height: 1.85;
+  color: #f6f3ff;
+  text-shadow:
+    0 1px 3px rgba(4, 3, 12, 0.98),
+    0 3px 12px rgba(4, 3, 12, 0.92),
+    0 0 20px rgba(8, 6, 20, 0.85);
+}
+
+.memoria-dich-page .pager {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 40px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(157, 123, 255, 0.35);
+}
+
+.memoria-dich-page .pager .next {
+  border-color: var(--accent);
+}
+
+.memoria-dich-page .branch-box {
+  width: 100%;
+  margin-top: 16px;
+  padding: 16px 18px;
+  border: 1px solid rgba(157, 123, 255, 0.45);
+  background: rgba(14, 11, 32, 0.86);
+  box-shadow: 0 0 22px rgba(157, 123, 255, 0.14);
+}
+
+.memoria-dich-page .branch-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: var(--accent-light);
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+.memoria-dich-page .branch-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.memoria-dich-page .branch-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--accent);
+  background: rgba(157, 123, 255, 0.14);
+  color: #f6f3ff;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s, transform 0.15s;
+}
+
+.memoria-dich-page .branch-btn:hover {
+  background: rgba(157, 123, 255, 0.28);
+  border-color: #fff;
+  box-shadow: 0 0 16px var(--accent-glow);
+  transform: translateY(-1px);
+}
+
+.memoria-dich-page .scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(3, 2, 10, 0.55);
+  display: none;
+}
+
+.memoria-dich-page .drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 380px;
+  max-width: 100%;
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  background: rgba(9, 7, 22, 0.98);
+  border-left: 1px solid var(--accent);
+  box-shadow: -12px 0 40px rgba(0, 0, 0, 0.6), 0 0 22px var(--accent-glow);
+  transform: translateX(105%);
+  transition: transform 0.28s ease;
+  visibility: hidden;
+}
+
+.memoria-dich-page.map-open .drawer {
+  transform: none;
+  visibility: visible;
+}
+
+.memoria-dich-page.map-open .scrim {
+  display: block;
+}
+
+.memoria-dich-page .drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.memoria-dich-page .drawer-head .t {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: var(--accent-light);
+}
+
+.memoria-dich-page .drawer-head .btn {
+  width: 42px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.memoria-dich-page .drawer-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 24px 0;
+}
+
+.memoria-dich-page .map {
+  position: relative;
+  width: 300px;
+  height: 590px;
+  margin: 0 auto;
+}
+
+.memoria-dich-page .map svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+
+.memoria-dich-page .node {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 2px 8px;
+  color: #efeaff;
+  border: 1px solid #2e2761;
+  background: rgba(12, 10, 29, 0.9);
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.25;
+  letter-spacing: 0.06em;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+}
+
+.memoria-dich-page .node .dot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+  border: 1px solid #6a58c8;
+}
+
+.memoria-dich-page .node:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.memoria-dich-page .node.start {
+  opacity: 0.95;
+  border-color: #5a4aa8;
+  background: rgba(157, 123, 255, 0.12);
+}
+
+.memoria-dich-page .node.start .dot {
+  background: #b9a7ff;
+  border-color: #b9a7ff;
+}
+
+.memoria-dich-page .node.done {
+  border-color: #4b3f95;
+}
+
+.memoria-dich-page .node.done .dot {
+  background: #6a58c8;
+}
+
+.memoria-dich-page .node.cur {
+  border-color: var(--accent);
+  background: rgba(157, 123, 255, 0.2);
+  box-shadow: 0 0 14px var(--accent-glow);
+}
+
+.memoria-dich-page .node.cur .dot {
+  background: var(--accent-light);
+  border-color: var(--accent-light);
+}
+
+.memoria-dich-page .node.img {
+  background: linear-gradient(135deg, rgba(40, 30, 95, 0.95), rgba(95, 60, 140, 0.75));
+}
+
+.memoria-dich-page .endtag {
+  position: absolute;
+  pointer-events: none;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  color: #ffd9a8;
+  border: 1px solid #a87a3c;
+  background: #1a1208;
+  padding: 2px 5px;
+}
+
+.memoria-dich-page .legend {
+  padding: 8px 16px 0;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  line-height: 1.8;
+  color: var(--dim);
+}
+
+@media (max-width: 760px) {
+  .memoria-dich-page .head,
+  .memoria-dich-page .main {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .memoria-dich-page h1 {
+    font-size: 28px;
+  }
+
+  .memoria-dich-page .video-col {
+    position: relative;
+    top: 0;
+    flex: 1 1 100%;
+  }
+
+  .memoria-dich-page .frame {
+    width: min(300px, 62vw);
+    margin: 0 auto;
+  }
+
+  .memoria-dich-page .cap {
+    text-align: center;
+  }
+
+  .memoria-dich-page .text-col {
+    padding: 12px 0 22px;
+  }
+
+  .memoria-dich-page .drawer {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-height: 82%;
+    border-left: 0;
+    border-top: 1px solid var(--accent);
+    transform: translateY(105%);
+  }
+
+  .memoria-dich-page.map-open .drawer {
+    transform: none;
+  }
+}
+
+.is-phone-frame .memoria-dich-page .head,
+.is-phone-frame .memoria-dich-page .main {
+  padding-left: 18px;
+  padding-right: 18px;
+}
+
+.is-phone-frame .memoria-dich-page h1 {
+  font-size: 28px;
+}
+
+.is-phone-frame .memoria-dich-page .video-col {
+  position: relative;
+  top: 0;
+  flex: 1 1 100%;
+}
+
+.is-phone-frame .memoria-dich-page .frame {
+  width: min(300px, 62vw);
+  margin: 0 auto;
+}
+
+.is-phone-frame .memoria-dich-page .cap {
+  text-align: center;
+}
+
+.is-phone-frame .memoria-dich-page .text-col {
+  padding: 12px 0 22px;
+}
+
+.is-phone-frame .memoria-dich-page .drawer {
+  top: auto;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  max-height: 82%;
+  border-left: 0;
+  border-top: 1px solid var(--accent);
+  transform: translateY(105%);
+}
+
+.is-phone-frame .memoria-dich-page.map-open .drawer {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .memoria-dich-page *,
+  .memoria-dich-page *::before,
+  .memoria-dich-page *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

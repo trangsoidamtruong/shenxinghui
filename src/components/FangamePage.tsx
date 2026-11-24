@@ -3,7 +3,7 @@ import { SiteHeader } from './SiteHeader';
 import { FANGAME_LIST, type FangameItem } from '../data/fangameData';
 
 interface FangamePageProps {
-  lang: 'VI' | 'EN';
+  lang: 'VI' | 'EN' | 'SCN';
   isPhone?: boolean;
   onNavigate: (slug: string) => void;
   onToggleLang?: () => void;

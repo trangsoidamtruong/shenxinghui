@@ -15,8 +15,15 @@ import {
   syncDocumentTitle,
   type RouteConfigEntry,
 } from './utils/router';
+import {
+  type SiteLang,
+  isSiteLang,
+  getNextSiteLang,
+  getSiteLangSwitchTitle,
+} from './utils/lang';
 
 const loadGameModals = () => import('./components/GameModals');
+const loadStoryPage = () => import('./components/StoryPage');
 const loadDatingPage = () => import('./components/DatingPage');
 const loadEventsPage = () => import('./components/EventsPage');
 const loadGalleryPage = () => import('./components/GalleryPage');
@@ -28,6 +35,9 @@ const loadAboutPage = () => import('./components/AboutPage');
 
 const GameModals = lazy(() =>
   loadGameModals().then((m) => ({ default: m.GameModals }))
+);
+const StoryPage = lazy(() =>
+  loadStoryPage().then((m) => ({ default: m.StoryPage }))
 );
 const DatingPage = lazy(() =>
   loadDatingPage().then((m) => ({ default: m.DatingPage }))
@@ -81,7 +91,7 @@ interface MenuItem {
 const MENU_ITEMS: MenuItem[] = [
   { id: 'home', slug: 'profile', code: '01', labelVI: 'HỒ SƠ', labelEN: 'PROFILE', disabled: true },
   { id: 'combat', slug: 'combat', code: '02', labelVI: 'CHIẾN ĐẤU', labelEN: 'BATTLE', disabled: true },
-  { id: 'story', slug: 'story', code: '03', labelVI: 'CỐT TRUYỆN', labelEN: 'STORYLINE', disabled: true },
+  { id: 'story', slug: 'story', code: '03', labelVI: 'CỐT TRUYỆN', labelEN: 'STORYLINE', disabled: false },
   { id: 'dating', slug: 'dating', code: '04', labelVI: 'HẸN HÒ', labelEN: 'DATING', disabled: false },
   { id: 'gallery', slug: 'gallery', code: '05', labelVI: 'TRIỂN LÃM', labelEN: 'GALLERY', disabled: false },
 ];
@@ -120,22 +130,22 @@ export default function App() {
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   });
 
-  const [lang, setLangState] = useState<'VI' | 'EN'>(() => {
+  const [lang, setLangState] = useState<SiteLang>(() => {
     if (typeof window === 'undefined') return 'VI';
     try {
       const saved = window.sessionStorage.getItem('moonstride_lang');
-      if (saved === 'EN' || saved === 'VI') return saved;
+      if (isSiteLang(saved)) return saved;
     } catch {
       // ignore storage errors
     }
     return 'VI';
   });
-  const langRef = useRef<'VI' | 'EN'>(lang);
+  const langRef = useRef<SiteLang>(lang);
   langRef.current = lang;
-  const bootLangRef = useRef<'VI' | 'EN'>(lang);
+  const bootLangRef = useRef<SiteLang>(lang);
 
   const setLang = useCallback(
-    (updater: 'VI' | 'EN' | ((prev: 'VI' | 'EN') => 'VI' | 'EN')) => {
+    (updater: SiteLang | ((prev: SiteLang) => SiteLang)) => {
       setLangState((prev) => {
         const next = typeof updater === 'function' ? updater(prev) : updater;
         langRef.current = next;
@@ -150,6 +160,10 @@ export default function App() {
     []
   );
 
+  const toggleLang = useCallback(() => {
+    setLang((prev) => getNextSiteLang(prev));
+  }, [setLang]);
+
   // Active route configuration from SLUG_MAP (starts at home during boot sequence, then activates target route)
   const [activeRoute, setActiveRoute] = useState<RouteConfigEntry>(() => {
     if (reducedMotion && typeof window !== 'undefined') {
@@ -159,6 +173,7 @@ export default function App() {
   });
   const [currentPage, setCurrentPage] = useState<
     | 'home'
+    | 'story'
     | 'dating'
     | 'events'
     | 'gallery'
@@ -476,7 +491,8 @@ export default function App() {
       const explicitSkip = Boolean(options?.skipTransition);
 
       // Warm up lazy chunks immediately when entering a route
-      if (entry.page === 'dating') loadDatingPage();
+      if (entry.page === 'story') loadStoryPage();
+      else if (entry.page === 'dating') loadDatingPage();
       else if (entry.page === 'events') loadEventsPage();
       else if (entry.page === 'gallery') {
         loadGalleryPage().then((m) => m.fetchArtDataLazy?.());
@@ -592,7 +608,8 @@ export default function App() {
     syncDocumentTitle(initialResolved.entry, langRef.current);
 
     // Preload target chunk right away while boot sequence runs
-    if (initialResolved.entry.page === 'dating') loadDatingPage();
+    if (initialResolved.entry.page === 'story') loadStoryPage();
+    else if (initialResolved.entry.page === 'dating') loadDatingPage();
     else if (initialResolved.entry.page === 'events') loadEventsPage();
     else if (initialResolved.entry.page === 'gallery') {
       loadGalleryPage().then((m) => m.fetchArtDataLazy?.());
@@ -691,10 +708,12 @@ export default function App() {
     if (landingStage !== 'done') return;
 
     const runIdleWarmup = () => {
+      loadStoryPage();
       loadEventsPage();
       loadDatingPage();
       loadGalleryPage().then((m) => m.fetchArtDataLazy?.());
       prefetchAssets([
+        '/assets/aistudio/storyline_bg.webp',
         '/assets/aistudio/tracebackii_6e3cf5cf.webp',
         '/assets/aistudio/cloud3_ca9fa321.webp',
       ]);
@@ -765,6 +784,7 @@ export default function App() {
       }
 
       if (
+        currentPage === 'story' ||
         currentPage === 'gallery' ||
         currentPage === 'contact' ||
         currentPage === 'fanfic' ||
@@ -860,16 +880,7 @@ export default function App() {
             ================================================================= */}
         <div
           className={`bg-video-stage z-0 ${
-            currentPage === 'dating' ||
-            currentPage === 'events' ||
-            currentPage === 'gallery' ||
-            currentPage === 'contact' ||
-            currentPage === 'fanfic' ||
-            currentPage === 'fangame' ||
-            currentPage === 'memoria-dich' ||
-            currentPage === 'about'
-              ? 'hidden'
-              : ''
+            currentPage !== 'home' ? 'hidden' : ''
           }`}
           style={{
             opacity: isVideoUnblurring ? 1 : 0,
@@ -956,10 +967,10 @@ export default function App() {
                   onMouseEnter={() => soundFx.playHover()}
                   onClick={() => {
                     soundFx.playSelect();
-                    setLang((prev) => (prev === 'VI' ? 'EN' : 'VI'));
+                    toggleLang();
                   }}
-                  title={lang === 'VI' ? 'Switch to English' : 'Chuyển sang Tiếng Việt'}
-                  aria-label={lang === 'VI' ? 'Switch to English' : 'Chuyển sang Tiếng Việt'}
+                  title={getSiteLangSwitchTitle(lang)}
+                  aria-label={getSiteLangSwitchTitle(lang)}
                   className="flex h-8 sm:h-9 min-w-[40px] sm:min-w-[44px] items-center justify-center px-3 sm:px-3.5 cursor-pointer border-r border-[var(--line)] hud-mono-text text-[var(--lilac)] transition-colors duration-200 hover:bg-[var(--violet)]/20 hover:text-[var(--text-1)] focus:outline-none"
                 >
                   {lang}
@@ -996,8 +1007,20 @@ export default function App() {
             </div>
           )}
 
-          {/* DEDICATED SUB-PAGES (Dating, Events, Gallery) */}
-          {currentPage === 'dating' ? (
+          {/* DEDICATED SUB-PAGES (Story, Dating, Events, Gallery, ...) */}
+          {currentPage === 'story' ? (
+            <Suspense fallback={<div className="relative z-20 h-full w-full bg-[var(--void)]" />}>
+              <StoryPage
+                lang={lang}
+                isPhone={isPhoneDevice}
+                activeSection={activeRoute.storySection ?? null}
+                activeWuId={activeRoute.wuItemId ?? null}
+                onNavigate={(slug) => navigateTo(slug)}
+                onToggleLang={toggleLang}
+                onBackHome={() => navigateTo('home')}
+              />
+            </Suspense>
+          ) : currentPage === 'dating' ? (
             <Suspense fallback={<div className="relative z-20 h-full w-full bg-[var(--void)]" />}>
               <DatingPage
                 lang={lang}
@@ -1009,7 +1032,7 @@ export default function App() {
                 activeMemoriaCardId={activeRoute.memoriaCardId ?? null}
                 skipTransition={skipChildTransition}
                 onNavigate={(slug) => navigateTo(slug)}
-                onToggleLang={() => setLang((prev) => (prev === 'VI' ? 'EN' : 'VI'))}
+                onToggleLang={toggleLang}
                 onBackHome={() => navigateTo('home')}
               />
             </Suspense>
@@ -1022,7 +1045,7 @@ export default function App() {
                 activeEventId={activeRoute.eventsItemId ?? null}
                 skipTransition={skipChildTransition}
                 onNavigate={(slug, opts) => navigateTo(slug, opts)}
-                onToggleLang={() => setLang((prev) => (prev === 'VI' ? 'EN' : 'VI'))}
+                onToggleLang={toggleLang}
                 onBackHome={() => navigateTo('home')}
               />
             </Suspense>
@@ -1034,7 +1057,7 @@ export default function App() {
                 activeItem={activeRoute.galleryItem ?? null}
                 skipBoot={skipChildTransition}
                 onNavigate={(slug) => navigateTo(slug)}
-                onToggleLang={() => setLang((prev) => (prev === 'VI' ? 'EN' : 'VI'))}
+                onToggleLang={toggleLang}
                 onSetLang={setLang}
                 onBackHome={() => navigateTo('home')}
               />
@@ -1047,7 +1070,7 @@ export default function App() {
                 activeAppId={activeRoute.contactApp ?? null}
                 activeItemId={activeRoute.contactItemId ?? null}
                 onNavigate={(slug) => navigateTo(slug)}
-                onToggleLang={() => setLang((prev) => (prev === 'VI' ? 'EN' : 'VI'))}
+                onToggleLang={toggleLang}
                 onBackHome={() => navigateTo('home')}
               />
             </Suspense>
@@ -1058,7 +1081,7 @@ export default function App() {
                 isPhone={isPhoneDevice}
                 activeStorySlug={activeRoute.fanficStorySlug ?? null}
                 onNavigate={(slug) => navigateTo(slug)}
-                onToggleLang={() => setLang((prev) => (prev === 'VI' ? 'EN' : 'VI'))}
+                onToggleLang={toggleLang}
                 onBackHome={() => navigateTo('home')}
               />
             </Suspense>
@@ -1068,7 +1091,7 @@ export default function App() {
                 lang={lang}
                 isPhone={isPhoneDevice}
                 onNavigate={(slug) => navigateTo(slug)}
-                onToggleLang={() => setLang((prev) => (prev === 'VI' ? 'EN' : 'VI'))}
+                onToggleLang={toggleLang}
                 onBackHome={() => navigateTo('home')}
               />
             </Suspense>
@@ -1078,7 +1101,7 @@ export default function App() {
                 lang={lang}
                 cardId={activeRoute.memoriaCardId ?? 1}
                 onNavigate={(slug) => navigateTo(slug)}
-                onToggleLang={() => setLang((prev) => (prev === 'VI' ? 'EN' : 'VI'))}
+                onToggleLang={toggleLang}
                 onBackHome={() => navigateTo('home')}
               />
             </Suspense>
@@ -1088,7 +1111,7 @@ export default function App() {
                 lang={lang}
                 isPhone={isPhoneDevice}
                 skipBoot={skipChildTransition}
-                onToggleLang={() => setLang((prev) => (prev === 'VI' ? 'EN' : 'VI'))}
+                onToggleLang={toggleLang}
                 onBackHome={() => navigateTo('home')}
               />
             </Suspense>

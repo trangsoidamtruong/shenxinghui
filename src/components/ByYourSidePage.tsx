@@ -4,7 +4,7 @@ import '../ke-ben-nguoi/bys.css';
 import { SiteHeader } from './SiteHeader';
 
 interface ByYourSidePageProps {
-  lang: 'VI' | 'EN';
+  lang: 'VI' | 'EN' | 'SCN';
   isPhone?: boolean;
   onToggleLang?: () => void;
   onClose: () => void;

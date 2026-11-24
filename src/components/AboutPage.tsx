@@ -8,9 +8,10 @@ import {
   FEEDBACK_TARGET_EMAIL,
   type CreditTuple,
 } from '../data/aboutData';
+import '../styles/aboutPage.css';
 
 interface AboutPageProps {
-  lang: 'VI' | 'EN';
+  lang: 'VI' | 'EN' | 'SCN';
   isPhone?: boolean;
   skipBoot?: boolean;
   onToggleLang?: () => void;
@@ -207,7 +208,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
   onToggleLang,
   onBackHome,
 }) => {
-  const t = I18N[lang];
+  const t = I18N[lang === 'VI' ? 'VI' : 'EN'];
 
   const [reducedMotion] = useState<boolean>(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return false;
@@ -1077,9 +1078,9 @@ export const AboutPage: React.FC<AboutPageProps> = ({
 
   const activeDossier: CreditTuple = CREDITS[activeDossierIndex] ?? CREDITS[0];
   const activeDossierRole =
-    lang === 'EN' ? activeDossier[7] || activeDossier[3] : activeDossier[3];
+    lang !== 'VI' ? activeDossier[7] || activeDossier[3] : activeDossier[3];
   const activeDossierDesc =
-    lang === 'EN' ? activeDossier[8] || activeDossier[4] : activeDossier[4];
+    lang !== 'VI' ? activeDossier[8] || activeDossier[4] : activeDossier[4];
   const activeDossierLinks = activeDossier[9]?.length
     ? activeDossier[9]
     : [{ label: t.dos.openLink, href: activeDossier[6] || '#' }];
@@ -1415,7 +1416,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
             <div className="about-list">
               {CREDITS.map((item, idx) => {
                 const roleLabel =
-                  lang === 'EN' ? item[7] || item[3] : item[3];
+                  lang !== 'VI' ? item[7] || item[3] : item[3];
                 return (
                   <div
                     key={`${item[0]}-${idx}`}

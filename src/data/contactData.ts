@@ -41,11 +41,11 @@ export interface ContactAppConfig {
 
 export function resolveLocalizedParagraphs(
   value: LocalizedParagraphs | undefined,
-  lang: 'VI' | 'EN'
+  lang: 'VI' | 'EN' | 'SCN'
 ): string[] {
   if (!value) return [];
   if (Array.isArray(value)) return value;
-  return lang === 'EN' ? value.en : value.vi;
+  return lang === 'VI' ? value.vi : value.en;
 }
 
 export const CONTACT_APPS: ContactAppConfig[] = [
