@@ -1,9 +1,9 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { ChevronLeft, ChevronRight, List } from 'lucide-react';
+import { ChevronLeft, ChevronRight, List, Volume2, VolumeX } from 'lucide-react';
 import { SiteHeader } from './SiteHeader';
 import { soundFx } from '../utils/soundFx';
 import { getAnecdoteById } from '../data/anecdotes';
-import type { SiteLang } from '../utils/lang';
+import { getSiteLangSwitchTitle, type SiteLang } from '../utils/lang';
 
 interface AnecdoteReaderPageProps {
   anecdoteId: string;
@@ -31,13 +31,20 @@ export const AnecdoteReaderPage: React.FC<AnecdoteReaderPageProps> = ({
   const [scrollProgress, setScrollProgress] = useState(0);
   const [fontStepIdx, setFontStepIdx] = useState(1);
   const [mobileTocOpen, setMobileTocOpen] = useState(false);
+  const [isBgmPlaying, setIsBgmPlaying] = useState(false);
 
   const readerScrollRef = useRef<HTMLDivElement | null>(null);
+  const bgmAudioRef = useRef<HTMLAudioElement | null>(null);
+  const bgmUserMutedRef = useRef(false);
   const chapters = anecdote?.chapters ?? [];
   const activeChapter = chapters[activeIndex] ?? chapters[0];
   const prevChapter = activeIndex > 0 ? chapters[activeIndex - 1] : null;
   const nextChapter =
     activeIndex < chapters.length - 1 ? chapters[activeIndex + 1] : null;
+
+  const useSimplifiedChinese =
+    lang === 'SCN' &&
+    Boolean(activeChapter?.paragraphsZH && activeChapter.paragraphsZH.length > 0);
 
   const anecdoteTitle = anecdote
     ? lang === 'VI'
@@ -47,30 +54,139 @@ export const AnecdoteReaderPage: React.FC<AnecdoteReaderPageProps> = ({
   const proseFontSize = FONT_SIZE_STEPS[fontStepIdx];
 
   const getChapterTitle = (ch: NonNullable<typeof activeChapter>) =>
-    lang !== 'VI' ? ch.titleEN || ch.title : ch.title || ch.titleEN || '';
+    lang === 'SCN'
+      ? ch.titleZH || ch.titleEN || ch.title
+      : lang !== 'VI'
+        ? ch.titleEN || ch.title
+        : ch.title || ch.titleEN || '';
   const getChapterFullTitle = (ch: NonNullable<typeof activeChapter>) =>
-    lang !== 'VI'
-      ? ch.fullTitleEN || ch.fullTitle
-      : ch.fullTitle || ch.fullTitleEN || '';
+    lang === 'SCN'
+      ? ch.fullTitleZH || ch.fullTitleEN || ch.fullTitle
+      : lang !== 'VI'
+        ? ch.fullTitleEN || ch.fullTitle
+        : ch.fullTitle || ch.fullTitleEN || '';
   const activeParagraphs = !activeChapter
     ? []
-    : lang !== 'VI'
-      ? activeChapter.paragraphsEN && activeChapter.paragraphsEN.length > 0
-        ? activeChapter.paragraphsEN
-        : activeChapter.paragraphs
-      : activeChapter.paragraphs.length > 0
-        ? activeChapter.paragraphs
-        : activeChapter.paragraphsEN ?? [];
+    : useSimplifiedChinese && activeChapter.paragraphsZH
+      ? activeChapter.paragraphsZH
+      : lang !== 'VI'
+        ? activeChapter.paragraphsEN && activeChapter.paragraphsEN.length > 0
+          ? activeChapter.paragraphsEN
+          : activeChapter.paragraphs
+        : activeChapter.paragraphs.length > 0
+          ? activeChapter.paragraphs
+          : activeChapter.paragraphsEN ?? [];
 
   // Reset to chapter 01 when switching to a different anecdote
   useEffect(() => {
     setActiveIndex(0);
     setScrollProgress(0);
     setMobileTocOpen(false);
+    bgmUserMutedRef.current = false;
     if (readerScrollRef.current) {
       readerScrollRef.current.scrollTop = 0;
     }
   }, [anecdoteId]);
+
+  // Autoplay looping BGM when the anecdote defines a bgmUrl, with first-interaction unlock fallback
+  useEffect(() => {
+    const bgmUrl = anecdote?.bgmUrl;
+    if (!bgmUrl) {
+      if (bgmAudioRef.current) {
+        bgmAudioRef.current.pause();
+        bgmAudioRef.current.src = '';
+        bgmAudioRef.current = null;
+      }
+      setIsBgmPlaying(false);
+      return;
+    }
+
+    const audio = new Audio(bgmUrl);
+    audio.loop = true;
+    audio.preload = 'auto';
+    audio.volume = 0.55;
+    bgmAudioRef.current = audio;
+
+    let cancelled = false;
+    let interactionListenerAttached = false;
+
+    const handlePlay = () => {
+      if (!cancelled) setIsBgmPlaying(true);
+    };
+    const handlePause = () => {
+      if (!cancelled) setIsBgmPlaying(false);
+    };
+
+    audio.addEventListener('play', handlePlay);
+    audio.addEventListener('pause', handlePause);
+
+    const removeUnlockListeners = () => {
+      if (!interactionListenerAttached) return;
+      interactionListenerAttached = false;
+      window.removeEventListener('pointerdown', handleUnlockPlay, true);
+      window.removeEventListener('keydown', handleUnlockPlay, true);
+    };
+
+    function handleUnlockPlay() {
+      if (cancelled || bgmUserMutedRef.current) {
+        removeUnlockListeners();
+        return;
+      }
+      audio
+        .play()
+        .then(() => {
+          removeUnlockListeners();
+        })
+        .catch(() => {});
+    }
+
+    if (!bgmUserMutedRef.current) {
+      audio.play().catch(() => {
+        if (cancelled) return;
+        setIsBgmPlaying(false);
+        if (!interactionListenerAttached) {
+          interactionListenerAttached = true;
+          window.addEventListener('pointerdown', handleUnlockPlay, true);
+          window.addEventListener('keydown', handleUnlockPlay, true);
+        }
+      });
+    }
+
+    return () => {
+      cancelled = true;
+      removeUnlockListeners();
+      audio.removeEventListener('play', handlePlay);
+      audio.removeEventListener('pause', handlePause);
+      audio.pause();
+      audio.src = '';
+      if (bgmAudioRef.current === audio) {
+        bgmAudioRef.current = null;
+      }
+      setIsBgmPlaying(false);
+    };
+  }, [anecdote?.bgmUrl]);
+
+  const handleToggleBgm = useCallback(() => {
+    const audio = bgmAudioRef.current;
+    if (!audio) return;
+    soundFx.playSelect();
+
+    if (isBgmPlaying) {
+      bgmUserMutedRef.current = true;
+      audio.pause();
+      setIsBgmPlaying(false);
+    } else {
+      bgmUserMutedRef.current = false;
+      audio
+        .play()
+        .then(() => {
+          setIsBgmPlaying(true);
+        })
+        .catch(() => {
+          setIsBgmPlaying(false);
+        });
+    }
+  }, [isBgmPlaying]);
 
   const handleSelectChapter = useCallback(
     (idx: number) => {
@@ -178,12 +294,8 @@ export const AnecdoteReaderPage: React.FC<AnecdoteReaderPageProps> = ({
           },
         ]}
         langLabel={onToggleLang ? lang : undefined}
-        langTitle={
-          lang === 'VI' ? 'Switch to English' : 'Chuyển sang Tiếng Việt'
-        }
-        langAriaLabel={
-          lang === 'VI' ? 'Switch to English' : 'Chuyển sang Tiếng Việt'
-        }
+        langTitle={getSiteLangSwitchTitle(lang)}
+        langAriaLabel={getSiteLangSwitchTitle(lang)}
         onToggleLang={onToggleLang}
       />
 
@@ -404,44 +516,83 @@ export const AnecdoteReaderPage: React.FC<AnecdoteReaderPageProps> = ({
                     <span>{getChapterTitle(activeChapter)}</span>
                   </h2>
 
-                  {/* Quiet font size adjuster */}
-                  <div
-                    className="inline-flex shrink-0 items-center border border-[var(--line)]/80 bg-[var(--deep)]"
-                    role="group"
-                    aria-label={
-                      lang === 'VI' ? 'Cỡ chữ đọc' : 'Reading text size'
-                    }
-                  >
-                    <button
-                      type="button"
-                      disabled={fontStepIdx === 0}
-                      onClick={() => {
-                        soundFx.playSelect();
-                        setFontStepIdx((i) => Math.max(0, i - 1));
-                      }}
-                      title={lang === 'VI' ? 'Giảm cỡ chữ' : 'Decrease font size'}
-                      className="cursor-pointer px-2 py-1 font-[var(--font-mono)] text-[11px] text-[var(--text-2)] transition-colors hover:bg-[var(--violet)]/20 hover:text-[var(--text-1)] disabled:cursor-not-allowed disabled:opacity-35"
+                  {/* Quiet audio & font size controls */}
+                  <div className="flex shrink-0 items-stretch gap-2">
+                    {anecdote.bgmUrl && (
+                      <button
+                        type="button"
+                        onClick={handleToggleBgm}
+                        aria-pressed={isBgmPlaying}
+                        aria-label={
+                          isBgmPlaying
+                            ? lang === 'VI'
+                              ? 'Tắt nhạc nền'
+                              : 'Mute background music'
+                            : lang === 'VI'
+                              ? 'Bật nhạc nền'
+                              : 'Play background music'
+                        }
+                        title={
+                          isBgmPlaying
+                            ? lang === 'VI'
+                              ? 'Tắt nhạc nền'
+                              : 'Mute BGM'
+                            : lang === 'VI'
+                              ? 'Bật nhạc nền'
+                              : 'Play BGM'
+                        }
+                        className={`inline-flex cursor-pointer items-center justify-center border px-2 py-1 transition-colors ${
+                          isBgmPlaying
+                            ? 'border-[var(--violet)]/80 bg-[var(--indigo-tint)]/75 text-[var(--lilac)] hover:border-[var(--lilac)] hover:text-white'
+                            : 'border-[var(--line)]/80 bg-[var(--deep)] text-[var(--text-3)] hover:border-[var(--violet)]/70 hover:text-[var(--text-1)]'
+                        }`}
+                      >
+                        {isBgmPlaying ? (
+                          <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
+                        ) : (
+                          <VolumeX className="h-3.5 w-3.5" aria-hidden="true" />
+                        )}
+                      </button>
+                    )}
+
+                    <div
+                      className="inline-flex shrink-0 items-center border border-[var(--line)]/80 bg-[var(--deep)]"
+                      role="group"
+                      aria-label={
+                        lang === 'VI' ? 'Cỡ chữ đọc' : 'Reading text size'
+                      }
                     >
-                      A-
-                    </button>
-                    <span
-                      className="h-3.5 w-px bg-[var(--line)]/70"
-                      aria-hidden="true"
-                    />
-                    <button
-                      type="button"
-                      disabled={fontStepIdx === FONT_SIZE_STEPS.length - 1}
-                      onClick={() => {
-                        soundFx.playSelect();
-                        setFontStepIdx((i) =>
-                          Math.min(FONT_SIZE_STEPS.length - 1, i + 1)
-                        );
-                      }}
-                      title={lang === 'VI' ? 'Tăng cỡ chữ' : 'Increase font size'}
-                      className="cursor-pointer px-2 py-1 font-[var(--font-mono)] text-[11px] text-[var(--text-2)] transition-colors hover:bg-[var(--violet)]/20 hover:text-[var(--text-1)] disabled:cursor-not-allowed disabled:opacity-35"
-                    >
-                      A+
-                    </button>
+                      <button
+                        type="button"
+                        disabled={fontStepIdx === 0}
+                        onClick={() => {
+                          soundFx.playSelect();
+                          setFontStepIdx((i) => Math.max(0, i - 1));
+                        }}
+                        title={lang === 'VI' ? 'Giảm cỡ chữ' : 'Decrease font size'}
+                        className="cursor-pointer px-2 py-1 font-[var(--font-mono)] text-[11px] text-[var(--text-2)] transition-colors hover:bg-[var(--violet)]/20 hover:text-[var(--text-1)] disabled:cursor-not-allowed disabled:opacity-35"
+                      >
+                        A-
+                      </button>
+                      <span
+                        className="h-3.5 w-px bg-[var(--line)]/70"
+                        aria-hidden="true"
+                      />
+                      <button
+                        type="button"
+                        disabled={fontStepIdx === FONT_SIZE_STEPS.length - 1}
+                        onClick={() => {
+                          soundFx.playSelect();
+                          setFontStepIdx((i) =>
+                            Math.min(FONT_SIZE_STEPS.length - 1, i + 1)
+                          );
+                        }}
+                        title={lang === 'VI' ? 'Tăng cỡ chữ' : 'Increase font size'}
+                        className="cursor-pointer px-2 py-1 font-[var(--font-mono)] text-[11px] text-[var(--text-2)] transition-colors hover:bg-[var(--violet)]/20 hover:text-[var(--text-1)] disabled:cursor-not-allowed disabled:opacity-35"
+                      >
+                        A+
+                      </button>
+                    </div>
                   </div>
                 </header>
 
