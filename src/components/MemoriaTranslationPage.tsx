@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
+import { ArrowUp, Menu } from 'lucide-react';
 import { SiteHeader } from './SiteHeader';
 import { MEMORIA_CARDS } from '../memoria/data/cards';
 import { optimizeCloudinaryImage } from '../utils/media';
@@ -307,6 +308,12 @@ export const MemoriaTranslationPage: React.FC<MemoriaTranslationPageProps> = ({
     [data, currentChapterId, markVisited]
   );
 
+  const handleScrollToTop = useCallback(() => {
+    if (scrollContainerRef.current) {
+      scrollContainerRef.current.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, []);
+
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
@@ -480,24 +487,15 @@ export const MemoriaTranslationPage: React.FC<MemoriaTranslationPageProps> = ({
                 <div className="tools">
                   <button
                     type="button"
-                    className={`btn${mapOpen ? ' on' : ''}`}
+                    className={`btn icon-btn${mapOpen ? ' on' : ''}`}
                     id="md-mapBtn"
                     aria-expanded={mapOpen}
                     aria-controls="md-drawer"
+                    aria-label={lang === 'VI' ? 'Mục lục' : 'Story map'}
+                    title={lang === 'VI' ? 'Mục lục' : 'Story map'}
                     onClick={() => setMapOpen((prev) => !prev)}
                   >
-                    <svg
-                      width="16"
-                      height="16"
-                      viewBox="0 0 16 16"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      aria-hidden="true"
-                    >
-                      <path d="M2 4h12M2 8h12M2 12h12" />
-                    </svg>
-                    {lang === 'VI' ? 'MỤC LỤC' : 'STORY MAP'}
+                    <Menu size={16} aria-hidden="true" />
                   </button>
                   <div className="group">
                     <button
@@ -746,41 +744,54 @@ export const MemoriaTranslationPage: React.FC<MemoriaTranslationPageProps> = ({
                 </div>
 
                 <div className="pager">
-                  <button
-                    type="button"
-                    className="btn"
-                    id="md-prevBtn"
-                    disabled={!prevNode}
-                    onClick={() => {
-                      if (prevNode) {
-                        goToChapter(prevNode.id);
-                      }
-                    }}
-                  >
-                    &lt; {lang === 'VI' ? 'CHƯƠNG TRƯỚC' : 'PREV CHAPTER'}
-                  </button>
-
-                  {nextNodes.length === 1 && (
+                  <div className="pager-nav">
                     <button
                       type="button"
-                      className="btn next"
-                      id="md-nextBtn"
-                      onClick={() => goToChapter(nextNodes[0].id)}
+                      className="btn prev"
+                      id="md-prevBtn"
+                      disabled={!prevNode}
+                      onClick={() => {
+                        if (prevNode) {
+                          goToChapter(prevNode.id);
+                        }
+                      }}
                     >
-                      {lang === 'VI' ? 'CHƯƠNG SAU' : 'NEXT CHAPTER'} &gt;
+                      &lt; {lang === 'VI' ? 'TRƯỚC' : 'PREV'}
                     </button>
-                  )}
 
-                  {nextNodes.length === 0 && (
                     <button
                       type="button"
-                      className="btn next"
-                      id="md-nextBtn"
-                      disabled
+                      className="btn top-btn"
+                      id="md-topBtn"
+                      title={lang === 'VI' ? 'Trở lại đầu trang' : 'Back to top'}
+                      aria-label={lang === 'VI' ? 'Trở lại đầu trang' : 'Back to top'}
+                      onClick={handleScrollToTop}
                     >
-                      {lang === 'VI' ? 'CHƯƠNG SAU' : 'NEXT CHAPTER'} &gt;
+                      <ArrowUp size={15} aria-hidden="true" />
                     </button>
-                  )}
+
+                    {nextNodes.length === 1 && (
+                      <button
+                        type="button"
+                        className="btn next"
+                        id="md-nextBtn"
+                        onClick={() => goToChapter(nextNodes[0].id)}
+                      >
+                        {lang === 'VI' ? 'SAU' : 'NEXT'} &gt;
+                      </button>
+                    )}
+
+                    {nextNodes.length === 0 && (
+                      <button
+                        type="button"
+                        className="btn next"
+                        id="md-nextBtn"
+                        disabled
+                      >
+                        {lang === 'VI' ? 'SAU' : 'NEXT'} &gt;
+                      </button>
+                    )}
+                  </div>
 
                   {nextNodes.length > 1 && (
                     <div className="branch-box">

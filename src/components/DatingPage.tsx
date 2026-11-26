@@ -7,7 +7,7 @@ import {
   DATING_CARD_ID_TO_SLUG,
   type DatingSubTabId,
 } from '../utils/router';
-const READABLE_ANECDOTE_IDS = new Set(['anec-1', 'anec-2', 'anec-4']);
+const READABLE_ANECDOTE_IDS = new Set(['anec-1', 'anec-2', 'anec-3', 'anec-4']);
 
 const loadMemoriaPage = () => import('./MemoriaPage');
 const MemoriaPage = lazy(() =>
@@ -127,7 +127,7 @@ const ANECDOTE_CARDS: AnecdoteCard[] = [
       'Thời niên thiếu dưới mái trường và lời hứa thầm lặng khi ngước nhìn cơn mưa sao băng đầu tiên xé ngang bầu trời đêm.',
     summaryEN:
       'Youthful days in uniform and an unspoken promise made while gazing up at the first meteor shower streaking across the night sky.',
-    disabled: true,
+    disabled: false,
   },
   {
     id: 'anec-4',

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { ChevronLeft, ChevronRight, List, Volume2, VolumeX } from 'lucide-react';
+import { ArrowUp, ChevronLeft, ChevronRight, Menu, Volume2, VolumeX } from 'lucide-react';
 import { SiteHeader } from './SiteHeader';
 import { soundFx } from '../utils/soundFx';
 import { getAnecdoteById } from '../data/anecdotes';
@@ -202,6 +202,13 @@ export const AnecdoteReaderPage: React.FC<AnecdoteReaderPageProps> = ({
     [chapters.length]
   );
 
+  const handleScrollToTop = useCallback(() => {
+    soundFx.playSelect();
+    if (readerScrollRef.current) {
+      readerScrollRef.current.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, []);
+
   // Track reading progress within the independently scrollable right column
   const handleReaderScroll = useCallback(() => {
     const el = readerScrollRef.current;
@@ -337,10 +344,15 @@ export const AnecdoteReaderPage: React.FC<AnecdoteReaderPageProps> = ({
                   setMobileTocOpen((prev) => !prev);
                 }}
                 aria-expanded={mobileTocOpen}
-                className="flex shrink-0 cursor-pointer items-center gap-1.5 border border-[var(--line)] bg-[var(--void)] px-2.5 py-1.5 font-[var(--font-mono)] text-[11px] uppercase tracking-[0.14em] text-[var(--lilac)] transition-colors hover:border-[var(--violet)] hover:text-white"
+                aria-label={lang === 'VI' ? 'Mục lục' : 'Contents'}
+                title={lang === 'VI' ? 'Mục lục' : 'Contents'}
+                className={`inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center border transition-colors ${
+                  mobileTocOpen
+                    ? 'border-[var(--violet)] bg-[var(--indigo-tint)]/75 text-white'
+                    : 'border-[var(--line)] bg-[var(--void)] text-[var(--lilac)] hover:border-[var(--violet)] hover:text-white'
+                }`}
               >
-                <List className="h-3.5 w-3.5" />
-                <span>{lang === 'VI' ? 'Mục lục' : 'Contents'}</span>
+                <Menu className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
 
@@ -641,7 +653,7 @@ export const AnecdoteReaderPage: React.FC<AnecdoteReaderPageProps> = ({
                 </div>
 
                 <footer className="mt-12 border-t border-[var(--line)]/75 pt-7 pb-10">
-                  <div className="flex items-center justify-between gap-3 sm:gap-4">
+                  <div className="flex items-center justify-center gap-2.5 sm:gap-3">
                     <button
                       type="button"
                       disabled={!prevChapter}
@@ -652,7 +664,7 @@ export const AnecdoteReaderPage: React.FC<AnecdoteReaderPageProps> = ({
                       onClick={() => {
                         if (prevChapter) handleSelectChapter(activeIndex - 1);
                       }}
-                      className={`group inline-flex items-center gap-1.5 border px-4 py-2.5 sm:px-5 sm:py-3 font-[var(--font-mono)] text-xs uppercase tracking-[0.14em] text-[var(--lilac)] transition-colors ${
+                      className={`group inline-flex min-w-[96px] sm:min-w-[108px] items-center justify-center gap-1.5 border px-3.5 py-2.5 sm:px-5 sm:py-3 font-[var(--font-mono)] text-xs uppercase tracking-[0.14em] text-[var(--lilac)] transition-colors ${
                         prevChapter
                           ? 'cursor-pointer border-[var(--line)] bg-[var(--deep)]/75 hover:border-[var(--violet)] hover:bg-[var(--indigo-tint)]/75 hover:text-[var(--text-1)]'
                           : 'cursor-not-allowed border-[var(--line)]/35 bg-[var(--deep)]/25 opacity-40'
@@ -660,8 +672,19 @@ export const AnecdoteReaderPage: React.FC<AnecdoteReaderPageProps> = ({
                     >
                       <ChevronLeft className="h-3.5 w-3.5 shrink-0 transition-transform duration-150 group-hover:-translate-x-0.5" />
                       <span>
-                        {lang === 'VI' ? 'Chương trước' : 'Prev chapter'}
+                        {lang === 'VI' ? 'Trước' : 'Prev'}
                       </span>
+                    </button>
+
+                    <button
+                      type="button"
+                      title={lang === 'VI' ? 'Trở lại đầu trang' : 'Back to top'}
+                      aria-label={lang === 'VI' ? 'Trở lại đầu trang' : 'Back to top'}
+                      onMouseEnter={() => soundFx.playHover()}
+                      onClick={handleScrollToTop}
+                      className="group inline-flex cursor-pointer items-center justify-center border border-[var(--line)] bg-[var(--deep)]/75 px-3 py-2.5 sm:px-3.5 sm:py-3 text-[var(--lilac)] transition-colors hover:border-[var(--violet)] hover:bg-[var(--indigo-tint)]/75 hover:text-[var(--text-1)]"
+                    >
+                      <ArrowUp className="h-4 w-4 shrink-0 transition-transform duration-150 group-hover:-translate-y-0.5" aria-hidden="true" />
                     </button>
 
                     <button
@@ -674,14 +697,14 @@ export const AnecdoteReaderPage: React.FC<AnecdoteReaderPageProps> = ({
                       onClick={() => {
                         if (nextChapter) handleSelectChapter(activeIndex + 1);
                       }}
-                      className={`group inline-flex items-center gap-1.5 border px-4 py-2.5 sm:px-5 sm:py-3 font-[var(--font-mono)] text-xs uppercase tracking-[0.14em] text-[var(--lilac)] transition-colors ${
+                      className={`group inline-flex min-w-[96px] sm:min-w-[108px] items-center justify-center gap-1.5 border px-3.5 py-2.5 sm:px-5 sm:py-3 font-[var(--font-mono)] text-xs uppercase tracking-[0.14em] text-[var(--lilac)] transition-colors ${
                         nextChapter
                           ? 'cursor-pointer border-[var(--line)] bg-[var(--deep)]/75 hover:border-[var(--violet)] hover:bg-[var(--indigo-tint)]/75 hover:text-[var(--text-1)]'
                           : 'cursor-not-allowed border-[var(--line)]/35 bg-[var(--deep)]/25 opacity-40'
                       }`}
                     >
                       <span>
-                        {lang === 'VI' ? 'Chương sau' : 'Next chapter'}
+                        {lang === 'VI' ? 'Sau' : 'Next'}
                       </span>
                       <ChevronRight className="h-3.5 w-3.5 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5" />
                     </button>
