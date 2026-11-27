@@ -129,7 +129,7 @@ export const WORLD_UNDERNEATH_ENTRIES: WorldUnderneathEntry[] = [
     subtitleVI: 'Hồ sơ 11 · Biên niên sử ngầm',
     subtitleEN: 'Entry 11 · World Underneath',
     image:
-      'https://res.cloudinary.com/trangsoidamtruong/image/upload/v1795479487/11.webp',
+      'https://res.cloudinary.com/trangsoidamtruong/image/upload/v1795479488/12.webp',
   },
   {
     id: 'wu12',
@@ -140,7 +140,7 @@ export const WORLD_UNDERNEATH_ENTRIES: WorldUnderneathEntry[] = [
     subtitleVI: 'Hồ sơ 12 · Biên niên sử ngầm',
     subtitleEN: 'Entry 12 · World Underneath',
     image:
-      'https://res.cloudinary.com/trangsoidamtruong/image/upload/v1795479488/12.webp',
+      'https://res.cloudinary.com/trangsoidamtruong/image/upload/v1795479488/13.webp',
   },
   {
     id: 'wu13',
@@ -151,7 +151,7 @@ export const WORLD_UNDERNEATH_ENTRIES: WorldUnderneathEntry[] = [
     subtitleVI: 'Hồ sơ 13 · Biên niên sử ngầm',
     subtitleEN: 'Entry 13 · World Underneath',
     image:
-      'https://res.cloudinary.com/trangsoidamtruong/image/upload/v1795479488/13.webp',
+      'https://res.cloudinary.com/trangsoidamtruong/image/upload/v1795479488/14.webp',
   },
   {
     id: 'wu14',
@@ -162,7 +162,7 @@ export const WORLD_UNDERNEATH_ENTRIES: WorldUnderneathEntry[] = [
     subtitleVI: 'Hồ sơ 14 · Biên niên sử ngầm',
     subtitleEN: 'Entry 14 · World Underneath',
     image:
-      'https://res.cloudinary.com/trangsoidamtruong/image/upload/v1795479488/14.webp',
+      'https://res.cloudinary.com/trangsoidamtruong/image/upload/v1795479487/11.webp',
   },
   {
     id: 'wu15',

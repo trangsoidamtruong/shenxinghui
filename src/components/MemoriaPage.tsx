@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { mountMemoria, type MountedMemoria } from '../memoria/memoria';
 import '../memoria/memoria.css';
 import { SiteHeader } from './SiteHeader';
-import { type SiteLang, toUiLang } from '../utils/lang';
+import { type SiteLang } from '../utils/lang';
 
 interface MemoriaPageProps {
   lang: SiteLang;
@@ -30,7 +30,7 @@ export const MemoriaPage: React.FC<MemoriaPageProps> = ({
 }) => {
   const memoriaRef = useRef<HTMLDivElement | null>(null);
   const instanceRef = useRef<MountedMemoria | null>(null);
-  const initialLangRef = useRef<'VI' | 'EN'>(toUiLang(lang));
+  const initialLangRef = useRef<SiteLang>(lang);
   const initialSkipBootRef = useRef<boolean>(skipBoot);
   const initialCardIdRef = useRef<number | null>(selectedCardId);
   const onSelectCardRef = useRef(onSelectCard);
@@ -59,7 +59,7 @@ export const MemoriaPage: React.FC<MemoriaPageProps> = ({
   }, []);
 
   useEffect(() => {
-    instanceRef.current?.setLang(toUiLang(lang));
+    instanceRef.current?.setLang(lang);
   }, [lang]);
 
   useEffect(() => {

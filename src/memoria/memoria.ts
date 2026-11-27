@@ -1,9 +1,10 @@
 
 import { MEMORIA_CARDS, type MemoriaCard } from "./data/cards";
+import type { SiteLang } from "../utils/lang";
 
 export interface MountedMemoria {
   unmount: () => void;
-  setLang: (nextLang: "VI" | "EN") => void;
+  setLang: (nextLang: SiteLang) => void;
   selectCardById: (cardId: number | null) => void;
 }
 
@@ -16,7 +17,7 @@ export interface MemoriaMountOptions {
 
 export function mountMemoria(
   root: HTMLElement,
-  initialLang: "VI" | "EN" = "VI",
+  initialLang: SiteLang = "VI",
   options: MemoriaMountOptions = {}
 ): MountedMemoria {
   if (!root) {
@@ -27,7 +28,7 @@ export function mountMemoria(
     };
   }
 
-  let currentLang: "VI" | "EN" = initialLang;
+  let currentLang: SiteLang = initialLang;
 
   root.innerHTML = `<div id="boot"><pre id="log"></pre></div>
 <div class="top"><h1 id="mem-title">${currentLang === "VI" ? "Tư Niệm" : "Memoria"}</h1><div class="sub" id="count"></div></div>
@@ -128,8 +129,21 @@ export function mountMemoria(
         (!t ||
           c.title.toLowerCase().includes(t) ||
           (c.titleEn && c.titleEn.toLowerCase().includes(t)) ||
+          (c.titleZh && c.titleZh.toLowerCase().includes(t)) ||
           pad(c.id).includes(t))
     );
+  }
+
+  function getCardTitle(c: MemoriaCard): string {
+    if (currentLang === "SCN") return c.titleZh || c.titleEn || c.title;
+    if (currentLang === "EN") return c.titleEn || c.title;
+    return c.title;
+  }
+
+  function getCardDesc(c: MemoriaCard): string {
+    if (currentLang === "SCN") return c.descZh || c.descEn || c.desc;
+    if (currentLang === "EN") return c.descEn || c.desc;
+    return c.desc;
   }
 
   function renderList() {
@@ -138,8 +152,7 @@ export function mountMemoria(
     $("#list").innerHTML = list.length
       ? list
           .map((c, i) => {
-            const rowTitle =
-              currentLang === "EN" && c.titleEn ? c.titleEn : c.title;
+            const rowTitle = getCardTitle(c);
             return `<div class="row${i === cur ? " on" : ""}" role="option" tabindex="-1" data-i="${i}" aria-selected="${i === cur}"><span class="n">${pad(c.id)}</span><span class="t">${rowTitle}</span><span class="m${c.done ? " d" : ""}" title="${c.done ? "Đã dịch" : "Chưa dịch"}"></span></div>`;
           })
           .join("")
@@ -172,17 +185,17 @@ export function mountMemoria(
       v.innerHTML = `<div class="empty">> Chưa chọn tệp nào.</div>`;
       return;
     }
-    const primaryTitle =
-      currentLang === "EN" && c.titleEn ? c.titleEn : c.title;
+    const primaryTitle = getCardTitle(c);
     const englishSubLine =
-      currentLang === "VI" && c.titleEn && c.titleEn !== primaryTitle
+      currentLang !== "EN" && c.titleEn && c.titleEn !== primaryTitle
         ? `<div class="en-sub">${c.titleEn}</div>`
         : "";
+    const cardDesc = getCardDesc(c);
 
     v.innerHTML = `<div class="vb"><div class="media"><div class="a">${art(c)}</div><div class="scan"></div></div>
   <div class="txt"><h2>${primaryTitle}</h2>${englishSubLine}
   <dl class="meta"><dt>Trạng thái</dt><dd>${c.done ? "Đã dịch" : "Chưa dịch"}</dd><dt>Độ hiếm</dt><dd>${c.type === "video" ? "5★" : "4★"}</dd></dl>
-  <p>${c.desc}</p><button class="go" ${c.done ? "" : "disabled"}>${c.done ? "[ ĐỌC THẺ ]" : "[ CHƯA CÓ BẢN DỊCH ]"}</button></div></div>`;
+  <p>${cardDesc}</p><button class="go" ${c.done ? "" : "disabled"}>${c.done ? "[ ĐỌC THẺ ]" : "[ CHƯA CÓ BẢN DỊCH ]"}</button></div></div>`;
     const vid = v.querySelector<HTMLVideoElement>("video");
     if (vid) {
       vid.muted = true;
@@ -327,7 +340,7 @@ export function mountMemoria(
       if (bootRemoveTimeout !== undefined) window.clearTimeout(bootRemoveTimeout);
       if (tt !== undefined) window.clearTimeout(tt);
     },
-    setLang: (nextLang: "VI" | "EN") => {
+    setLang: (nextLang: SiteLang) => {
       if (currentLang === nextLang) return;
       currentLang = nextLang;
       const titleEl = $("#mem-title");

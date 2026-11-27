@@ -3,11 +3,14 @@ export interface MemoriaCard {
   id: number;
   title: string;
   titleEn?: string;
+  titleZh?: string;
   type: "video" | "image";
   done: boolean;
   img: string;
   src: string;
   desc: string;
+  descEn?: string;
+  descZh?: string;
   url: string;
 }
 
@@ -226,6 +229,19 @@ export const MEMORIA_CARDS: MemoriaCard[] = [
     src: "https://res.cloudinary.com/trangsoidamtruong/video/upload/f_auto,q_auto,vc_auto,ac_none,w_720/v1794748318/starfall-sanctuary.mp4",
     desc: "Những đợt biến động dữ dội trong Đường Hầm Không Gian Sâu khiến dị điểm không gian liên tục xuất hiện. Các Thợ Săn được điều động khắp nơi để điều tra xử lí. Với khối lượng công việc dày đặc như hiện tại, việc tôi và Xavier chạm mặt nhau đôi ba phút cũng trở thành một điều hiếm hoi.",
     url: "/memoria/mem_19/dich",
+  },
+  {
+    id: 20,
+    title: "Tuyệt Chiêu Lông Xù",
+    titleEn: "Floof Attack",
+    titleZh: "茸毛攻势",
+    type: "video",
+    done: false,
+    img: "https://res.cloudinary.com/trangsoidamtruong/video/upload/so_0,f_webp,q_auto,w_720/v1795766506/floof-attack.webp",
+    src: "https://res.cloudinary.com/trangsoidamtruong/video/upload/f_auto,q_auto,vc_auto,ac_none,w_720/v1795766506/floof-attack.mp4",
+    desc: "Tôi và Xavier đã chơi Bài Mèo liên tục mấy ngày, bỗng nhiên chỉ sau một đêm, anh ấy lại mọc ra đôi tai mèo. Sau khi xác nhận thay đổi này không gây ra ảnh hưởng tiêu cực gì, Xavier dường như rất thích thú với chuyện này…",
+    descZh: "我和沈星回连打了很久喵喵牌，他忽然一夜之间长出了猫耳。在确认这个变化不会带来什么负面影响之后，沈星回好像有点乐在其中了……",
+    url: "/memoria/mem_20/dich",
   },
 ];
 
