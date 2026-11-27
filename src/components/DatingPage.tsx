@@ -43,43 +43,31 @@ const DATING_TABS = [
     id: 'BY YOUR SIDE',
     labelVI: 'Kề bên người',
     labelEN: 'By your side',
-    subtitleVI: '> Chọn tệp để giải mã.',
-    subtitleEN: '> Select a file to decode.',
   },
   {
     id: 'FALLING FOR YOU',
     labelVI: 'Ước hẹn rung động',
     labelEN: 'Falling for you',
-    subtitleVI: '> Chọn tệp để giải mã.',
-    subtitleEN: '> Select a file to decode.',
   },
   {
     id: 'ANECDOTES',
     labelVI: 'Giai thoại',
     labelEN: 'Anecdotes',
-    subtitleVI: '> Chọn tệp để giải mã.',
-    subtitleEN: '> Select a file to decode.',
   },
   {
     id: 'JOURNAL',
     labelVI: 'Sổ tay',
     labelEN: 'Journal',
-    subtitleVI: '> Chọn tệp để giải mã.',
-    subtitleEN: '> Select a file to decode.',
   },
   {
     id: 'PLAYTIME',
     labelVI: 'Dạo chơi',
     labelEN: 'Playtime',
-    subtitleVI: '> Chọn tệp để giải mã.',
-    subtitleEN: '> Select a file to decode.',
   },
   {
     id: 'PHOTO STUDIO',
     labelVI: 'Chụp ảnh',
     labelEN: 'Photo studio',
-    subtitleVI: '> Chọn tệp để giải mã.',
-    subtitleEN: '> Select a file to decode.',
   },
 ] as const;
 
@@ -586,8 +574,6 @@ export const DatingPage: React.FC<DatingPageProps> = ({
     DATING_TABS.find((t) => t.id === activeSubTab) ?? DATING_TABS[1];
   const activeTabTitle =
     lang === 'VI' ? activeTabObj.labelVI : activeTabObj.labelEN;
-  const activeTabSubtitle =
-    lang === 'VI' ? activeTabObj.subtitleVI : activeTabObj.subtitleEN;
 
   if (isTenderMomentsPageOpen) {
     return (
@@ -727,14 +713,11 @@ export const DatingPage: React.FC<DatingPageProps> = ({
       {/* MAIN CONTENT AREA */}
       <div className="relative z-10 flex flex-1 min-h-0 flex-col">
         <div className="wrap flex flex-1 min-h-0 flex-col justify-center py-4 sm:py-[clamp(10px,1.8dvh,24px)]">
-          {/* Page Title & Command-line Subtitle */}
+          {/* Page Title */}
           <div className="mb-4 sm:mb-[clamp(10px,1.8dvh,22px)] shrink-0">
             <h1 className="font-[var(--font-mono)] text-2xl sm:text-[clamp(24px,3.6dvh,38px)] font-bold tracking-[-0.02em] text-[var(--text-1)] leading-tight">
               {activeTabTitle}
             </h1>
-            <p className="mt-1 sm:mt-[clamp(3px,0.6dvh,8px)] font-[var(--font-sans)] text-xs sm:text-[13px] md:text-[14px] tracking-[0.01em] text-[var(--text-2)]">
-              {activeTabSubtitle}
-            </p>
           </div>
 
           {/* Cards Grid:
