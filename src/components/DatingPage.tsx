@@ -19,10 +19,7 @@ const ByYourSidePage = lazy(() =>
   loadByYourSidePage().then((m) => ({ default: m.ByYourSidePage }))
 );
 
-const loadAnecdoteReaderPage = () => import('./AnecdoteReaderPage');
-const AnecdoteReaderPage = lazy(() =>
-  loadAnecdoteReaderPage().then((m) => ({ default: m.AnecdoteReaderPage }))
-);
+import { AnecdoteReaderPage } from './AnecdoteReaderPage';
 
 interface DatingPageProps {
   lang: 'VI' | 'EN' | 'SCN';
@@ -33,7 +30,10 @@ interface DatingPageProps {
   isTenderMomentsOpen?: boolean;
   activeMemoriaCardId?: number | null;
   skipTransition?: boolean;
-  onNavigate?: (slug: string) => void;
+  onNavigate?: (
+    slug: string,
+    opts?: { replace?: boolean; skipRouterTransition?: boolean }
+  ) => void;
   onToggleLang?: () => void;
   onBackHome: () => void;
 }
@@ -187,9 +187,42 @@ const FALLING_FOR_YOU_CARDS: AnecdoteCard[] = [
       'Thánh đường cổ kính dưới ánh trăng bạc, nơi huyền thoại vượt qua hàng vạn năm ánh sáng bắt đầu và khắc ghi lời thề vĩnh cửu.',
     summaryEN:
       'An ancient moonlit cathedral where a myth spanning ten thousand light-years unfolds and etches an eternal vow.',
-    disabled: true,
+    disabled: false,
   },
 ];
+
+const MYTH_BG_VIDEO_SRC =
+  'https://res.cloudinary.com/trangsoidamtruong/video/upload/v1795877801/myth-lightseeker.mp4';
+const MYTH_LUMIERE_VIDEO_SRC =
+  'https://res.cloudinary.com/trangsoidamtruong/video/upload/v1795875242/myth-lumiere.mp4';
+const MYTH_KING_VIDEO_SRC =
+  'https://res.cloudinary.com/trangsoidamtruong/video/upload/v1795876571/myth-king.mp4';
+const MYTH_TRANSITION_VIDEO_SRC =
+  'https://res.cloudinary.com/trangsoidamtruong/video/upload/v1795868559/myths-transition.webm';
+
+const MYTH_ITEMS = [
+  {
+    k: 'Kiếp I',
+    t: 'Sao băng nơi đầu ngón tay',
+    yr: 'NĂM ???',
+    log: 'Khi hoa Tinh Thần nở rộ, kẻ viễn du sẽ trở về cố hương.',
+    video: MYTH_BG_VIDEO_SRC,
+  },
+  {
+    k: 'Kiếp II',
+    t: 'Đêm tàn hửng sáng',
+    yr: 'HIỆN TẠI',
+    log: 'Khi bóng đêm lại bao trùm Linkon, liệu ánh trăng ở đại nạn năm nào có thể xua tan mây mù lần nữa?',
+    video: MYTH_LUMIERE_VIDEO_SRC,
+  },
+  {
+    k: 'Kiếp III',
+    t: 'Nơi muôn sao thất lạc',
+    yr: 'NĂM ???+1',
+    log: 'Đây là hồi kết của Philos, và cũng là câu chuyện cuộc đời tôi.',
+    video: MYTH_KING_VIDEO_SRC,
+  },
+] as const;
 
 const PHOTO_STUDIO_CARDS: AnecdoteCard[] = [
   {
@@ -469,6 +502,9 @@ export const DatingPage: React.FC<DatingPageProps> = ({
   const [internalTenderMomentsOpen, setInternalTenderMomentsOpen] = useState<boolean>(
     Boolean(externalTenderMomentsOpen)
   );
+  const [isMythsOpen, setIsMythsOpen] = useState<boolean>(
+    externalCardId === 'ffy-3'
+  );
 
   const activeSubTab: DatingSubTab = externalSubTab ?? internalSubTab;
   const currentCardId: string | null =
@@ -479,15 +515,444 @@ export const DatingPage: React.FC<DatingPageProps> = ({
     externalTenderMomentsOpen !== undefined
       ? externalTenderMomentsOpen
       : internalTenderMomentsOpen;
+  const isMythsActive: boolean = isMythsOpen || currentCardId === 'ffy-3';
 
   const activeAnecdoteId =
     currentCardId && READABLE_ANECDOTE_IDS.has(currentCardId)
       ? currentCardId
       : null;
   const selectedCard: AnecdoteCard | null =
-    currentCardId && !activeAnecdoteId
+    currentCardId && !activeAnecdoteId && currentCardId !== 'ffy-3'
       ? ALL_DATING_CARDS.find((c) => c.id === currentCardId) ?? null
       : null;
+
+  // Full-screen Myth Selector (#s2) Refs & Imperative Controller matching the demo design
+  const s2Ref = useRef<HTMLElement | null>(null);
+  const bgRef = useRef<HTMLDivElement | null>(null);
+  const vwRef = useRef<HTMLDivElement | null>(null);
+  const vRef = useRef<HTMLVideoElement | null>(null);
+  const imRef = useRef<HTMLDivElement | null>(null);
+  const flRef = useRef<HTMLDivElement | null>(null);
+  const tvRef = useRef<HTMLVideoElement | null>(null);
+  const rdRef = useRef<HTMLDivElement | null>(null);
+  const rnRef = useRef<HTMLElement | null>(null);
+  const rgRef = useRef<HTMLElement | null>(null);
+  const tRef = useRef<HTMLHeadingElement | null>(null);
+  const dRef = useRef<HTMLParagraphElement | null>(null);
+  const goRef = useRef<HTMLButtonElement | null>(null);
+  const spRef = useRef<HTMLDivElement | null>(null);
+  const toastRef = useRef<HTMLDivElement | null>(null);
+
+  const mythCurRef = useRef<number>(0);
+  const mythBusyRef = useRef<boolean>(false);
+  const mythOpenStateRef = useRef<boolean>(false);
+  const mythCtRef = useRef<number>(0);
+  const mythToastTimerRef = useRef<number | null>(null);
+  const mythTimersRef = useRef<number[]>([]);
+  const mythWheelTimeRef = useRef<number>(0);
+
+  const clearMythTimers = useCallback(() => {
+    mythTimersRef.current.forEach((id) => window.clearTimeout(id));
+    mythTimersRef.current = [];
+  }, []);
+
+  const addMythTimeout = useCallback((fn: () => void, ms: number) => {
+    const id = window.setTimeout(fn, ms);
+    mythTimersRef.current.push(id);
+    return id;
+  }, []);
+
+  const fillMyth = useCallback((i: number) => {
+    const m = MYTH_ITEMS[i];
+    if (!m) return;
+    if (s2Ref.current) {
+      s2Ref.current.dataset.k = String(i + 1);
+    }
+    if (vRef.current && vRef.current.dataset.mythSrc !== m.video) {
+      vRef.current.dataset.mythSrc = m.video;
+      vRef.current.src = m.video;
+      vRef.current.load();
+    }
+    if (tRef.current) {
+      tRef.current.textContent = m.t;
+    }
+    if (dRef.current) {
+      dRef.current.textContent = m.log;
+    }
+    if (spRef.current) {
+      const nodes = spRef.current.querySelectorAll('button.n');
+      nodes.forEach((n, j) => n.classList.toggle('on', j === i));
+    }
+    if (goRef.current) {
+      goRef.current.disabled = false;
+    }
+  }, []);
+
+  const paintMythCounter = useCallback((t: number) => {
+    const rn = rnRef.current;
+    const rg = rgRef.current;
+    if (!rn || !rg) return;
+
+    const cl = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+    const rr = () => (Math.random() * 10) | 0;
+    const RN = (a: number, b: number) => a + Math.random() * (b - a);
+
+    let M = 0;
+    let e = 0;
+    let ro = 0;
+
+    if (t < 0.9) {
+      M = 6.51;
+      e = Math.round(30 * (1 - Math.pow(cl(t / 0.9), 1.15)));
+      if (Math.random() < 0.25) {
+        e = Math.max(0, e + Math.round(RN(-3, 3)));
+      }
+    } else if (t < 1) {
+      M = 6.5;
+      e = 0;
+    } else {
+      const A = 1 - cl((t - 1.3) / 1);
+      M =
+        6.51 * (1 - Math.pow(cl((t - 1) / 1.3), 1.3)) +
+        RN(-0.7, 0.7) * A * (t > 1.3 ? 1 : 0);
+      e =
+        t < 1.3
+          ? Math.round((97 * (t - 1)) / 0.3)
+          : Math.round(97 * (1 - cl(t - 1.3)) + RN(-14, 14) * A);
+      ro = 1;
+    }
+
+    if (t >= 2.3) {
+      M = 0;
+      e = 0;
+      ro = 0;
+    }
+
+    M = Math.max(0, M);
+    e = cl(e, 0, 99);
+
+    let s = ro
+      ? `${Math.floor(M)}.${Math.floor(M * 10) % 10}${rr()}`
+      : M.toFixed(2);
+    s += 'E' + String(e).padStart(2, '\u00a0');
+
+    rn.innerHTML = [...s]
+      .map((c, i) => (ro && i >= 2 && i !== 4 ? `<span class="ro">${c}</span>` : c))
+      .join('');
+
+    const g = t < 2.3 && Math.random() < (ro ? 0.3 : 0.08);
+    rn.style.transform = g
+      ? `translate(${RN(-4, 4)}px,${RN(-2, 2)}px) skewX(${RN(-6, 6)}deg)`
+      : '';
+    rn.style.textShadow = g
+      ? `${RN(-3, -1)}px 0 rgba(255,70,110,.45),${RN(1, 3)}px 0 rgba(70,220,255,.45)`
+      : '';
+
+    if (g && Math.random() < 0.2) {
+      rg.textContent = `${rr()}.${rr()}${rr()}E${String(Math.round(RN(0, 97))).padStart(
+        2,
+        '\u00a0'
+      )}`;
+      rg.style.transform = `translate(${RN(-4, 4)}px,${RN(-8, 8)}px)`;
+      rg.style.opacity = '0.25';
+    } else {
+      rg.style.opacity = '0';
+    }
+  }, []);
+
+  const countMythCounter = useCallback(() => {
+    const id = ++mythCtRef.current;
+    const t0 = performance.now();
+    const frame = (now: number) => {
+      if (id !== mythCtRef.current) return;
+      const t = (now - t0) / 1400;
+      paintMythCounter(Math.min(t, 2.4));
+      if (t < 2.4) {
+        requestAnimationFrame(frame);
+      }
+    };
+    frame(t0);
+  }, [paintMythCounter]);
+
+  const jumpMyth = useCallback(
+    (i: number) => {
+      if (mythBusyRef.current || i === mythCurRef.current) return;
+      const vw = vwRef.current;
+      const v = vRef.current;
+      if (!vw || !v) return;
+
+      mythBusyRef.current = true;
+
+      const fadeOut = vw.animate([{ opacity: 1 }, { opacity: 0 }], {
+        duration: 350,
+        easing: 'ease-out',
+        fill: 'forwards',
+      });
+
+      addMythTimeout(() => {
+        vw.style.opacity = '0';
+        fadeOut.cancel();
+
+        mythCurRef.current = i;
+        fillMyth(i);
+        v.currentTime = 0;
+        v.play().catch(() => {});
+
+        let revealed = false;
+        const reveal = () => {
+          if (revealed) return;
+          revealed = true;
+          v.onloadeddata = null;
+          vw.style.opacity = '1';
+          vw.animate([{ opacity: 0 }, { opacity: 1 }], {
+            duration: 450,
+            easing: 'ease-in-out',
+          });
+          addMythTimeout(() => {
+            mythBusyRef.current = false;
+          }, 450);
+        };
+
+        if (v.readyState >= 2) {
+          reveal();
+        } else {
+          v.onloadeddata = reveal;
+          addMythTimeout(reveal, 350);
+        }
+      }, 360);
+    },
+    [addMythTimeout, fillMyth]
+  );
+
+  const openMythSelector = useCallback(() => {
+    if (mythBusyRef.current || mythOpenStateRef.current) return;
+    const s2 = s2Ref.current;
+    const bg = bgRef.current;
+    const vw = vwRef.current;
+    const v = vRef.current;
+    const im = imRef.current;
+    const tv = tvRef.current;
+    const rd = rdRef.current;
+    if (!s2 || !bg || !vw || !v || !im || !tv || !rd) return;
+
+    clearMythTimers();
+    mythBusyRef.current = true;
+    mythOpenStateRef.current = true;
+    setIsMythsOpen(true);
+
+    s2.classList.add('open');
+    mythCurRef.current = 0;
+    fillMyth(0);
+    v.currentTime = 0;
+    v.pause();
+    vw.style.opacity = '0';
+    tv.style.transition = 'none';
+    tv.style.opacity = '0';
+    im.style.opacity = '0';
+
+    rd.getAnimations().forEach((x) => x.cancel());
+    rd.style.opacity = '0';
+    paintMythCounter(0);
+
+    document.body.classList.add('cold');
+    bg.style.transition = 'opacity .45s ease-out';
+    bg.style.opacity = '1';
+
+    let a = 0;
+    let b = 0;
+    let rdFaded = 0;
+    const done = () => {
+      tv.onplaying = null;
+      if (!a) {
+        a = 1;
+        v.currentTime = 0;
+        v.play().catch(() => {});
+      }
+      vw.style.opacity = '1';
+      tv.style.opacity = '0';
+      mythCtRef.current++;
+      rd.getAnimations().forEach((x) => x.cancel());
+      rd.style.opacity = '0';
+      if (!b) {
+        b = 1;
+        s2.classList.add('live');
+      }
+      mythBusyRef.current = false;
+    };
+
+    tv.ontimeupdate = () => {
+      const t = tv.currentTime;
+      if (!rdFaded && t > 2.2) {
+        rdFaded = 1;
+        rd.animate([{ opacity: 1 }, { opacity: 0 }], {
+          duration: 350,
+          fill: 'forwards',
+        });
+      }
+      if (!a && t > 2.55) {
+        a = 1;
+        vw.style.opacity = '1';
+        v.currentTime = 0;
+        v.play().catch(() => {});
+      }
+      if (!b && t > 3.2) {
+        b = 1;
+        s2.classList.add('live');
+      }
+    };
+    tv.onended = done;
+    tv.onerror = done;
+
+    // 1. Start counter on pure black background
+    addMythTimeout(() => {
+      rd.animate([{ opacity: 0 }, { opacity: 1 }], {
+        duration: 250,
+        fill: 'forwards',
+      });
+      countMythCounter();
+    }, 350);
+
+    // 2. Fade in sword transition video after ~1.35s of black background
+    // so by the time the counter jumps near 0 (~3.35s), tv is already 2.0s in
+    addMythTimeout(() => {
+      tv.currentTime = 0;
+      tv.style.transition = 'opacity .5s ease-out';
+      tv.style.opacity = '1';
+      const pr = tv.play();
+      if (pr && typeof pr.catch === 'function') {
+        pr.catch(done);
+      }
+    }, 1350);
+  }, [addMythTimeout, clearMythTimers, countMythCounter, fillMyth, paintMythCounter]);
+
+  const closeMythSelector = useCallback(() => {
+    if (!mythOpenStateRef.current) return;
+    const s2 = s2Ref.current;
+    const bg = bgRef.current;
+    const vw = vwRef.current;
+    const v = vRef.current;
+    const tv = tvRef.current;
+    const rd = rdRef.current;
+    if (!s2 || !bg || !vw || !v || !tv || !rd) return;
+
+    clearMythTimers();
+    mythBusyRef.current = true;
+    mythCtRef.current++;
+    s2.classList.remove('live');
+    tv.ontimeupdate = null;
+    tv.onplaying = null;
+    tv.onended = null;
+    tv.onerror = null;
+    tv.pause();
+    tv.style.opacity = '0';
+    rd.getAnimations().forEach((x) => x.cancel());
+    rd.style.opacity = '0';
+
+    document.body.classList.remove('cold');
+    bg.style.transition = 'opacity .45s ease-out';
+    bg.style.opacity = '0';
+
+    vw.animate([{ opacity: 1 }, { opacity: 0 }], {
+      duration: 450,
+      fill: 'forwards',
+    });
+
+    setIsMythsOpen(false);
+    setInternalCardId(null);
+    if (onNavigate) {
+      onNavigate('dating/falling-for-you', { skipRouterTransition: true });
+    }
+
+    addMythTimeout(() => {
+      s2.classList.remove('open');
+      v.pause();
+      vw.getAnimations().forEach((x) => x.cancel());
+      vw.style.opacity = '0';
+      mythBusyRef.current = false;
+      mythOpenStateRef.current = false;
+    }, 480);
+  }, [addMythTimeout, clearMythTimers, onNavigate]);
+
+  const handleEnterMythClick = useCallback(() => {
+    const t = toastRef.current;
+    if (!t) return;
+    const currentMyth = MYTH_ITEMS[mythCurRef.current] ?? MYTH_ITEMS[0];
+    t.textContent = `Demo: tại đây bay xuyên vào trang chọn chương của ${currentMyth.k}`;
+    t.style.opacity = '1';
+    if (mythToastTimerRef.current !== null) {
+      window.clearTimeout(mythToastTimerRef.current);
+    }
+    mythToastTimerRef.current = window.setTimeout(() => {
+      if (toastRef.current) {
+        toastRef.current.style.opacity = '0';
+      }
+    }, 2600);
+  }, []);
+
+  // Open Myth selector automatically if navigating directly to /dating/falling-for-you/ffy3
+  useEffect(() => {
+    if (currentCardId === 'ffy-3' && !mythOpenStateRef.current) {
+      openMythSelector();
+    }
+  }, [currentCardId, openMythSelector]);
+
+  // Keyboard & mouse wheel navigation inside #s2 when live
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      const s2 = s2Ref.current;
+      if (!s2 || !s2.classList.contains('live')) return;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        jumpMyth(Math.min(mythCurRef.current + 1, MYTH_ITEMS.length - 1));
+      } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        jumpMyth(Math.max(mythCurRef.current - 1, 0));
+      } else if (e.key === 'Escape') {
+        e.stopPropagation();
+        e.preventDefault();
+        closeMythSelector();
+      }
+    };
+
+    const onWheel = (e: WheelEvent) => {
+      const s2 = s2Ref.current;
+      if (
+        !s2 ||
+        !s2.classList.contains('live') ||
+        Date.now() - mythWheelTimeRef.current < 1100
+      ) {
+        return;
+      }
+      mythWheelTimeRef.current = Date.now();
+      jumpMyth(
+        Math.max(
+          0,
+          Math.min(
+            MYTH_ITEMS.length - 1,
+            mythCurRef.current + (e.deltaY > 0 ? 1 : -1)
+          )
+        )
+      );
+    };
+
+    window.addEventListener('keydown', onKeyDown, { capture: true });
+    window.addEventListener('wheel', onWheel, { passive: true });
+    return () => {
+      window.removeEventListener('keydown', onKeyDown, { capture: true });
+      window.removeEventListener('wheel', onWheel);
+    };
+  }, [closeMythSelector, jumpMyth]);
+
+  // Cleanup timers and body.cold on unmount
+  useEffect(() => {
+    return () => {
+      clearMythTimers();
+      if (mythToastTimerRef.current !== null) {
+        window.clearTimeout(mythToastTimerRef.current);
+      }
+      document.body.classList.remove('cold');
+    };
+  }, [clearMythTimers]);
 
   const handleSelectSubTab = useCallback(
     (nextTab: DatingSubTab) => {
@@ -686,27 +1151,54 @@ export const DatingPage: React.FC<DatingPageProps> = ({
 
       {/* SHARED HEADER & SUB-TAB BAR */}
       <SiteHeader
-        breadcrumbs={[
-          {
-            label: lang === 'VI' ? 'TSDT' : 'MOONSTRIDE',
-            onClick: onBackHome,
-          },
-          {
-            label: lang === 'VI' ? 'HẸN HÒ' : 'DATING',
-          },
-        ]}
+        breadcrumbs={
+          isMythsActive
+            ? [
+                {
+                  label: lang === 'VI' ? 'TSDT' : 'MOONSTRIDE',
+                  onClick: () => {
+                    document.body.classList.remove('cold');
+                    onBackHome();
+                  },
+                },
+                {
+                  label: lang === 'VI' ? 'HẸN HÒ' : 'DATING',
+                  onClick: closeMythSelector,
+                },
+                {
+                  label: lang === 'VI' ? 'TRUYỀN THUYẾT' : 'MYTHS',
+                },
+              ]
+            : [
+                {
+                  label: lang === 'VI' ? 'TSDT' : 'MOONSTRIDE',
+                  onClick: onBackHome,
+                },
+                {
+                  label: lang === 'VI' ? 'HẸN HÒ' : 'DATING',
+                },
+              ]
+        }
         langLabel={onToggleLang ? lang : undefined}
         langTitle={lang === 'VI' ? 'Switch to English' : 'Chuyển sang Tiếng Việt'}
         langAriaLabel={lang === 'VI' ? 'Switch to English' : 'Chuyển sang Tiếng Việt'}
         onToggleLang={onToggleLang}
-        subTabs={DATING_TABS.map((tab) => ({
-          id: tab.id,
-          label: lang === 'VI' ? tab.labelVI : tab.labelEN,
-        }))}
-        activeSubTabId={activeSubTab}
-        onSelectSubTab={(id) => {
-          handleSelectSubTab(id as DatingSubTab);
-        }}
+        subTabs={
+          isMythsActive
+            ? undefined
+            : DATING_TABS.map((tab) => ({
+                id: tab.id,
+                label: lang === 'VI' ? tab.labelVI : tab.labelEN,
+              }))
+        }
+        activeSubTabId={isMythsActive ? undefined : activeSubTab}
+        onSelectSubTab={
+          isMythsActive
+            ? undefined
+            : (id) => {
+                handleSelectSubTab(id as DatingSubTab);
+              }
+        }
         subTabsAriaLabel="Dating Sub Navigation"
       />
 
@@ -745,9 +1237,7 @@ export const DatingPage: React.FC<DatingPageProps> = ({
                   onMouseEnter={() => {
                     if (isCardDisabled) return;
                     soundFx.playHover();
-                    if (READABLE_ANECDOTE_IDS.has(card.id)) {
-                      loadAnecdoteReaderPage();
-                    } else if (card.id === 'ffy-2') {
+                    if (card.id === 'ffy-2') {
                       loadMemoriaPage();
                     } else if (card.id === 'bys-2') {
                       loadByYourSidePage();
@@ -776,6 +1266,20 @@ export const DatingPage: React.FC<DatingPageProps> = ({
                       setInternalMemoriaOpen(true);
                       if (onNavigate) {
                         onNavigate('dating/falling-for-you/memoria');
+                      }
+                      return;
+                    }
+                    if (
+                      card.id === 'ffy-3' ||
+                      (activeSubTab === 'FALLING FOR YOU' &&
+                        (card.titleEN === 'Myths' || card.titleVI === 'Truyền Thuyết'))
+                    ) {
+                      setInternalCardId('ffy-3');
+                      openMythSelector();
+                      if (onNavigate) {
+                        onNavigate('dating/falling-for-you/ffy3', {
+                          skipRouterTransition: true,
+                        });
                       }
                       return;
                     }
@@ -890,6 +1394,89 @@ export const DatingPage: React.FC<DatingPageProps> = ({
           </div>
         </div>
       )}
+
+      {/* Full-Screen Myth Selection Overlay (#s2) */}
+      <section
+        id="s2"
+        ref={s2Ref}
+        data-k="1"
+        aria-label={lang === 'VI' ? 'Chọn myth' : 'Select myth'}
+      >
+        <div id="bg" ref={bgRef} />
+        <div id="vw" ref={vwRef}>
+          <video
+            id="v"
+            ref={vRef}
+            src={MYTH_BG_VIDEO_SRC}
+            muted
+            loop
+            playsInline
+            autoPlay
+          />
+          <div className="shade" />
+        </div>
+        <div className="scan" />
+        <div
+          id="im"
+          ref={imRef}
+          style={{
+            backgroundImage: 'url(/assets/aistudio/fallingforyou3_8f1d3a70.webp)',
+          }}
+        />
+        <div id="fl" ref={flRef} />
+        <video
+          id="tv"
+          ref={tvRef}
+          src={MYTH_TRANSITION_VIDEO_SRC}
+          muted
+          playsInline
+          preload="auto"
+        />
+        <div id="rd" ref={rdRef}>
+          <span>-</span>
+          <span className="w">
+            <b id="rn" ref={rnRef}>
+              6.51E30
+            </b>
+            <b id="rg" ref={rgRef} />
+          </span>
+          <span>
+            ly<sup>3</sup>
+          </span>
+          <span>-</span>
+        </div>
+        <div className="ui">
+          <div className="txt">
+            <h2 id="t" ref={tRef} />
+            <div className="myth-rule" aria-hidden="true" />
+            <p id="d" ref={dRef} />
+            <button
+              id="go"
+              ref={goRef}
+              type="button"
+              onMouseEnter={() => soundFx.playHover()}
+              onClick={() => {
+                soundFx.playSelect();
+                handleEnterMythClick();
+              }}
+            >
+              Xem
+            </button>
+          </div>
+          <div id="sp" ref={spRef}>
+            {MYTH_ITEMS.map((m, i) => (
+              <button
+                key={m.k}
+                type="button"
+                className={i === 0 ? 'n on' : 'n'}
+                aria-label={`${m.k} ${m.t}`}
+                onClick={() => jumpMyth(i)}
+              />
+            ))}
+          </div>
+        </div>
+        <div id="toast" ref={toastRef} />
+      </section>
     </div>
   );
 };

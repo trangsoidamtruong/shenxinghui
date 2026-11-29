@@ -253,7 +253,11 @@ function mountExhibitionTerminal(
 
   const I: ArchiveEntry[] = [
     { r: 'fanart', d: { vi: 'Tranh vẽ của người hâm mộ.', en: 'Artwork drawn by fans.' } },
-    { r: 'fangame', d: { vi: 'Những trò chơi do người hâm mộ làm.', en: 'Games made by fans.' }, disabled: true },
+    {
+      r: 'fangame',
+      d: { vi: 'Những trò chơi do người hâm mộ làm.', en: 'Games made by fans.' },
+      disabled: true,
+    },
     {
       r: 'fanfic',
       d: {

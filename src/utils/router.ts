@@ -343,8 +343,8 @@ export const SLUG_MAP: Record<string, RouteConfigEntry> = {
     parentSlug: 'dating/falling-for-you',
     hasTransition: false,
     transitionDurationMs: 0,
-    titleVI: `Thần Thoại · Ước hẹn rung động | ${SITE_TITLE_VI}`,
-    titleEN: `Myth · Falling For You | ${SITE_TITLE_EN}`,
+    titleVI: `Truyền Thuyết · Ước hẹn rung động | ${SITE_TITLE_VI}`,
+    titleEN: `Myths · Falling For You | ${SITE_TITLE_EN}`,
   },
 
   'dating/anecdotes': {
@@ -562,8 +562,8 @@ export const SLUG_MAP: Record<string, RouteConfigEntry> = {
   },
   'gallery/fangame': {
     slug: 'gallery/fangame',
-    domId: 'page-fangame',
-    page: 'fangame',
+    domId: 'view-gallery-fangame',
+    page: 'gallery',
     parentSlug: 'gallery',
     hasTransition: false,
     transitionDurationMs: 0,
@@ -1042,7 +1042,6 @@ const TEMPORARILY_DISABLED_SLUGS = new Set([
 const TEMPORARILY_DISABLED_DATING_CARDS = new Set([
   'dating/by-your-side/bys1',
   'dating/falling-for-you/ffy1',
-  'dating/falling-for-you/ffy3',
   'dating/journal/jn1',
   'dating/journal/jn2',
   'dating/playtime/pt1',
@@ -1053,8 +1052,7 @@ const TEMPORARILY_DISABLED_DATING_CARDS = new Set([
   'dating/photo-studio/ps4',
 ]);
 
-const TEMPORARILY_DISABLED_GALLERY_ITEMS = new Set([
-  'gallery/fangame',
+const TEMPORARILY_DISABLED_GALLERY_ITEMS = new Set<string>([
 ]);
 
 export function resolveHashRoute(

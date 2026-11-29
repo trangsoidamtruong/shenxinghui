@@ -271,6 +271,17 @@ export const AnecdoteReaderPage: React.FC<AnecdoteReaderPageProps> = ({
       id={`view-dating-${anecdote.id}`}
       className="relative z-20 flex h-full w-full flex-col overflow-hidden bg-[var(--void)] text-[var(--text-1)]"
     >
+      {anecdote.bgmUrl && (
+        <audio
+          ref={bgmAudioRef}
+          src={anecdote.bgmUrl}
+          autoPlay
+          loop
+          preload="auto"
+          className="hidden"
+        />
+      )}
+
       {/* Subtle atmospheric radial glow behind the reading layout */}
       <div
         className="pointer-events-none fixed inset-0 z-0 opacity-60"

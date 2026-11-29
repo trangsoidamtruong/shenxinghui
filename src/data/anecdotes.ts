@@ -1508,6 +1508,8 @@ export const ANECDOTE_ENTRIES: Record<string, AnecdoteEntry> = {
     coverImage: '/assets/aistudio/anec4_54b2635d.webp',
     titleVI: 'Tiếng Vọng Từ Tàn Tích',
     titleEN: 'Echoes of the Ruins',
+    bgmUrl:
+      'https://res.cloudinary.com/trangsoidamtruong/video/upload/v1795779272/echoes-of-the-ruins.mp3',
     chapters: [
       {
         id: '01',

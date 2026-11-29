@@ -1031,7 +1031,7 @@ export default function App() {
                 isTenderMomentsOpen={Boolean(activeRoute.tenderMomentsOpen)}
                 activeMemoriaCardId={activeRoute.memoriaCardId ?? null}
                 skipTransition={skipChildTransition}
-                onNavigate={(slug) => navigateTo(slug)}
+                onNavigate={(slug, opts) => navigateTo(slug, opts)}
                 onToggleLang={toggleLang}
                 onBackHome={() => navigateTo('home')}
               />
