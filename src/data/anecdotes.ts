@@ -27,7 +27,7 @@ export const ANECDOTE_ENTRIES: Record<string, AnecdoteEntry> = {
   'anec-1': {
     id: 'anec-1',
     slug: 'dating/anecdotes/anec1',
-    coverImage: '/assets/aistudio/anec1_1db1b7ec.webp',
+    coverImage: '/assets/media/anec1_1db1b7ec.webp',
     titleVI: 'Kỳ Nghỉ Đặc Biệt',
     titleEN: 'A Special Vacation',
     bgmUrl:
@@ -479,7 +479,7 @@ export const ANECDOTE_ENTRIES: Record<string, AnecdoteEntry> = {
   'anec-2': {
     id: 'anec-2',
     slug: 'dating/anecdotes/anec2',
-    coverImage: '/assets/aistudio/anec2_f9b49633.webp',
+    coverImage: '/assets/media/anec2_f9b49633.webp',
     titleVI: 'Thoáng Qua',
     titleEN: 'Passing By',
     bgmUrl:
@@ -1224,7 +1224,7 @@ export const ANECDOTE_ENTRIES: Record<string, AnecdoteEntry> = {
   'anec-3': {
     id: 'anec-3',
     slug: 'dating/anecdotes/anec3',
-    coverImage: '/assets/aistudio/anec3_e3831a87.webp',
+    coverImage: '/assets/media/anec3_e3831a87.webp',
     titleVI: 'Khi Sao Băng Rơi',
     titleEN: 'When Shooting Stars Fall',
     bgmUrl:
@@ -1505,7 +1505,7 @@ export const ANECDOTE_ENTRIES: Record<string, AnecdoteEntry> = {
   'anec-4': {
     id: 'anec-4',
     slug: 'dating/anecdotes/anec4',
-    coverImage: '/assets/aistudio/anec4_54b2635d.webp',
+    coverImage: '/assets/media/anec4_54b2635d.webp',
     titleVI: 'Tiếng Vọng Từ Tàn Tích',
     titleEN: 'Echoes of the Ruins',
     bgmUrl:

@@ -70,7 +70,7 @@ let cachedArtDataPromise: Promise<ArtDataMap | null> | null = null;
 
 export function fetchArtDataLazy(): Promise<ArtDataMap | null> {
   if (!cachedArtDataPromise) {
-    cachedArtDataPromise = fetch('/assets/aistudio/trien-lam-artdata.json')
+    cachedArtDataPromise = fetch('/assets/media/trien-lam-artdata.json')
       .then((res) => (res.ok ? (res.json() as Promise<ArtDataMap>) : null))
       .catch(() => null);
   }

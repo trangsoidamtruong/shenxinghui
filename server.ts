@@ -97,7 +97,7 @@ async function startServer() {
             res.setHeader('Cache-Control', 'no-cache');
           } else if (
             normalized.includes('/assets/') &&
-            !normalized.includes('/assets/aistudio/')
+            !normalized.includes('/assets/media/')
           ) {
             // Content-hashed Vite JS/CSS bundles can be cached immutably for 1 year
             res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');

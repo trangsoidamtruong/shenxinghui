@@ -68,7 +68,7 @@ export const CONTACT_APPS: ContactAppConfig[] = [
           vi: 'Trạm Chuyển Tiếp',
           en: 'Relay Station',
         },
-        banner: '/assets/aistudio/2026-14_94413d6b.webp',
+        banner: '/assets/media/2026-14_94413d6b.webp',
         unread: true,
         body: {
           vi: [
@@ -116,7 +116,7 @@ export const CONTACT_APPS: ContactAppConfig[] = [
           vi: 'Bản Tin Đêm Sao',
           en: 'Starry Night Bulletin',
         },
-        banner: '/assets/aistudio/2026-15_0e1c69bf.webp',
+        banner: '/assets/media/2026-15_0e1c69bf.webp',
         unread: true,
         body: {
           vi: [
@@ -164,7 +164,7 @@ export const CONTACT_APPS: ContactAppConfig[] = [
           vi: 'Nhật Ký Nhiệm Vụ',
           en: 'Mission Logbook',
         },
-        banner: '/assets/aistudio/2026-17_87503d5e.webp',
+        banner: '/assets/media/2026-17_87503d5e.webp',
         unread: false,
         body: {
           vi: [

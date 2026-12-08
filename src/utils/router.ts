@@ -48,6 +48,8 @@ export interface RouteConfigEntry {
   /** Whether Memoria sub-page inside DatingPage is open */
   memoriaOpen?: boolean;
   tenderMomentsOpen?: boolean;
+  /** Selected card/myth detail inside DatingPage ('all-to-dust', etc.) */
+  mythId?: string;
   /** Specific Memoria card ID (1..6) */
   memoriaCardId?: number;
   /** Selected year in EventsPage ('2024' | '2025' | '2026') */
@@ -345,6 +347,19 @@ export const SLUG_MAP: Record<string, RouteConfigEntry> = {
     transitionDurationMs: 0,
     titleVI: `Truyền Thuyết · Ước hẹn rung động | ${SITE_TITLE_VI}`,
     titleEN: `Myths · Falling For You | ${SITE_TITLE_EN}`,
+  },
+  'dating/falling-for-you/ffy3/all-to-dust': {
+    slug: 'dating/falling-for-you/ffy3/all-to-dust',
+    domId: 'page-myth-all-to-dust',
+    page: 'dating',
+    datingSubTab: 'FALLING FOR YOU',
+    datingCardId: 'ffy-3',
+    mythId: 'all-to-dust',
+    parentSlug: 'dating/falling-for-you/ffy3',
+    hasTransition: true,
+    transitionDurationMs: 280,
+    titleVI: `All To Dust · Truyền Thuyết | ${SITE_TITLE_VI}`,
+    titleEN: `All To Dust · Myths | ${SITE_TITLE_EN}`,
   },
 
   'dating/anecdotes': {
@@ -751,6 +766,13 @@ export const SLUG_ALIASES: Record<string, string> = {
   'dating/falling-for-you/3': 'dating/falling-for-you/ffy3',
   'dating/falling-for-you/03': 'dating/falling-for-you/ffy3',
   'dating/falling-for-you/ffy-3': 'dating/falling-for-you/ffy3',
+  'dating/falling-for-you/myths': 'dating/falling-for-you/ffy3',
+  'dating/falling-for-you/myths/all-to-dust': 'dating/falling-for-you/ffy3/all-to-dust',
+  'dating/falling-for-you/ffy3/4': 'dating/falling-for-you/ffy3/all-to-dust',
+  'dating/falling-for-you/ffy3/04': 'dating/falling-for-you/ffy3/all-to-dust',
+  'all-to-dust': 'dating/falling-for-you/ffy3/all-to-dust',
+  'myth-4': 'dating/falling-for-you/ffy3/all-to-dust',
+  myth4: 'dating/falling-for-you/ffy3/all-to-dust',
 
   // Journal aliases
   'dating/journal/1': 'dating/journal/jn1',

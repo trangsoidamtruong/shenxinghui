@@ -19,6 +19,11 @@ const ByYourSidePage = lazy(() =>
   loadByYourSidePage().then((m) => ({ default: m.ByYourSidePage }))
 );
 
+const loadMythChapterIndexPage = () => import('./MythChapterIndexPage');
+const MythChapterIndexPage = lazy(() =>
+  loadMythChapterIndexPage().then((m) => ({ default: m.MythChapterIndexPage }))
+);
+
 import { AnecdoteReaderPage } from './AnecdoteReaderPage';
 
 interface DatingPageProps {
@@ -26,6 +31,7 @@ interface DatingPageProps {
   isPhone?: boolean;
   activeSubTab?: DatingSubTabId;
   activeCardId?: string | null;
+  activeMythId?: string | null;
   isMemoriaOpen?: boolean;
   isTenderMomentsOpen?: boolean;
   activeMemoriaCardId?: number | null;
@@ -86,7 +92,7 @@ interface AnecdoteCard {
 const ANECDOTE_CARDS: AnecdoteCard[] = [
   {
     id: 'anec-1',
-    image: '/assets/aistudio/anec1_1db1b7ec.webp',
+    image: '/assets/media/anec1_1db1b7ec.webp',
     titleVI: 'Kỳ Nghỉ Đặc Biệt',
     titleEN: 'A Special Vacation',
     summaryVI:
@@ -97,7 +103,7 @@ const ANECDOTE_CARDS: AnecdoteCard[] = [
   },
   {
     id: 'anec-2',
-    image: '/assets/aistudio/anec2_f9b49633.webp',
+    image: '/assets/media/anec2_f9b49633.webp',
     titleVI: 'Thoáng Qua',
     titleEN: 'Passing By',
     summaryVI:
@@ -108,7 +114,7 @@ const ANECDOTE_CARDS: AnecdoteCard[] = [
   },
   {
     id: 'anec-3',
-    image: '/assets/aistudio/anec3_e3831a87.webp',
+    image: '/assets/media/anec3_e3831a87.webp',
     titleVI: 'Khi Sao Băng Rơi',
     titleEN: 'When Shooting Stars Fall',
     summaryVI:
@@ -119,7 +125,7 @@ const ANECDOTE_CARDS: AnecdoteCard[] = [
   },
   {
     id: 'anec-4',
-    image: '/assets/aistudio/anec4_54b2635d.webp',
+    image: '/assets/media/anec4_54b2635d.webp',
     titleVI: 'Tiếng Vọng Từ Tàn Tích',
     titleEN: 'Echoes of the Ruins',
     summaryVI:
@@ -133,7 +139,7 @@ const ANECDOTE_CARDS: AnecdoteCard[] = [
 const BY_YOUR_SIDE_CARDS: AnecdoteCard[] = [
   {
     id: 'bys-1',
-    image: '/assets/aistudio/byyourside1_d43f3af9.webp',
+    image: '/assets/media/byyourside1_d43f3af9.webp',
     titleVI: 'Phút Giây Bí Mật',
     titleEN: 'Secret Times',
     summaryVI:
@@ -144,7 +150,7 @@ const BY_YOUR_SIDE_CARDS: AnecdoteCard[] = [
   },
   {
     id: 'bys-2',
-    image: '/assets/aistudio/byyourside2_a0e2baeb.webp',
+    image: '/assets/media/byyourside2_a0e2baeb.webp',
     titleVI: 'Khoảnh Khắc Dịu Dàng',
     titleEN: 'Tender Moments',
     summaryVI:
@@ -158,7 +164,7 @@ const BY_YOUR_SIDE_CARDS: AnecdoteCard[] = [
 const FALLING_FOR_YOU_CARDS: AnecdoteCard[] = [
   {
     id: 'ffy-1',
-    image: '/assets/aistudio/fallingforyou1_2766b618.webp',
+    image: '/assets/media/fallingforyou1_2766b618.webp',
     titleVI: 'Gắn Bó',
     titleEN: 'Bond',
     summaryVI:
@@ -169,7 +175,7 @@ const FALLING_FOR_YOU_CARDS: AnecdoteCard[] = [
   },
   {
     id: 'ffy-2',
-    image: '/assets/aistudio/fallingforyou2_359eb888.webp',
+    image: '/assets/media/fallingforyou2_359eb888.webp',
     titleVI: 'Tư Niệm',
     titleEN: 'Memoria',
     summaryVI:
@@ -180,7 +186,7 @@ const FALLING_FOR_YOU_CARDS: AnecdoteCard[] = [
   },
   {
     id: 'ffy-3',
-    image: '/assets/aistudio/fallingforyou3_8f1d3a70.webp',
+    image: '/assets/media/fallingforyou3_8f1d3a70.webp',
     titleVI: 'Truyền Thuyết',
     titleEN: 'Myths',
     summaryVI:
@@ -197,10 +203,49 @@ const MYTH_LUMIERE_VIDEO_SRC =
   'https://res.cloudinary.com/trangsoidamtruong/video/upload/v1795875242/myth-lumiere.mp4';
 const MYTH_KING_VIDEO_SRC =
   'https://res.cloudinary.com/trangsoidamtruong/video/upload/v1795876571/myth-king.mp4';
+const MYTH4_BG_SRC =
+  'https://res.cloudinary.com/trangsoidamtruong/image/upload/f_auto,q_auto,w_1280/v1796729697/myth4-bg.webp';
 const MYTH_TRANSITION_VIDEO_SRC =
   'https://res.cloudinary.com/trangsoidamtruong/video/upload/v1795868559/myths-transition.webm';
 
-const MYTH_ITEMS = [
+let mythTransitionBlobUrl: string | null = null;
+let mythTransitionBlobPromise: Promise<string | null> | null = null;
+
+function preloadMythTransitionVideo(): Promise<string | null> {
+  if (mythTransitionBlobUrl) return Promise.resolve(mythTransitionBlobUrl);
+  if (mythTransitionBlobPromise) return mythTransitionBlobPromise;
+  if (typeof window === 'undefined' || typeof fetch !== 'function') {
+    return Promise.resolve(null);
+  }
+  mythTransitionBlobPromise = fetch(MYTH_TRANSITION_VIDEO_SRC, {
+    mode: 'cors',
+    credentials: 'omit',
+  })
+    .then((res) => {
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.blob();
+    })
+    .then((blob) => {
+      mythTransitionBlobUrl = URL.createObjectURL(blob);
+      return mythTransitionBlobUrl;
+    })
+    .catch(() => {
+      mythTransitionBlobPromise = null;
+      return null;
+    });
+  return mythTransitionBlobPromise;
+}
+
+interface MythItemConfig {
+  k: string;
+  t: string;
+  yr: string;
+  log: string;
+  video?: string;
+  image?: string;
+}
+
+const MYTH_ITEMS: readonly MythItemConfig[] = [
   {
     k: 'Kiếp I',
     t: 'Sao băng nơi đầu ngón tay',
@@ -222,12 +267,19 @@ const MYTH_ITEMS = [
     log: 'Đây là hồi kết của Philos, và cũng là câu chuyện cuộc đời tôi.',
     video: MYTH_KING_VIDEO_SRC,
   },
-] as const;
+  {
+    k: 'Kiếp IV',
+    t: 'All to dust',
+    yr: 'NĂM ???+2',
+    log: 'Mọi vương triều rồi cũng hóa bụi trần, chỉ còn lời thề vượt qua muôn kiếp mãi vọng vang.',
+    image: MYTH4_BG_SRC,
+  },
+];
 
 const PHOTO_STUDIO_CARDS: AnecdoteCard[] = [
   {
     id: 'ps-1',
-    image: '/assets/aistudio/photo1_bd8c8fe9.webp',
+    image: '/assets/media/photo1_bd8c8fe9.webp',
     titleVI: 'Bộ Sưu Tập',
     titleEN: 'Outfit Collection',
     summaryVI:
@@ -238,7 +290,7 @@ const PHOTO_STUDIO_CARDS: AnecdoteCard[] = [
   },
   {
     id: 'ps-2',
-    image: '/assets/aistudio/photo2_82afac44.webp',
+    image: '/assets/media/photo2_82afac44.webp',
     titleVI: 'Phông Nền',
     titleEN: 'Backgrounds',
     summaryVI:
@@ -249,7 +301,7 @@ const PHOTO_STUDIO_CARDS: AnecdoteCard[] = [
   },
   {
     id: 'ps-3',
-    image: '/assets/aistudio/photo3_b824d30d.webp',
+    image: '/assets/media/photo3_b824d30d.webp',
     titleVI: 'Pô Ảnh',
     titleEN: 'Poses',
     summaryVI:
@@ -260,7 +312,7 @@ const PHOTO_STUDIO_CARDS: AnecdoteCard[] = [
   },
   {
     id: 'ps-4',
-    image: '/assets/aistudio/photo4_04a87982.webp',
+    image: '/assets/media/photo4_04a87982.webp',
     titleVI: 'Mẫu Ảnh',
     titleEN: 'Templates',
     summaryVI:
@@ -274,7 +326,7 @@ const PHOTO_STUDIO_CARDS: AnecdoteCard[] = [
 const JOURNAL_CARDS: AnecdoteCard[] = [
   {
     id: 'jn-1',
-    image: '/assets/aistudio/journal1_40ca89cb.webp',
+    image: '/assets/media/journal1_40ca89cb.webp',
     titleVI: 'Lưu Trữ',
     titleEN: 'Archive',
     summaryVI:
@@ -285,7 +337,7 @@ const JOURNAL_CARDS: AnecdoteCard[] = [
   },
   {
     id: 'jn-2',
-    image: '/assets/aistudio/journal2_bbfb2f85.webp',
+    image: '/assets/media/journal2_bbfb2f85.webp',
     titleVI: 'Góc DIY',
     titleEN: 'Your DIY',
     summaryVI:
@@ -299,7 +351,7 @@ const JOURNAL_CARDS: AnecdoteCard[] = [
 const PLAYTIME_CARDS: AnecdoteCard[] = [
   {
     id: 'pt-1',
-    image: '/assets/aistudio/playtime1_35dbcaeb.webp',
+    image: '/assets/media/playtime1_35dbcaeb.webp',
     titleVI: 'Máy Gắp Thú',
     titleEN: 'Claw Machine',
     summaryVI:
@@ -310,7 +362,7 @@ const PLAYTIME_CARDS: AnecdoteCard[] = [
   },
   {
     id: 'pt-2',
-    image: '/assets/aistudio/playtime2_4c251c41.webp',
+    image: '/assets/media/playtime2_4c251c41.webp',
     titleVI: 'Bài Mèo',
     titleEN: 'Kitty Cards',
     summaryVI:
@@ -482,6 +534,7 @@ export const DatingPage: React.FC<DatingPageProps> = ({
   isPhone = false,
   activeSubTab: externalSubTab,
   activeCardId: externalCardId,
+  activeMythId: externalMythId,
   isMemoriaOpen: externalMemoriaOpen,
   isTenderMomentsOpen: externalTenderMomentsOpen,
   activeMemoriaCardId = null,
@@ -496,6 +549,9 @@ export const DatingPage: React.FC<DatingPageProps> = ({
   const [internalCardId, setInternalCardId] = useState<string | null>(
     externalCardId ?? null
   );
+  const [internalMythId, setInternalMythId] = useState<string | null>(
+    externalMythId ?? null
+  );
   const [internalMemoriaOpen, setInternalMemoriaOpen] = useState<boolean>(
     Boolean(externalMemoriaOpen)
   );
@@ -503,19 +559,22 @@ export const DatingPage: React.FC<DatingPageProps> = ({
     Boolean(externalTenderMomentsOpen)
   );
   const [isMythsOpen, setIsMythsOpen] = useState<boolean>(
-    externalCardId === 'ffy-3'
+    externalCardId === 'ffy-3' && !externalMythId
   );
 
   const activeSubTab: DatingSubTab = externalSubTab ?? internalSubTab;
   const currentCardId: string | null =
     externalCardId !== undefined ? externalCardId : internalCardId;
+  const currentMythId: string | null =
+    externalMythId !== undefined ? externalMythId : internalMythId;
   const isMemoriaGalleryOpen: boolean =
     externalMemoriaOpen !== undefined ? externalMemoriaOpen : internalMemoriaOpen;
   const isTenderMomentsPageOpen: boolean =
     externalTenderMomentsOpen !== undefined
       ? externalTenderMomentsOpen
       : internalTenderMomentsOpen;
-  const isMythsActive: boolean = isMythsOpen || currentCardId === 'ffy-3';
+  const isMythsActive: boolean =
+    !currentMythId && (isMythsOpen || currentCardId === 'ffy-3');
 
   const activeAnecdoteId =
     currentCardId && READABLE_ANECDOTE_IDS.has(currentCardId)
@@ -531,6 +590,7 @@ export const DatingPage: React.FC<DatingPageProps> = ({
   const bgRef = useRef<HTMLDivElement | null>(null);
   const vwRef = useRef<HTMLDivElement | null>(null);
   const vRef = useRef<HTMLVideoElement | null>(null);
+  const viRef = useRef<HTMLImageElement | null>(null);
   const imRef = useRef<HTMLDivElement | null>(null);
   const flRef = useRef<HTMLDivElement | null>(null);
   const tvRef = useRef<HTMLVideoElement | null>(null);
@@ -546,6 +606,7 @@ export const DatingPage: React.FC<DatingPageProps> = ({
   const mythCurRef = useRef<number>(0);
   const mythBusyRef = useRef<boolean>(false);
   const mythOpenStateRef = useRef<boolean>(false);
+  const mythReturnIndexRef = useRef<number | null>(null);
   const mythCtRef = useRef<number>(0);
   const mythToastTimerRef = useRef<number | null>(null);
   const mythTimersRef = useRef<number[]>([]);
@@ -568,10 +629,21 @@ export const DatingPage: React.FC<DatingPageProps> = ({
     if (s2Ref.current) {
       s2Ref.current.dataset.k = String(i + 1);
     }
-    if (vRef.current && vRef.current.dataset.mythSrc !== m.video) {
-      vRef.current.dataset.mythSrc = m.video;
-      vRef.current.src = m.video;
-      vRef.current.load();
+    if (m.image) {
+      if (vRef.current) {
+        vRef.current.pause();
+      }
+      if (viRef.current && viRef.current.dataset.mythImg !== m.image) {
+        viRef.current.dataset.mythImg = m.image;
+        viRef.current.src = m.image;
+      }
+      loadMythChapterIndexPage();
+    } else if (m.video) {
+      if (vRef.current && vRef.current.dataset.mythSrc !== m.video) {
+        vRef.current.dataset.mythSrc = m.video;
+        vRef.current.src = m.video;
+        vRef.current.load();
+      }
     }
     if (tRef.current) {
       tRef.current.textContent = m.t;
@@ -679,7 +751,9 @@ export const DatingPage: React.FC<DatingPageProps> = ({
       if (mythBusyRef.current || i === mythCurRef.current) return;
       const vw = vwRef.current;
       const v = vRef.current;
-      if (!vw || !v) return;
+      const vi = viRef.current;
+      const targetMyth = MYTH_ITEMS[i];
+      if (!vw || !v || !targetMyth) return;
 
       mythBusyRef.current = true;
 
@@ -695,14 +769,17 @@ export const DatingPage: React.FC<DatingPageProps> = ({
 
         mythCurRef.current = i;
         fillMyth(i);
-        v.currentTime = 0;
-        v.play().catch(() => {});
+        if (targetMyth.video) {
+          v.currentTime = 0;
+          v.play().catch(() => {});
+        }
 
         let revealed = false;
         const reveal = () => {
           if (revealed) return;
           revealed = true;
           v.onloadeddata = null;
+          if (vi) vi.onload = null;
           vw.style.opacity = '1';
           vw.animate([{ opacity: 0 }, { opacity: 1 }], {
             duration: 450,
@@ -713,7 +790,14 @@ export const DatingPage: React.FC<DatingPageProps> = ({
           }, 450);
         };
 
-        if (v.readyState >= 2) {
+        if (targetMyth.image) {
+          if (!vi || vi.complete) {
+            reveal();
+          } else {
+            vi.onload = reveal;
+            addMythTimeout(reveal, 350);
+          }
+        } else if (v.readyState >= 2) {
           reveal();
         } else {
           v.onloadeddata = reveal;
@@ -724,106 +808,178 @@ export const DatingPage: React.FC<DatingPageProps> = ({
     [addMythTimeout, fillMyth]
   );
 
-  const openMythSelector = useCallback(() => {
-    if (mythBusyRef.current || mythOpenStateRef.current) return;
-    const s2 = s2Ref.current;
-    const bg = bgRef.current;
-    const vw = vwRef.current;
-    const v = vRef.current;
-    const im = imRef.current;
-    const tv = tvRef.current;
-    const rd = rdRef.current;
-    if (!s2 || !bg || !vw || !v || !im || !tv || !rd) return;
+  const openMythSelector = useCallback(
+    (initialIndex = 0, skipIntro = false) => {
+      if (mythBusyRef.current || mythOpenStateRef.current) return;
+      const s2 = s2Ref.current;
+      const bg = bgRef.current;
+      const vw = vwRef.current;
+      const v = vRef.current;
+      const im = imRef.current;
+      const tv = tvRef.current;
+      const rd = rdRef.current;
+      if (!s2 || !bg || !vw || !v || !im || !tv || !rd) return;
 
-    clearMythTimers();
-    mythBusyRef.current = true;
-    mythOpenStateRef.current = true;
-    setIsMythsOpen(true);
+      clearMythTimers();
+      mythOpenStateRef.current = true;
+      setIsMythsOpen(true);
 
-    s2.classList.add('open');
-    mythCurRef.current = 0;
-    fillMyth(0);
-    v.currentTime = 0;
-    v.pause();
-    vw.style.opacity = '0';
-    tv.style.transition = 'none';
-    tv.style.opacity = '0';
-    im.style.opacity = '0';
+      s2.classList.add('open');
+      mythCurRef.current = initialIndex;
+      fillMyth(initialIndex);
 
-    rd.getAnimations().forEach((x) => x.cancel());
-    rd.style.opacity = '0';
-    paintMythCounter(0);
-
-    document.body.classList.add('cold');
-    bg.style.transition = 'opacity .45s ease-out';
-    bg.style.opacity = '1';
-
-    let a = 0;
-    let b = 0;
-    let rdFaded = 0;
-    const done = () => {
-      tv.onplaying = null;
-      if (!a) {
-        a = 1;
-        v.currentTime = 0;
-        v.play().catch(() => {});
+      if (skipIntro) {
+        mythBusyRef.current = false;
+        tv.style.transition = 'none';
+        tv.style.opacity = '0';
+        im.style.opacity = '0';
+        rd.getAnimations().forEach((x) => x.cancel());
+        rd.style.opacity = '0';
+        document.body.classList.add('cold');
+        bg.style.transition = 'opacity .3s ease-out';
+        bg.style.opacity = '1';
+        vw.style.opacity = '1';
+        if (MYTH_ITEMS[initialIndex]?.video) {
+          v.currentTime = 0;
+          v.play().catch(() => {});
+        }
+        s2.classList.add('live');
+        return;
       }
-      vw.style.opacity = '1';
+
+      mythBusyRef.current = true;
+      v.currentTime = 0;
+      v.pause();
+      vw.style.opacity = '0';
+      tv.style.transition = 'none';
       tv.style.opacity = '0';
-      mythCtRef.current++;
+      im.style.opacity = '0';
+
       rd.getAnimations().forEach((x) => x.cancel());
       rd.style.opacity = '0';
-      if (!b) {
-        b = 1;
-        s2.classList.add('live');
-      }
-      mythBusyRef.current = false;
-    };
+      paintMythCounter(0);
 
-    tv.ontimeupdate = () => {
-      const t = tv.currentTime;
-      if (!rdFaded && t > 2.2) {
-        rdFaded = 1;
-        rd.animate([{ opacity: 1 }, { opacity: 0 }], {
-          duration: 350,
-          fill: 'forwards',
+      document.body.classList.add('cold');
+      bg.style.transition = 'opacity .45s ease-out';
+      bg.style.opacity = '1';
+
+      let a = 0;
+      let b = 0;
+      let rdFaded = 0;
+      let tvFadedOut = 0;
+      let finished = false;
+      const done = () => {
+        if (finished) return;
+        finished = true;
+        tv.ontimeupdate = null;
+        tv.onplaying = null;
+        tv.onended = null;
+        tv.onerror = null;
+        tv.onpause = null;
+        tv.pause();
+        if (!a) {
+          a = 1;
+          if (MYTH_ITEMS[mythCurRef.current]?.video) {
+            v.currentTime = 0;
+            v.play().catch(() => {});
+          }
+        }
+        vw.style.opacity = '1';
+        tv.style.opacity = '0';
+        mythCtRef.current++;
+        rd.getAnimations().forEach((x) => x.cancel());
+        rd.style.opacity = '0';
+        if (!b) {
+          b = 1;
+          s2.classList.add('live');
+        }
+        mythBusyRef.current = false;
+      };
+
+      tv.ontimeupdate = () => {
+        if (finished) return;
+        const t = tv.currentTime;
+        if (!rdFaded && t > 2.2) {
+          rdFaded = 1;
+          rd.animate([{ opacity: 1 }, { opacity: 0 }], {
+            duration: 350,
+            fill: 'forwards',
+          });
+        }
+        if (!a && t > 2.55) {
+          a = 1;
+          vw.style.opacity = '1';
+          if (MYTH_ITEMS[mythCurRef.current]?.video) {
+            v.currentTime = 0;
+            v.play().catch(() => {});
+          }
+        }
+        if (!b && t > 3.15) {
+          b = 1;
+          s2.classList.add('live');
+        }
+        if (!tvFadedOut && t > 3.25) {
+          tvFadedOut = 1;
+          tv.style.transition = 'opacity .35s ease-out';
+          tv.style.opacity = '0';
+        }
+      };
+      tv.onended = done;
+      tv.onerror = done;
+      tv.onpause = () => {
+        if (!finished && mythOpenStateRef.current && !tv.ended && tv.currentTime < 3.4) {
+          tv.play().catch(() => {});
+        }
+      };
+
+      // Pre-warm transition video into memory if not cached yet, or apply cached Blob at t=0
+      if (mythTransitionBlobUrl && tv.dataset.blobApplied !== '1') {
+        tv.dataset.blobApplied = '1';
+        tv.src = mythTransitionBlobUrl;
+        tv.load();
+      } else {
+        preloadMythTransitionVideo().then((blobUrl) => {
+          if (blobUrl && tvRef.current && tvRef.current.dataset.blobApplied !== '1') {
+            const el = tvRef.current;
+            // Only swap src before playback starts to avoid interrupting an active play
+            if (el.paused && el.currentTime === 0) {
+              el.dataset.blobApplied = '1';
+              el.src = blobUrl;
+              el.load();
+            }
+          }
         });
       }
-      if (!a && t > 2.55) {
-        a = 1;
-        vw.style.opacity = '1';
-        v.currentTime = 0;
-        v.play().catch(() => {});
-      }
-      if (!b && t > 3.2) {
-        b = 1;
-        s2.classList.add('live');
-      }
-    };
-    tv.onended = done;
-    tv.onerror = done;
 
-    // 1. Start counter on pure black background
-    addMythTimeout(() => {
-      rd.animate([{ opacity: 0 }, { opacity: 1 }], {
-        duration: 250,
-        fill: 'forwards',
-      });
-      countMythCounter();
-    }, 350);
+      // 1. Start counter on pure black background
+      addMythTimeout(() => {
+        rd.animate([{ opacity: 0 }, { opacity: 1 }], {
+          duration: 250,
+          fill: 'forwards',
+        });
+        countMythCounter();
+      }, 350);
 
-    // 2. Fade in sword transition video after ~1.35s of black background
-    // so by the time the counter jumps near 0 (~3.35s), tv is already 2.0s in
-    addMythTimeout(() => {
-      tv.currentTime = 0;
-      tv.style.transition = 'opacity .5s ease-out';
-      tv.style.opacity = '1';
-      const pr = tv.play();
-      if (pr && typeof pr.catch === 'function') {
-        pr.catch(done);
-      }
-    }, 1350);
-  }, [addMythTimeout, clearMythTimers, countMythCounter, fillMyth, paintMythCounter]);
+      // 2. Fade in sword transition video after ~1.35s of black background
+      // so by the time the counter jumps near 0 (~3.35s), tv is already 2.0s in
+      addMythTimeout(() => {
+        if (finished) return;
+        if (tv.readyState >= 1 && tv.currentTime > 0.05) {
+          tv.currentTime = 0;
+        }
+        tv.style.transition = 'opacity .5s ease-out';
+        tv.style.opacity = '1';
+        const pr = tv.play();
+        if (pr && typeof pr.catch === 'function') {
+          pr.catch(done);
+        }
+      }, 1350);
+
+      // 3. Hard failsafe so #s2 never freezes if network stalls or video ended event is missed
+      addMythTimeout(done, 5400);
+    },
+    [addMythTimeout, clearMythTimers, countMythCounter, fillMyth, paintMythCounter]
+  );
 
   const closeMythSelector = useCallback(() => {
     if (!mythOpenStateRef.current) return;
@@ -843,6 +999,7 @@ export const DatingPage: React.FC<DatingPageProps> = ({
     tv.onplaying = null;
     tv.onended = null;
     tv.onerror = null;
+    tv.onpause = null;
     tv.pause();
     tv.style.opacity = '0';
     rd.getAnimations().forEach((x) => x.cancel());
@@ -859,6 +1016,7 @@ export const DatingPage: React.FC<DatingPageProps> = ({
 
     setIsMythsOpen(false);
     setInternalCardId(null);
+    setInternalMythId(null);
     if (onNavigate) {
       onNavigate('dating/falling-for-you', { skipRouterTransition: true });
     }
@@ -874,9 +1032,35 @@ export const DatingPage: React.FC<DatingPageProps> = ({
   }, [addMythTimeout, clearMythTimers, onNavigate]);
 
   const handleEnterMythClick = useCallback(() => {
+    const currentIdx = mythCurRef.current;
+    const currentMyth = MYTH_ITEMS[currentIdx] ?? MYTH_ITEMS[0];
+
+    if (currentIdx === 3) {
+      clearMythTimers();
+      mythReturnIndexRef.current = 3;
+      mythBusyRef.current = false;
+      mythOpenStateRef.current = false;
+      if (s2Ref.current) {
+        s2Ref.current.classList.remove('live', 'open');
+      }
+      if (vRef.current) {
+        vRef.current.pause();
+      }
+      if (tvRef.current) {
+        tvRef.current.pause();
+        tvRef.current.style.opacity = '0';
+      }
+      document.body.classList.remove('cold');
+      setIsMythsOpen(false);
+      setInternalMythId('all-to-dust');
+      if (onNavigate) {
+        onNavigate('dating/falling-for-you/ffy3/all-to-dust');
+      }
+      return;
+    }
+
     const t = toastRef.current;
     if (!t) return;
-    const currentMyth = MYTH_ITEMS[mythCurRef.current] ?? MYTH_ITEMS[0];
     t.textContent = `Demo: tại đây bay xuyên vào trang chọn chương của ${currentMyth.k}`;
     t.style.opacity = '1';
     if (mythToastTimerRef.current !== null) {
@@ -887,14 +1071,27 @@ export const DatingPage: React.FC<DatingPageProps> = ({
         toastRef.current.style.opacity = '0';
       }
     }, 2600);
-  }, []);
+  }, [clearMythTimers, onNavigate]);
 
   // Open Myth selector automatically if navigating directly to /dating/falling-for-you/ffy3
   useEffect(() => {
-    if (currentCardId === 'ffy-3' && !mythOpenStateRef.current) {
-      openMythSelector();
+    if (currentMythId) {
+      clearMythTimers();
+      mythBusyRef.current = false;
+      mythOpenStateRef.current = false;
+      document.body.classList.remove('cold');
+      return;
     }
-  }, [currentCardId, openMythSelector]);
+    if (currentCardId === 'ffy-3' && !mythOpenStateRef.current) {
+      const returnIdx = mythReturnIndexRef.current;
+      mythReturnIndexRef.current = null;
+      if (returnIdx !== null) {
+        openMythSelector(returnIdx, true);
+      } else {
+        openMythSelector(0, false);
+      }
+    }
+  }, [clearMythTimers, currentCardId, currentMythId, openMythSelector]);
 
   // Keyboard & mouse wheel navigation inside #s2 when live
   useEffect(() => {
@@ -1006,6 +1203,7 @@ export const DatingPage: React.FC<DatingPageProps> = ({
         img.decoding = 'async';
         img.src = src;
       });
+      preloadMythTransitionVideo();
     };
 
     const win = window as Window & {
@@ -1090,6 +1288,40 @@ export const DatingPage: React.FC<DatingPageProps> = ({
               setInternalSubTab('ANECDOTES');
               if (onNavigate) {
                 onNavigate('dating/anecdotes');
+              }
+            }}
+          />
+        </Suspense>
+      </div>
+    );
+  }
+
+  if (currentMythId === 'all-to-dust') {
+    return (
+      <div className="relative z-20 h-full w-full overflow-hidden bg-[var(--void)]">
+        <Suspense fallback={<div className="h-full w-full bg-[var(--void)]" />}>
+          <MythChapterIndexPage
+            lang={lang}
+            isPhone={isPhone}
+            onToggleLang={onToggleLang}
+            onBackHome={onBackHome}
+            onBackToDating={() => {
+              mythReturnIndexRef.current = null;
+              setInternalMythId(null);
+              setInternalCardId(null);
+              setInternalSubTab('FALLING FOR YOU');
+              if (onNavigate) {
+                onNavigate('dating/falling-for-you');
+              }
+            }}
+            onBackToMyths={() => {
+              mythReturnIndexRef.current = 3;
+              setInternalMythId(null);
+              setInternalCardId('ffy-3');
+              if (onNavigate) {
+                onNavigate('dating/falling-for-you/ffy3', {
+                  skipRouterTransition: true,
+                });
               }
             }}
           />
@@ -1239,6 +1471,8 @@ export const DatingPage: React.FC<DatingPageProps> = ({
                     soundFx.playHover();
                     if (card.id === 'ffy-2') {
                       loadMemoriaPage();
+                    } else if (card.id === 'ffy-3') {
+                      preloadMythTransitionVideo();
                     } else if (card.id === 'bys-2') {
                       loadByYourSidePage();
                     }
@@ -1408,10 +1642,20 @@ export const DatingPage: React.FC<DatingPageProps> = ({
             id="v"
             ref={vRef}
             src={MYTH_BG_VIDEO_SRC}
+            data-myth-src={MYTH_BG_VIDEO_SRC}
             muted
             loop
             playsInline
-            autoPlay
+            preload="metadata"
+          />
+          <img
+            id="vi"
+            ref={viRef}
+            src={MYTH4_BG_SRC}
+            data-myth-img={MYTH4_BG_SRC}
+            alt=""
+            decoding="async"
+            referrerPolicy="no-referrer"
           />
           <div className="shade" />
         </div>
@@ -1420,7 +1664,7 @@ export const DatingPage: React.FC<DatingPageProps> = ({
           id="im"
           ref={imRef}
           style={{
-            backgroundImage: 'url(/assets/aistudio/fallingforyou3_8f1d3a70.webp)',
+            backgroundImage: 'url(/assets/media/fallingforyou3_8f1d3a70.webp)',
           }}
         />
         <div id="fl" ref={flRef} />
@@ -1454,7 +1698,12 @@ export const DatingPage: React.FC<DatingPageProps> = ({
               id="go"
               ref={goRef}
               type="button"
-              onMouseEnter={() => soundFx.playHover()}
+              onMouseEnter={() => {
+                soundFx.playHover();
+                if (mythCurRef.current === 3) {
+                  loadMythChapterIndexPage();
+                }
+              }}
               onClick={() => {
                 soundFx.playSelect();
                 handleEnterMythClick();

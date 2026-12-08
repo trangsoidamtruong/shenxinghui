@@ -17,7 +17,7 @@ export const FANFIC_LIST: FanficItem[] = [
     done: true,
     ch: 1,
     au: 'Trăng Soi Dặm Trường',
-    img: '/assets/aistudio/fanfic-dem-trang.webp',
+    img: '/assets/media/fanfic-dem-trang.webp',
     url: '/fanfic/dem-trang',
   },
   {
@@ -26,7 +26,7 @@ export const FANFIC_LIST: FanficItem[] = [
     done: true,
     ch: 1,
     au: 'Trăng Soi Dặm Trường',
-    img: '/assets/aistudio/tinhdam_7377defd.webp',
+    img: '/assets/media/tinhdam_7377defd.webp',
     url: '/fanfic/tinh-dam-cua-loai-tho',
   },
   {
@@ -35,7 +35,7 @@ export const FANFIC_LIST: FanficItem[] = [
     done: true,
     ch: 1,
     au: 'Trăng Soi Dặm Trường',
-    img: '/assets/aistudio/tiemsach_ecf4f8c7.webp',
+    img: '/assets/media/tiemsach_ecf4f8c7.webp',
     url: '/fanfic/tiem-sach-duong-so-17',
   },
   {
@@ -44,7 +44,7 @@ export const FANFIC_LIST: FanficItem[] = [
     done: true,
     ch: 1,
     au: 'Trăng Soi Dặm Trường',
-    img: '/assets/aistudio/chungbua_213530dd.webp',
+    img: '/assets/media/chungbua_213530dd.webp',
     url: '/fanfic/cung-nguoi-chung-bua',
   },
 ];

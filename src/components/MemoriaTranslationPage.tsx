@@ -401,7 +401,7 @@ export const MemoriaTranslationPage: React.FC<MemoriaTranslationPageProps> = ({
   );
   const bgImageUrl = resolveMediaUrl(
     data?.bgImage,
-    'https://res.cloudinary.com/trangsoidamtruong/image/upload/v1793886550/bound-by-starlight.webp'
+    'https://res.cloudinary.com/trangsoidamtruong/image/upload/f_auto,q_auto,w_900/v1793886550/bound-by-starlight.webp'
   );
   const youtubeId = extractYoutubeId(data?.youtube);
   const youtubeThumbUrl = youtubeId

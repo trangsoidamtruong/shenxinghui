@@ -38,7 +38,7 @@ interface StoryPanelConfig {
   ctaEN: string;
 }
 
-const STORY_BG_SRC = '/assets/aistudio/storyline_bg.webp';
+const STORY_BG_SRC = '/assets/media/storyline_bg.webp';
 
 const VIDEO_SOURCES: Record<VideoClipId, string> = {
   xav: 'https://res.cloudinary.com/trangsoidamtruong/video/upload/f_auto,q_auto:good/v1795426972/xav-2frames.mp4',

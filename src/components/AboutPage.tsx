@@ -55,8 +55,8 @@ function getCreditAvatarBg(item: CreditTuple, index: number): string {
 }
 
 const HOST_AVATAR_BG =
-  'url("/assets/aistudio/Moonstrider_b7751767.webp") center/contain no-repeat, radial-gradient(circle at 50% 50%, #1c163c 0%, #0d0a22 100%)';
-const WALLPAPER_SRC = '/assets/aistudio/wallpaper-xavier.webp';
+  'url("/assets/media/Moonstrider_b7751767.webp") center/contain no-repeat, radial-gradient(circle at 50% 50%, #1c163c 0%, #0d0a22 100%)';
+const WALLPAPER_SRC = '/assets/media/wallpaper-xavier.webp';
 
 const I18N = {
   VI: {

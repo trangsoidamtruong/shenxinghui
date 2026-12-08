@@ -87,7 +87,7 @@ const YEAR_ARCHIVE_META: Omit<YearArchiveData, 'events'>[] = [
       'Nơi cuộc gặp gỡ định mệnh bắt đầu và mở ra những rung động đầu tiên',
     descEN:
       'Where our destined encounter began and awakened the very first heartbeats.',
-    coverImg: '/assets/aistudio/anec1_1db1b7ec.webp',
+    coverImg: '/assets/media/anec1_1db1b7ec.webp',
     badgeTextVI: '13 SỰ KIỆN',
     badgeTextEN: '13 EVENTS',
     glowClass: 'from-cyan-500/30 via-purple-900/40 to-[#090414]/95',
@@ -104,7 +104,7 @@ const YEAR_ARCHIVE_META: Omit<YearArchiveData, 'events'>[] = [
       'Hành trình lật mở những mảnh ghép quá khứ và đắm chìm vào vũ trụ song song',
     descEN:
       'A journey uncovering fragments of the past and immersing in parallel universes.',
-    coverImg: '/assets/aistudio/2025-0_059a465e.webp',
+    coverImg: '/assets/media/2025-0_059a465e.webp',
     badgeTextVI: '03 SỰ KIỆN',
     badgeTextEN: '03 EVENTS',
     glowClass: 'from-fuchsia-500/35 via-purple-900/45 to-[#090414]/95',
@@ -121,7 +121,7 @@ const YEAR_ARCHIVE_META: Omit<YearArchiveData, 'events'>[] = [
       'Xuyên qua các chiều không gian để viết tiếp chuyện tình vượt mọi thời không',
     descEN:
       'Crossing dimensions to continue writing a love story beyond all time and space.',
-    coverImg: '/assets/aistudio/2026-0_2827aa15.webp',
+    coverImg: '/assets/media/2026-0_2827aa15.webp',
     badgeTextVI: '20 SỰ KIỆN',
     badgeTextEN: '20 EVENTS',
     glowClass: 'from-pink-500/35 via-indigo-900/45 to-[#090414]/95',
@@ -939,8 +939,8 @@ export const EventsPage: React.FC<EventsPageProps> = ({
     }
   }, [onNavigate, selectedYear]);
 
-  const CLOUD3_SRC = '/assets/aistudio/cloud3_ca9fa321.webp';
-  const TRACEBACK_SRC = '/assets/aistudio/tracebackii_6e3cf5cf.webp';
+  const CLOUD3_SRC = '/assets/media/cloud3_ca9fa321.webp';
+  const TRACEBACK_SRC = '/assets/media/tracebackii_6e3cf5cf.webp';
 
   const activeYearData = YEAR_ARCHIVES.find((y) => y.year === selectedYear) ?? null;
   const isTimelineVisible = transitionPhase === 'timeline' && activeYearData !== null;

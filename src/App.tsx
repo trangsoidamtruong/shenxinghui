@@ -76,8 +76,8 @@ function prefetchAssets(urls: string[]) {
   });
 }
 
-const POSTER_SRC = '/assets/aistudio/home_poster.webp';
-const VIDEO_MP4_SRC = '/assets/aistudio/TR_NG_SOI_D_M_TR__NG_688d109f.mp4';
+const POSTER_SRC = '/assets/media/home_poster.webp';
+const VIDEO_MP4_SRC = '/assets/media/TR_NG_SOI_D_M_TR__NG_688d109f.mp4';
 
 interface MenuItem {
   id: Exclude<MenuActionId, null>;
@@ -713,9 +713,9 @@ export default function App() {
       loadDatingPage();
       loadGalleryPage().then((m) => m.fetchArtDataLazy?.());
       prefetchAssets([
-        '/assets/aistudio/storyline_bg.webp',
-        '/assets/aistudio/tracebackii_6e3cf5cf.webp',
-        '/assets/aistudio/cloud3_ca9fa321.webp',
+        '/assets/media/storyline_bg.webp',
+        '/assets/media/tracebackii_6e3cf5cf.webp',
+        '/assets/media/cloud3_ca9fa321.webp',
       ]);
     };
 
@@ -1027,6 +1027,7 @@ export default function App() {
                 isPhone={isPhoneDevice}
                 activeSubTab={activeRoute.datingSubTab ?? 'FALLING FOR YOU'}
                 activeCardId={activeRoute.datingCardId ?? null}
+                activeMythId={activeRoute.mythId ?? null}
                 isMemoriaOpen={Boolean(activeRoute.memoriaOpen)}
                 isTenderMomentsOpen={Boolean(activeRoute.tenderMomentsOpen)}
                 activeMemoriaCardId={activeRoute.memoriaCardId ?? null}
@@ -1196,8 +1197,8 @@ export default function App() {
                     soundFx.playSelect();
                     loadEventsPage();
                     prefetchAssets([
-                      '/assets/aistudio/tracebackii_6e3cf5cf.webp',
-                      '/assets/aistudio/cloud3_ca9fa321.webp',
+                      '/assets/media/tracebackii_6e3cf5cf.webp',
+                      '/assets/media/cloud3_ca9fa321.webp',
                     ]);
                     setSubMenuOpen((prev) => !prev);
                   }}
@@ -1380,17 +1381,17 @@ export default function App() {
                               if (subItem.id === 'events') {
                                 loadEventsPage();
                                 prefetchAssets([
-                                  '/assets/aistudio/tracebackii_6e3cf5cf.webp',
-                                  '/assets/aistudio/cloud3_ca9fa321.webp',
+                                  '/assets/media/tracebackii_6e3cf5cf.webp',
+                                  '/assets/media/cloud3_ca9fa321.webp',
                                 ]);
                               } else if (subItem.id === 'contact') {
                                 loadContactPage();
                               } else if (subItem.id === 'about') {
                                 loadAboutPage();
                                 prefetchAssets([
-                                  '/assets/aistudio/wallpaper-xavier.webp',
-                                  '/assets/aistudio/Moonstrider_b7751767.webp',
-                                  '/assets/aistudio/Amber_2f5e0e50.webp',
+                                  '/assets/media/wallpaper-xavier.webp',
+                                  '/assets/media/Moonstrider_b7751767.webp',
+                                  '/assets/media/Amber_2f5e0e50.webp',
                                 ]);
                               }
                             }}
