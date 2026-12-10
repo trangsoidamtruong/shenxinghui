@@ -210,6 +210,43 @@ const MYTH_TRANSITION_VIDEO_SRC =
 
 let mythTransitionBlobUrl: string | null = null;
 let mythTransitionBlobPromise: Promise<string | null> | null = null;
+const mythVideoBlobCache = new Map<string, string>();
+const mythVideoBlobPromises = new Map<string, Promise<string | null>>();
+
+function preloadMythVideo(src: string): Promise<string | null> {
+  const cached = mythVideoBlobCache.get(src);
+  if (cached) return Promise.resolve(cached);
+  const existing = mythVideoBlobPromises.get(src);
+  if (existing) return existing;
+  if (typeof window === 'undefined' || typeof fetch !== 'function') {
+    return Promise.resolve(null);
+  }
+  const p = fetch(src, {
+    mode: 'cors',
+    credentials: 'omit',
+  })
+    .then((res) => {
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.blob();
+    })
+    .then((blob) => {
+      const url = URL.createObjectURL(blob);
+      mythVideoBlobCache.set(src, url);
+      return url;
+    })
+    .catch(() => {
+      mythVideoBlobPromises.delete(src);
+      return null;
+    });
+  mythVideoBlobPromises.set(src, p);
+  return p;
+}
+
+function preloadAllMythVideos(): void {
+  preloadMythVideo(MYTH_BG_VIDEO_SRC);
+  preloadMythVideo(MYTH_LUMIERE_VIDEO_SRC);
+  preloadMythVideo(MYTH_KING_VIDEO_SRC);
+}
 
 function preloadMythTransitionVideo(): Promise<string | null> {
   if (mythTransitionBlobUrl) return Promise.resolve(mythTransitionBlobUrl);
@@ -606,6 +643,7 @@ export const DatingPage: React.FC<DatingPageProps> = ({
   const mythCurRef = useRef<number>(0);
   const mythBusyRef = useRef<boolean>(false);
   const mythOpenStateRef = useRef<boolean>(false);
+  const mythIntroPendingRef = useRef<boolean>(false);
   const mythReturnIndexRef = useRef<number | null>(null);
   const mythCtRef = useRef<number>(0);
   const mythToastTimerRef = useRef<number | null>(null);
@@ -623,9 +661,21 @@ export const DatingPage: React.FC<DatingPageProps> = ({
     return id;
   }, []);
 
-  const fillMyth = useCallback((i: number) => {
+  const ensureCurrentMythVideoPlaying = useCallback(() => {
+    const v = vRef.current;
+    if (!v || !mythOpenStateRef.current || mythIntroPendingRef.current) return;
+    if (!MYTH_ITEMS[mythCurRef.current]?.video) return;
+    v.muted = true;
+    v.loop = true;
+    if (v.paused) {
+      v.play().catch(() => {});
+    }
+  }, []);
+
+  const fillMyth = useCallback((i: number): boolean => {
     const m = MYTH_ITEMS[i];
-    if (!m) return;
+    if (!m) return false;
+    let srcChanged = false;
     if (s2Ref.current) {
       s2Ref.current.dataset.k = String(i + 1);
     }
@@ -639,13 +689,17 @@ export const DatingPage: React.FC<DatingPageProps> = ({
       }
       loadMythChapterIndexPage();
     } else if (m.video && vRef.current) {
-      vRef.current.preload = 'auto';
-      if (vRef.current.dataset.mythSrc !== m.video) {
-        vRef.current.dataset.mythSrc = m.video;
-        vRef.current.src = m.video;
-        vRef.current.load();
-      } else if (vRef.current.readyState === 0) {
-        vRef.current.load();
+      const v = vRef.current;
+      v.preload = 'auto';
+      const cachedBlob = mythVideoBlobCache.get(m.video);
+      const nextSrc = cachedBlob ?? m.video;
+      if (v.dataset.mythSrc !== m.video || (cachedBlob && v.src !== cachedBlob)) {
+        v.dataset.mythSrc = m.video;
+        v.src = nextSrc;
+        srcChanged = true;
+      } else if (v.readyState === 0) {
+        v.load();
+        srcChanged = true;
       }
     }
     if (tRef.current) {
@@ -661,6 +715,7 @@ export const DatingPage: React.FC<DatingPageProps> = ({
     if (goRef.current) {
       goRef.current.disabled = false;
     }
+    return srcChanged;
   }, []);
 
   const paintMythCounter = useCallback((t: number) => {
@@ -760,6 +815,11 @@ export const DatingPage: React.FC<DatingPageProps> = ({
 
       mythBusyRef.current = true;
 
+      // Start warming the target Myth video immediately while fade-out runs
+      if (targetMyth.video) {
+        preloadMythVideo(targetMyth.video);
+      }
+
       const fadeOut = vw.animate([{ opacity: 1 }, { opacity: 0 }], {
         duration: 350,
         easing: 'ease-out',
@@ -771,18 +831,18 @@ export const DatingPage: React.FC<DatingPageProps> = ({
         fadeOut.cancel();
 
         mythCurRef.current = i;
-        fillMyth(i);
-        if (targetMyth.video) {
-          v.currentTime = 0;
-          v.play().catch(() => {});
-        }
+        const srcChanged = fillMyth(i);
 
         let revealed = false;
         const reveal = () => {
           if (revealed) return;
           revealed = true;
-          v.onloadeddata = null;
+          v.removeEventListener('loadeddata', onVideoReady);
+          v.removeEventListener('canplay', onVideoReady);
           if (vi) vi.onload = null;
+          if (targetMyth.video && mythCurRef.current === i) {
+            ensureCurrentMythVideoPlaying();
+          }
           vw.style.opacity = '1';
           vw.animate([{ opacity: 0 }, { opacity: 1 }], {
             duration: 450,
@@ -793,22 +853,37 @@ export const DatingPage: React.FC<DatingPageProps> = ({
           }, 450);
         };
 
+        const onVideoReady = () => {
+          if (mythCurRef.current !== i) return;
+          ensureCurrentMythVideoPlaying();
+          reveal();
+        };
+
         if (targetMyth.image) {
           if (!vi || vi.complete) {
             reveal();
           } else {
             vi.onload = reveal;
-            addMythTimeout(reveal, 350);
+            addMythTimeout(reveal, 600);
           }
-        } else if (v.readyState >= 2) {
-          reveal();
         } else {
-          v.onloadeddata = reveal;
-          addMythTimeout(reveal, 350);
+          if (!srcChanged && v.readyState >= 1) {
+            v.currentTime = 0;
+          }
+          if (v.readyState >= 2) {
+            ensureCurrentMythVideoPlaying();
+            reveal();
+          } else {
+            v.addEventListener('loadeddata', onVideoReady, { once: true });
+            v.addEventListener('canplay', onVideoReady, { once: true });
+            v.play().catch(() => {});
+            // Generous fallback so slow connections still unlock UI without flashing black too early
+            addMythTimeout(reveal, 2800);
+          }
         }
       }, 360);
     },
-    [addMythTimeout, fillMyth]
+    [addMythTimeout, ensureCurrentMythVideoPlaying, fillMyth]
   );
 
   const openMythSelector = useCallback(
@@ -829,9 +904,11 @@ export const DatingPage: React.FC<DatingPageProps> = ({
 
       s2.classList.add('open');
       mythCurRef.current = initialIndex;
-      fillMyth(initialIndex);
+      const srcChanged = fillMyth(initialIndex);
+      preloadAllMythVideos();
 
       if (skipIntro) {
+        mythIntroPendingRef.current = false;
         mythBusyRef.current = false;
         tv.style.transition = 'none';
         tv.style.opacity = '0';
@@ -843,15 +920,20 @@ export const DatingPage: React.FC<DatingPageProps> = ({
         bg.style.opacity = '1';
         vw.style.opacity = '1';
         if (MYTH_ITEMS[initialIndex]?.video) {
-          v.currentTime = 0;
-          v.play().catch(() => {});
+          if (!srcChanged && v.readyState >= 1) {
+            v.currentTime = 0;
+          }
+          ensureCurrentMythVideoPlaying();
         }
         s2.classList.add('live');
         return;
       }
 
+      mythIntroPendingRef.current = true;
       mythBusyRef.current = true;
-      v.currentTime = 0;
+      if (!srcChanged && v.readyState >= 1) {
+        v.currentTime = 0;
+      }
       v.pause();
       vw.style.opacity = '0';
       tv.style.transition = 'none';
@@ -874,6 +956,7 @@ export const DatingPage: React.FC<DatingPageProps> = ({
       const done = () => {
         if (finished) return;
         finished = true;
+        mythIntroPendingRef.current = false;
         tv.ontimeupdate = null;
         tv.onplaying = null;
         tv.onended = null;
@@ -883,8 +966,10 @@ export const DatingPage: React.FC<DatingPageProps> = ({
         if (!a) {
           a = 1;
           if (MYTH_ITEMS[mythCurRef.current]?.video) {
-            v.currentTime = 0;
-            v.play().catch(() => {});
+            if (v.readyState >= 1) {
+              v.currentTime = 0;
+            }
+            ensureCurrentMythVideoPlaying();
           }
         }
         vw.style.opacity = '1';
@@ -911,10 +996,13 @@ export const DatingPage: React.FC<DatingPageProps> = ({
         }
         if (!a && t > 2.55) {
           a = 1;
+          mythIntroPendingRef.current = false;
           vw.style.opacity = '1';
           if (MYTH_ITEMS[mythCurRef.current]?.video) {
-            v.currentTime = 0;
-            v.play().catch(() => {});
+            if (v.readyState >= 1) {
+              v.currentTime = 0;
+            }
+            ensureCurrentMythVideoPlaying();
           }
         }
         if (!b && t > 3.15) {
@@ -981,7 +1069,7 @@ export const DatingPage: React.FC<DatingPageProps> = ({
       // 3. Hard failsafe so #s2 never freezes if network stalls or video ended event is missed
       addMythTimeout(done, 5400);
     },
-    [addMythTimeout, clearMythTimers, countMythCounter, fillMyth, paintMythCounter]
+    [addMythTimeout, clearMythTimers, countMythCounter, ensureCurrentMythVideoPlaying, fillMyth, paintMythCounter]
   );
 
   const closeMythSelector = useCallback(() => {
@@ -995,6 +1083,7 @@ export const DatingPage: React.FC<DatingPageProps> = ({
     if (!s2 || !bg || !vw || !v || !tv || !rd) return;
 
     clearMythTimers();
+    mythIntroPendingRef.current = false;
     mythBusyRef.current = true;
     mythCtRef.current++;
     s2.classList.remove('live');
@@ -1476,6 +1565,7 @@ export const DatingPage: React.FC<DatingPageProps> = ({
                       loadMemoriaPage();
                     } else if (card.id === 'ffy-3') {
                       preloadMythTransitionVideo();
+                      preloadAllMythVideos();
                       if (vRef.current) {
                         vRef.current.preload = 'auto';
                       }
@@ -1647,12 +1737,19 @@ export const DatingPage: React.FC<DatingPageProps> = ({
           <video
             id="v"
             ref={vRef}
-            src={MYTH_BG_VIDEO_SRC}
-            data-myth-src={MYTH_BG_VIDEO_SRC}
             muted
             loop
             playsInline
             preload="metadata"
+            onLoadedData={ensureCurrentMythVideoPlaying}
+            onCanPlay={ensureCurrentMythVideoPlaying}
+            onError={() => {
+              const v = vRef.current;
+              const fallbackUrl = v?.dataset.mythSrc;
+              if (v && fallbackUrl && v.src.startsWith('blob:')) {
+                v.src = fallbackUrl;
+              }
+            }}
           />
           <img
             id="vi"
