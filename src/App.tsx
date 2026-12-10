@@ -236,10 +236,9 @@ export default function App() {
 
   const markMediaReady = useCallback(() => {
     mediaReadyRef.current = true;
-    ensureVideoPlaying();
-  }, [ensureVideoPlaying]);
+  }, []);
 
-  // Check if video is already ready on mount + 6.5s failsafe timer
+  // Check if video is already buffered on mount + 6.5s failsafe timer
   useEffect(() => {
     if (reducedMotion) {
       mediaReadyRef.current = true;
@@ -252,11 +251,8 @@ export default function App() {
     }, 6500);
 
     const vid = bgVideoRef.current;
-    if (vid && vid.readyState >= 2) {
+    if (vid && vid.readyState >= 3) {
       mediaReadyRef.current = true;
-      if (vid.paused) {
-        vid.play().catch(() => {});
-      }
     }
 
     return () => {
@@ -386,19 +382,19 @@ export default function App() {
     };
   }, [reducedMotion, showProgressRow]);
 
-  // Ensure background video plays on loop when landing starts/finishes and pause when covered by opaque pages or tab is hidden
+  // Pre-buffer silently during black boot screen, then play once scan starts; pause on subpages or hidden tab
+  const isBootCovered = landingStage === 'booting';
   useEffect(() => {
     const vid = bgVideoRef.current;
     if (!vid || videoFailed) return;
     const isSubPage = currentPage !== 'home';
 
-    if (isSubPage || document.hidden) {
+    if (isSubPage || isBootCovered || document.hidden) {
       vid.pause();
       return;
     }
 
     ensureVideoPlaying();
-    // Also trigger play slightly after opacity transitions above 0 in case browser deferred playback while opacity was 0
     const retryTimer = window.setTimeout(() => {
       if (!document.hidden) ensureVideoPlaying();
     }, 120);
@@ -406,7 +402,7 @@ export default function App() {
     const handleVisibilityChange = () => {
       const v = bgVideoRef.current;
       if (!v) return;
-      if (document.hidden || isSubPage) {
+      if (document.hidden || isSubPage || isBootCovered) {
         v.pause();
       } else {
         ensureVideoPlaying();
@@ -418,7 +414,7 @@ export default function App() {
       window.clearTimeout(retryTimer);
       document.removeEventListener('visibilitychange', handleVisibilityChange);
     };
-  }, [currentPage, landingStage, videoFailed, ensureVideoPlaying]);
+  }, [currentPage, isBootCovered, videoFailed, ensureVideoPlaying]);
 
   useEffect(() => {
     const updateDeviceLock = () => {
@@ -873,10 +869,8 @@ export default function App() {
 
       <div className={frameClassName}>
         {/* =================================================================
-            LAYER 1, 2 & 3: FALLBACK POSTER + LOOPING BACKGROUND VIDEO + .grade 5-LAYER COLOR GRADING
-            Starts loading immediately on page open.
-            During boot, stays at opacity 0 + blur(14px) brightness(1.4).
-            At Step 5b (250ms into landing), transitions to filter: none & opacity 1 over 1.4s.
+            LAYER 1, 2 & 3: FALLBACK POSTER + LOOPING BACKGROUND VIDEO + .grade COLOR GRADING
+            Buffers silently during boot, then fades in smoothly via GPU opacity (no live blur on video).
             ================================================================= */}
         <div
           className={`bg-video-stage z-0 ${
@@ -884,11 +878,10 @@ export default function App() {
           }`}
           style={{
             opacity: isVideoUnblurring ? 1 : 0,
-            filter: isVideoUnblurring ? 'none' : 'blur(14px) brightness(1.4)',
             transition: reducedMotion
               ? 'none'
-              : 'opacity 1.4s cubic-bezier(0.2, 0.8, 0.2, 1), filter 1.4s cubic-bezier(0.2, 0.8, 0.2, 1)',
-            willChange: isVideoUnblurring ? 'auto' : 'opacity, filter',
+              : 'opacity 1.2s cubic-bezier(0.2, 0.8, 0.2, 1)',
+            willChange: isVideoUnblurring ? 'auto' : 'opacity',
           }}
         >
           {/* Poster / Fallback Background Layer (underneath video) */}
@@ -898,19 +891,18 @@ export default function App() {
             aria-hidden="true"
           />
 
-          {/* Video Element playing on infinite loop (no CSS filter on video itself) */}
+          {/* Video Element playing on infinite loop (hardware-accelerated without CSS filter) */}
           {!videoFailed && (
             <video
               ref={bgVideoRef}
               src={VIDEO_MP4_SRC}
               poster={POSTER_SRC}
-              autoPlay
               loop
               muted
               playsInline
               preload="auto"
-              onLoadedData={markMediaReady}
               onCanPlay={markMediaReady}
+              onCanPlayThrough={markMediaReady}
               onEnded={(e) => {
                 e.currentTarget.currentTime = 0;
                 e.currentTarget.play().catch(() => {});
@@ -922,6 +914,18 @@ export default function App() {
               className="bg-video-element"
             />
           )}
+
+          {/* Lightweight static bloom sheen fading via opacity instead of expensive per-frame blur */}
+          <div
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_64%_46%,rgba(220,205,255,0.28),transparent_68%)]"
+            style={{
+              opacity: isVideoUnblurring ? 0 : 0.85,
+              transition: reducedMotion
+                ? 'none'
+                : 'opacity 1.2s cubic-bezier(0.2, 0.8, 0.2, 1)',
+            }}
+            aria-hidden="true"
+          />
 
           <div className="grade" aria-hidden="true">
             <div className="grade-tint" />

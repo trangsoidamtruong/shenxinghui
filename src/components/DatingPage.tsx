@@ -200,7 +200,7 @@ const FALLING_FOR_YOU_CARDS: AnecdoteCard[] = [
 const MYTH_BG_VIDEO_SRC =
   'https://res.cloudinary.com/trangsoidamtruong/video/upload/v1795877801/myth-lightseeker.mp4';
 const MYTH_LUMIERE_VIDEO_SRC =
-  'https://res.cloudinary.com/trangsoidamtruong/video/upload/v1795875242/myth-lumiere.mp4';
+  'https://res.cloudinary.com/trangsoidamtruong/video/upload/v1796908265/myth2-vid.mp4';
 const MYTH_KING_VIDEO_SRC =
   'https://res.cloudinary.com/trangsoidamtruong/video/upload/v1795876571/myth-king.mp4';
 const MYTH4_BG_SRC =
@@ -638,10 +638,13 @@ export const DatingPage: React.FC<DatingPageProps> = ({
         viRef.current.src = m.image;
       }
       loadMythChapterIndexPage();
-    } else if (m.video) {
-      if (vRef.current && vRef.current.dataset.mythSrc !== m.video) {
+    } else if (m.video && vRef.current) {
+      vRef.current.preload = 'auto';
+      if (vRef.current.dataset.mythSrc !== m.video) {
         vRef.current.dataset.mythSrc = m.video;
         vRef.current.src = m.video;
+        vRef.current.load();
+      } else if (vRef.current.readyState === 0) {
         vRef.current.load();
       }
     }
@@ -1473,6 +1476,9 @@ export const DatingPage: React.FC<DatingPageProps> = ({
                       loadMemoriaPage();
                     } else if (card.id === 'ffy-3') {
                       preloadMythTransitionVideo();
+                      if (vRef.current) {
+                        vRef.current.preload = 'auto';
+                      }
                     } else if (card.id === 'bys-2') {
                       loadByYourSidePage();
                     }

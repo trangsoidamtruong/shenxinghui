@@ -255,18 +255,18 @@ export const MythChapterIndexPage: React.FC<MythChapterIndexPageProps> = ({
                         : `All To Dust - ${ch.titleEN}`
                     }
                     aria-pressed={isSelected}
-                    className={`myth4-node group relative flex h-[42px] sm:h-[46px] md:h-[50px] aspect-[1612/976] cursor-pointer items-center justify-center rounded-full border-0 bg-transparent p-0 transition-transform duration-200 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
+                    className={`myth4-node group relative flex h-[42px] sm:h-[46px] md:h-[50px] aspect-[1612/976] cursor-pointer items-center justify-center rounded-full border-0 bg-transparent p-0 transition-[transform,opacity] duration-200 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
                       isSelected
-                        ? 'scale-110'
-                        : 'hover:scale-110 focus-visible:scale-110'
+                        ? 'scale-110 opacity-100'
+                        : 'opacity-[0.82] hover:scale-110 hover:opacity-100 focus-visible:scale-110 focus-visible:opacity-100'
                     }`}
                   >
                     {/* Soft ambient fallback orb + glow behind node graphic */}
                     <span
                       className={`myth4-node-glow pointer-events-none absolute top-1/2 left-1/2 h-[76%] aspect-square -translate-x-1/2 -translate-y-1/2 rounded-full transition-opacity duration-200 ${
                         isSelected
-                          ? 'opacity-95 shadow-[0_0_18px_rgba(220,205,255,0.95)]'
-                          : 'opacity-75 group-hover:opacity-95 group-hover:shadow-[0_0_16px_rgba(220,205,255,0.85)]'
+                          ? 'opacity-80 shadow-[0_0_16px_rgba(220,205,255,0.75)]'
+                          : 'opacity-45 group-hover:opacity-80 group-hover:shadow-[0_0_14px_rgba(220,205,255,0.7)]'
                       }`}
                       aria-hidden="true"
                     />
@@ -281,15 +281,15 @@ export const MythChapterIndexPage: React.FC<MythChapterIndexPageProps> = ({
                         onError={() => setNodeImgFailed(true)}
                         className={`pointer-events-none absolute inset-0 z-10 h-full w-full object-contain select-none transition-all duration-200 ${
                           isSelected
-                            ? 'brightness-110 drop-shadow-[0_0_12px_rgba(220,204,255,0.95)]'
-                            : 'drop-shadow-[0_3px_10px_rgba(8,5,20,0.75)] group-hover:brightness-110 group-hover:drop-shadow-[0_0_12px_rgba(220,204,255,0.85)]'
+                            ? 'brightness-105 drop-shadow-[0_0_10px_rgba(220,204,255,0.85)]'
+                            : 'brightness-[0.94] drop-shadow-[0_3px_10px_rgba(8,5,20,0.75)] group-hover:brightness-105 group-hover:drop-shadow-[0_0_10px_rgba(220,204,255,0.75)]'
                         }`}
                       />
                     )}
 
-                    {/* Centered pearl-silver circular disc above artwork center & below chapter number */}
+                    {/* Centered soft pearl-mist circular disc above artwork center & below chapter number */}
                     <span
-                      className="pointer-events-none absolute top-1/2 left-1/2 z-[15] h-[47%] aspect-square -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/80 bg-[radial-gradient(circle_at_38%_32%,#ffffff_0%,#eceaf6_58%,#d4d2e6_100%)] shadow-[inset_0_1px_2px_rgba(255,255,255,0.95),0_0_6px_rgba(235,232,248,0.65)]"
+                      className="pointer-events-none absolute top-1/2 left-1/2 z-[15] h-[47%] aspect-square -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/45 bg-[radial-gradient(circle_at_38%_32%,rgba(244,242,252,0.88)_0%,rgba(222,218,240,0.84)_60%,rgba(196,191,222,0.82)_100%)] shadow-[inset_0_1px_2px_rgba(255,255,255,0.75),0_0_4px_rgba(225,220,245,0.45)]"
                       aria-hidden="true"
                     />
 

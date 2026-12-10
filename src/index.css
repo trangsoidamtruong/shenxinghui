@@ -864,7 +864,6 @@
   background-size: cover;
   background-repeat: no-repeat;
   background-position: 68% center;
-  filter: brightness(1.02) saturate(0.96) contrast(1.02);
 }
 
 .bg-video-element {
@@ -874,7 +873,7 @@
   height: 100%;
   object-fit: cover;
   object-position: 68% center;
-  filter: brightness(1.02) saturate(0.96) contrast(1.02);
+  transform: translateZ(0);
 }
 
 .grade {
@@ -3818,9 +3817,9 @@ body.cold #page-dating > :not(#s2):not(.site-header):not(.site-subtabs) {
 .myth4-node-glow {
   background: radial-gradient(
     circle at 50% 50%,
-    rgba(255, 255, 255, 0.92) 0%,
-    rgba(220, 212, 248, 0.58) 55%,
-    rgba(220, 212, 248, 0) 78%
+    rgba(236, 232, 250, 0.52) 0%,
+    rgba(210, 200, 242, 0.28) 55%,
+    rgba(210, 200, 242, 0) 78%
   );
 }
 
