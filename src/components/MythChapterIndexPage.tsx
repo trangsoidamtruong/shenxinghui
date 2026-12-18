@@ -102,6 +102,7 @@ interface MythChapterIndexPageProps {
   onBackHome: () => void;
   onBackToDating: () => void;
   onBackToMyths: () => void;
+  onBackToAllToDust?: () => void;
 }
 
 export const MythChapterIndexPage: React.FC<MythChapterIndexPageProps> = ({
@@ -110,6 +111,7 @@ export const MythChapterIndexPage: React.FC<MythChapterIndexPageProps> = ({
   onBackHome,
   onBackToDating,
   onBackToMyths,
+  onBackToAllToDust,
 }) => {
   const [selectedChapter, setSelectedChapter] = useState<MythChapterNode | null>(
     null
@@ -132,18 +134,18 @@ export const MythChapterIndexPage: React.FC<MythChapterIndexPageProps> = ({
           setSelectedChapter(null);
         } else {
           soundFx.playBack();
-          onBackToMyths();
+          (onBackToAllToDust ?? onBackToMyths)();
         }
       }
     };
     window.addEventListener('keydown', onKeyDown, { capture: true });
     return () =>
       window.removeEventListener('keydown', onKeyDown, { capture: true });
-  }, [selectedChapter, onBackToMyths]);
+  }, [selectedChapter, onBackToAllToDust, onBackToMyths]);
 
   return (
     <div
-      id="page-myth-all-to-dust"
+      id="page-myth-all-to-dust-chapters"
       className="relative z-20 flex h-full w-full flex-col overflow-hidden bg-[#07060f] text-[var(--text-1)]"
     >
       <SiteHeader
@@ -162,6 +164,10 @@ export const MythChapterIndexPage: React.FC<MythChapterIndexPageProps> = ({
           },
           {
             label: 'ALL TO DUST',
+            onClick: onBackToAllToDust ?? onBackToMyths,
+          },
+          {
+            label: lang === 'VI' ? 'CHƯƠNG' : 'CHAPTERS',
           },
         ]}
         langLabel={onToggleLang ? lang : undefined}

@@ -19,6 +19,28 @@ const ByYourSidePage = lazy(() =>
   loadByYourSidePage().then((m) => ({ default: m.ByYourSidePage }))
 );
 
+const loadMythPosterPage = () => import('./MythAllToDustPage');
+const MythPosterPage = lazy(() =>
+  loadMythPosterPage().then((m) => ({ default: m.MythPosterPage }))
+);
+import type { MythPosterId } from './MythAllToDustPage';
+
+const MYTH_POSTER_IDS: readonly MythPosterId[] = [
+  'shooting-stars',
+  'twilights-dawn',
+  'where-stars-scatter',
+  'all-to-dust',
+];
+
+function isMythPosterId(id: string | null | undefined): id is MythPosterId {
+  return (
+    id === 'shooting-stars' ||
+    id === 'twilights-dawn' ||
+    id === 'where-stars-scatter' ||
+    id === 'all-to-dust'
+  );
+}
+
 const loadMythChapterIndexPage = () => import('./MythChapterIndexPage');
 const MythChapterIndexPage = lazy(() =>
   loadMythChapterIndexPage().then((m) => ({ default: m.MythChapterIndexPage }))
@@ -638,7 +660,6 @@ export const DatingPage: React.FC<DatingPageProps> = ({
   const dRef = useRef<HTMLParagraphElement | null>(null);
   const goRef = useRef<HTMLButtonElement | null>(null);
   const spRef = useRef<HTMLDivElement | null>(null);
-  const toastRef = useRef<HTMLDivElement | null>(null);
 
   const mythCurRef = useRef<number>(0);
   const mythBusyRef = useRef<boolean>(false);
@@ -646,7 +667,6 @@ export const DatingPage: React.FC<DatingPageProps> = ({
   const mythIntroPendingRef = useRef<boolean>(false);
   const mythReturnIndexRef = useRef<number | null>(null);
   const mythCtRef = useRef<number>(0);
-  const mythToastTimerRef = useRef<number | null>(null);
   const mythTimersRef = useRef<number[]>([]);
   const mythWheelTimeRef = useRef<number>(0);
 
@@ -687,7 +707,11 @@ export const DatingPage: React.FC<DatingPageProps> = ({
         viRef.current.dataset.mythImg = m.image;
         viRef.current.src = m.image;
       }
+      loadMythPosterPage();
       loadMythChapterIndexPage();
+      const elfPreload = new Image();
+      elfPreload.decoding = 'async';
+      elfPreload.src = '/assets/media/myth4-elf.webp';
     } else if (m.video && vRef.current) {
       const v = vRef.current;
       v.preload = 'auto';
@@ -1125,44 +1149,28 @@ export const DatingPage: React.FC<DatingPageProps> = ({
 
   const handleEnterMythClick = useCallback(() => {
     const currentIdx = mythCurRef.current;
-    const currentMyth = MYTH_ITEMS[currentIdx] ?? MYTH_ITEMS[0];
+    const targetMythId = MYTH_POSTER_IDS[currentIdx] ?? 'shooting-stars';
 
-    if (currentIdx === 3) {
-      clearMythTimers();
-      mythReturnIndexRef.current = 3;
-      mythBusyRef.current = false;
-      mythOpenStateRef.current = false;
-      if (s2Ref.current) {
-        s2Ref.current.classList.remove('live', 'open');
-      }
-      if (vRef.current) {
-        vRef.current.pause();
-      }
-      if (tvRef.current) {
-        tvRef.current.pause();
-        tvRef.current.style.opacity = '0';
-      }
-      document.body.classList.remove('cold');
-      setIsMythsOpen(false);
-      setInternalMythId('all-to-dust');
-      if (onNavigate) {
-        onNavigate('dating/falling-for-you/ffy3/all-to-dust');
-      }
-      return;
+    clearMythTimers();
+    mythReturnIndexRef.current = currentIdx;
+    mythBusyRef.current = false;
+    mythOpenStateRef.current = false;
+    if (s2Ref.current) {
+      s2Ref.current.classList.remove('live', 'open');
     }
-
-    const t = toastRef.current;
-    if (!t) return;
-    t.textContent = `Demo: tại đây bay xuyên vào trang chọn chương của ${currentMyth.k}`;
-    t.style.opacity = '1';
-    if (mythToastTimerRef.current !== null) {
-      window.clearTimeout(mythToastTimerRef.current);
+    if (vRef.current) {
+      vRef.current.pause();
     }
-    mythToastTimerRef.current = window.setTimeout(() => {
-      if (toastRef.current) {
-        toastRef.current.style.opacity = '0';
-      }
-    }, 2600);
+    if (tvRef.current) {
+      tvRef.current.pause();
+      tvRef.current.style.opacity = '0';
+    }
+    document.body.classList.remove('cold');
+    setIsMythsOpen(false);
+    setInternalMythId(targetMythId);
+    if (onNavigate) {
+      onNavigate(`dating/falling-for-you/ffy3/${targetMythId}`);
+    }
   }, [clearMythTimers, onNavigate]);
 
   // Open Myth selector automatically if navigating directly to /dating/falling-for-you/ffy3
@@ -1236,9 +1244,6 @@ export const DatingPage: React.FC<DatingPageProps> = ({
   useEffect(() => {
     return () => {
       clearMythTimers();
-      if (mythToastTimerRef.current !== null) {
-        window.clearTimeout(mythToastTimerRef.current);
-      }
       document.body.classList.remove('cold');
     };
   }, [clearMythTimers]);
@@ -1388,7 +1393,53 @@ export const DatingPage: React.FC<DatingPageProps> = ({
     );
   }
 
-  if (currentMythId === 'all-to-dust') {
+  if (isMythPosterId(currentMythId)) {
+    const mythReturnIdx = MYTH_POSTER_IDS.indexOf(currentMythId);
+    return (
+      <div className="relative z-20 h-full w-full overflow-hidden bg-[var(--void)]">
+        <Suspense fallback={<div className="h-full w-full bg-[#04060f]" />}>
+          <MythPosterPage
+            mythId={currentMythId}
+            lang={lang}
+            isPhone={isPhone}
+            onToggleLang={onToggleLang}
+            onBackHome={onBackHome}
+            onBackToDating={() => {
+              mythReturnIndexRef.current = null;
+              setInternalMythId(null);
+              setInternalCardId(null);
+              setInternalSubTab('FALLING FOR YOU');
+              if (onNavigate) {
+                onNavigate('dating/falling-for-you');
+              }
+            }}
+            onBackToMyths={() => {
+              mythReturnIndexRef.current = mythReturnIdx >= 0 ? mythReturnIdx : 0;
+              setInternalMythId(null);
+              setInternalCardId('ffy-3');
+              if (onNavigate) {
+                onNavigate('dating/falling-for-you/ffy3', {
+                  skipRouterTransition: true,
+                });
+              }
+            }}
+            onOpenChapters={
+              currentMythId === 'all-to-dust'
+                ? () => {
+                    setInternalMythId('all-to-dust-chapters');
+                    if (onNavigate) {
+                      onNavigate('dating/falling-for-you/ffy3/all-to-dust/chapters');
+                    }
+                  }
+                : undefined
+            }
+          />
+        </Suspense>
+      </div>
+    );
+  }
+
+  if (currentMythId === 'all-to-dust-chapters') {
     return (
       <div className="relative z-20 h-full w-full overflow-hidden bg-[var(--void)]">
         <Suspense fallback={<div className="h-full w-full bg-[var(--void)]" />}>
@@ -1414,6 +1465,12 @@ export const DatingPage: React.FC<DatingPageProps> = ({
                 onNavigate('dating/falling-for-you/ffy3', {
                   skipRouterTransition: true,
                 });
+              }
+            }}
+            onBackToAllToDust={() => {
+              setInternalMythId('all-to-dust');
+              if (onNavigate) {
+                onNavigate('dating/falling-for-you/ffy3/all-to-dust');
               }
             }}
           />
@@ -1803,6 +1860,7 @@ export const DatingPage: React.FC<DatingPageProps> = ({
               type="button"
               onMouseEnter={() => {
                 soundFx.playHover();
+                loadMythPosterPage();
                 if (mythCurRef.current === 3) {
                   loadMythChapterIndexPage();
                 }
@@ -1827,7 +1885,6 @@ export const DatingPage: React.FC<DatingPageProps> = ({
             ))}
           </div>
         </div>
-        <div id="toast" ref={toastRef} />
       </section>
     </div>
   );
