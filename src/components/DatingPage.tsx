@@ -225,6 +225,10 @@ const MYTH_LUMIERE_VIDEO_SRC =
   'https://res.cloudinary.com/trangsoidamtruong/video/upload/v1796908265/myth2-vid.mp4';
 const MYTH_KING_VIDEO_SRC =
   'https://res.cloudinary.com/trangsoidamtruong/video/upload/v1795876571/myth-king.mp4';
+const MYTH4_VIDEO_SRC =
+  'https://res.cloudinary.com/trangsoidamtruong/video/upload/ac_none,f_mp4,vc_h264:high,q_auto:good/v1797587667/myth4-vid.mp4';
+const MYTH4_VIDEO_FALLBACK_SRC =
+  'https://res.cloudinary.com/trangsoidamtruong/video/upload/v1797587667/myth4-vid.webm';
 const MYTH4_BG_SRC =
   'https://res.cloudinary.com/trangsoidamtruong/image/upload/f_auto,q_auto,w_1280/v1796729697/myth4-bg.webp';
 const MYTH_TRANSITION_VIDEO_SRC =
@@ -264,10 +268,18 @@ function preloadMythVideo(src: string): Promise<string | null> {
   return p;
 }
 
-function preloadAllMythVideos(): void {
-  preloadMythVideo(MYTH_BG_VIDEO_SRC);
-  preloadMythVideo(MYTH_LUMIERE_VIDEO_SRC);
-  preloadMythVideo(MYTH_KING_VIDEO_SRC);
+function preloadOtherMythVideos(excludeSrc?: string): void {
+  const urls = [
+    MYTH_BG_VIDEO_SRC,
+    MYTH_LUMIERE_VIDEO_SRC,
+    MYTH_KING_VIDEO_SRC,
+    MYTH4_VIDEO_SRC,
+  ].filter((u) => u !== excludeSrc);
+  urls.forEach((url, idx) => {
+    window.setTimeout(() => {
+      preloadMythVideo(url);
+    }, 1200 + idx * 650);
+  });
 }
 
 function preloadMythTransitionVideo(): Promise<string | null> {
@@ -331,7 +343,7 @@ const MYTH_ITEMS: readonly MythItemConfig[] = [
     t: 'All to dust',
     yr: 'NĂM ???+2',
     log: 'Mọi vương triều rồi cũng hóa bụi trần, chỉ còn lời thề vượt qua muôn kiếp mãi vọng vang.',
-    image: MYTH4_BG_SRC,
+    video: MYTH4_VIDEO_SRC,
   },
 ];
 
@@ -718,13 +730,17 @@ export const DatingPage: React.FC<DatingPageProps> = ({
       const cachedBlob = mythVideoBlobCache.get(m.video);
       const nextSrc = cachedBlob ?? m.video;
       if (v.dataset.mythSrc !== m.video || (cachedBlob && v.src !== cachedBlob)) {
+        v.pause();
         v.dataset.mythSrc = m.video;
+        v.dataset.mythFallbackTried = '';
         v.src = nextSrc;
+        v.load();
         srcChanged = true;
       } else if (v.readyState === 0) {
         v.load();
         srcChanged = true;
       }
+      loadMythPosterPage();
     }
     if (tRef.current) {
       tRef.current.textContent = m.t;
@@ -839,11 +855,6 @@ export const DatingPage: React.FC<DatingPageProps> = ({
 
       mythBusyRef.current = true;
 
-      // Start warming the target Myth video immediately while fade-out runs
-      if (targetMyth.video) {
-        preloadMythVideo(targetMyth.video);
-      }
-
       const fadeOut = vw.animate([{ opacity: 1 }, { opacity: 0 }], {
         duration: 350,
         easing: 'ease-out',
@@ -861,8 +872,8 @@ export const DatingPage: React.FC<DatingPageProps> = ({
         const reveal = () => {
           if (revealed) return;
           revealed = true;
-          v.removeEventListener('loadeddata', onVideoReady);
           v.removeEventListener('canplay', onVideoReady);
+          v.removeEventListener('canplaythrough', onVideoReady);
           if (vi) vi.onload = null;
           if (targetMyth.video && mythCurRef.current === i) {
             ensureCurrentMythVideoPlaying();
@@ -894,15 +905,15 @@ export const DatingPage: React.FC<DatingPageProps> = ({
           if (!srcChanged && v.readyState >= 1) {
             v.currentTime = 0;
           }
-          if (v.readyState >= 2) {
+          if (v.readyState >= 3) {
             ensureCurrentMythVideoPlaying();
             reveal();
           } else {
-            v.addEventListener('loadeddata', onVideoReady, { once: true });
             v.addEventListener('canplay', onVideoReady, { once: true });
+            v.addEventListener('canplaythrough', onVideoReady, { once: true });
             v.play().catch(() => {});
-            // Generous fallback so slow connections still unlock UI without flashing black too early
-            addMythTimeout(reveal, 2800);
+            // Generous fallback so slow connections still unlock UI cleanly
+            addMythTimeout(reveal, 2400);
           }
         }
       }, 360);
@@ -929,7 +940,7 @@ export const DatingPage: React.FC<DatingPageProps> = ({
       s2.classList.add('open');
       mythCurRef.current = initialIndex;
       const srcChanged = fillMyth(initialIndex);
-      preloadAllMythVideos();
+      preloadOtherMythVideos(MYTH_ITEMS[initialIndex]?.video);
 
       if (skipIntro) {
         mythIntroPendingRef.current = false;
@@ -1622,7 +1633,7 @@ export const DatingPage: React.FC<DatingPageProps> = ({
                       loadMemoriaPage();
                     } else if (card.id === 'ffy-3') {
                       preloadMythTransitionVideo();
-                      preloadAllMythVideos();
+                      preloadOtherMythVideos();
                       if (vRef.current) {
                         vRef.current.preload = 'auto';
                       }
@@ -1797,14 +1808,23 @@ export const DatingPage: React.FC<DatingPageProps> = ({
             muted
             loop
             playsInline
-            preload="metadata"
+            disablePictureInPicture
+            disableRemotePlayback
+            preload="auto"
             onLoadedData={ensureCurrentMythVideoPlaying}
             onCanPlay={ensureCurrentMythVideoPlaying}
             onError={() => {
               const v = vRef.current;
               const fallbackUrl = v?.dataset.mythSrc;
-              if (v && fallbackUrl && v.src.startsWith('blob:')) {
+              if (!v || !fallbackUrl) return;
+              if (v.src.startsWith('blob:')) {
                 v.src = fallbackUrl;
+              } else if (
+                fallbackUrl === MYTH4_VIDEO_SRC &&
+                v.dataset.mythFallbackTried !== '1'
+              ) {
+                v.dataset.mythFallbackTried = '1';
+                v.src = MYTH4_VIDEO_FALLBACK_SRC;
               }
             }}
           />
@@ -1819,7 +1839,6 @@ export const DatingPage: React.FC<DatingPageProps> = ({
           />
           <div className="shade" />
         </div>
-        <div className="scan" />
         <div
           id="im"
           ref={imRef}
