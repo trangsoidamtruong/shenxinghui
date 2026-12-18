@@ -309,9 +309,12 @@ function preloadMythTransitionVideo(): Promise<string | null> {
 
 interface MythItemConfig {
   k: string;
+  kEN: string;
   t: string;
+  tEN: string;
   yr: string;
   log: string;
+  logEN: string;
   video?: string;
   image?: string;
 }
@@ -319,30 +322,42 @@ interface MythItemConfig {
 const MYTH_ITEMS: readonly MythItemConfig[] = [
   {
     k: 'Kiếp I',
+    kEN: 'Myth I',
     t: 'Sao băng nơi đầu ngón tay',
+    tEN: 'Shooting Stars',
     yr: 'NĂM ???',
     log: 'Khi hoa Tinh Thần nở rộ, kẻ viễn du sẽ trở về cố hương.',
+    logEN: 'When the starlight blossoms bloom, the voyager will return home.',
     video: MYTH_BG_VIDEO_SRC,
   },
   {
     k: 'Kiếp II',
+    kEN: 'Myth II',
     t: 'Đêm tàn hửng sáng',
+    tEN: "Twilight's Dawn",
     yr: 'HIỆN TẠI',
     log: 'Khi bóng đêm lại bao trùm Linkon, liệu ánh trăng ở đại nạn năm nào có thể xua tan mây mù lần nữa?',
+    logEN: 'As night falls over Linkon once more, can that moonlit legend pierce the clouds again?',
     video: MYTH_LUMIERE_VIDEO_SRC,
   },
   {
     k: 'Kiếp III',
+    kEN: 'Myth III',
     t: 'Nơi muôn sao thất lạc',
+    tEN: 'Where Stars Scatter',
     yr: 'NĂM ???+1',
     log: 'Đây là hồi kết của Philos, và cũng là câu chuyện cuộc đời tôi.',
+    logEN: 'This is the end of Philos, and the story of my life.',
     video: MYTH_KING_VIDEO_SRC,
   },
   {
     k: 'Kiếp IV',
+    kEN: 'Myth IV',
     t: 'All to dust',
+    tEN: 'All to Dust',
     yr: 'NĂM ???+2',
     log: 'Mọi vương triều rồi cũng hóa bụi trần, chỉ còn lời thề vượt qua muôn kiếp mãi vọng vang.',
+    logEN: 'Every kingdom eventually turns to dust, leaving only a vow echoing across lifetimes.',
     video: MYTH4_VIDEO_SRC,
   },
 ];
@@ -743,10 +758,10 @@ export const DatingPage: React.FC<DatingPageProps> = ({
       loadMythPosterPage();
     }
     if (tRef.current) {
-      tRef.current.textContent = m.t;
+      tRef.current.textContent = lang === 'VI' ? m.t : m.tEN;
     }
     if (dRef.current) {
-      dRef.current.textContent = m.log;
+      dRef.current.textContent = lang === 'VI' ? m.log : m.logEN;
     }
     if (spRef.current) {
       const nodes = spRef.current.querySelectorAll('button.n');
@@ -756,7 +771,19 @@ export const DatingPage: React.FC<DatingPageProps> = ({
       goRef.current.disabled = false;
     }
     return srcChanged;
-  }, []);
+  }, [lang]);
+
+  // Sync Myth selector title & subtitle immediately when language toggles
+  useEffect(() => {
+    const m = MYTH_ITEMS[mythCurRef.current];
+    if (!m) return;
+    if (tRef.current) {
+      tRef.current.textContent = lang === 'VI' ? m.t : m.tEN;
+    }
+    if (dRef.current) {
+      dRef.current.textContent = lang === 'VI' ? m.log : m.logEN;
+    }
+  }, [lang]);
 
   const paintMythCounter = useCallback((t: number) => {
     const rn = rnRef.current;
@@ -1889,7 +1916,7 @@ export const DatingPage: React.FC<DatingPageProps> = ({
                 handleEnterMythClick();
               }}
             >
-              Xem
+              {lang === 'VI' ? 'Xem' : 'View'}
             </button>
           </div>
           <div id="sp" ref={spRef}>
@@ -1898,7 +1925,7 @@ export const DatingPage: React.FC<DatingPageProps> = ({
                 key={m.k}
                 type="button"
                 className={i === 0 ? 'n on' : 'n'}
-                aria-label={`${m.k} ${m.t}`}
+                aria-label={lang === 'VI' ? `${m.k} ${m.t}` : `${m.kEN} ${m.tEN}`}
                 onClick={() => jumpMyth(i)}
               />
             ))}

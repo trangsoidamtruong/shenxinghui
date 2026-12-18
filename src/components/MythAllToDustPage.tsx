@@ -46,13 +46,19 @@ interface MythChapterData {
   titleEN: string;
 }
 
+type MythTitleSizeClass = '' | 'is-title-medium' | 'is-title-long' | 'is-title-xl';
+
 interface MythPosterConfig {
   id: MythPosterId;
   domId: string;
-  title: string;
-  titleClass: '' | 'is-title-medium' | 'is-title-long';
+  titleVI: string;
+  titleLinesVI?: readonly string[];
+  titleEN: string;
+  titleClassVI: MythTitleSizeClass;
+  titleClassEN: MythTitleSizeClass;
   spineLabel: string;
   ghostSrc: string;
+  ghostFlipX?: boolean;
   showcaseAriaVI: string;
   showcaseAriaEN: string;
   panels: ReadonlyArray<MythPanelAsset>;
@@ -63,11 +69,15 @@ const MYTH_POSTER_CONFIGS: Record<MythPosterId, MythPosterConfig> = {
   'shooting-stars': {
     id: 'shooting-stars',
     domId: 'page-myth-shooting-stars',
-    title: 'SHOOTING STARS',
-    titleClass: 'is-title-medium',
+    titleVI: 'SAO BĂNG NƠI ĐẦU NGÓN TAY',
+    titleLinesVI: ['SAO BĂNG', 'NƠI ĐẦU NGÓN TAY'],
+    titleEN: 'SHOOTING STARS',
+    titleClassVI: 'is-title-medium',
+    titleClassEN: 'is-title-medium',
     spineLabel: 'LIGHTSEEKER 01-09',
     ghostSrc:
       'https://res.cloudinary.com/trangsoidamtruong/image/upload/v1797562322/myth1-comp.webp',
+    ghostFlipX: true,
     showcaseAriaVI: 'Năm khung cảnh Shooting Stars',
     showcaseAriaEN: 'Shooting Stars Five Scenes',
     panels: [
@@ -127,8 +137,11 @@ const MYTH_POSTER_CONFIGS: Record<MythPosterId, MythPosterConfig> = {
   'twilights-dawn': {
     id: 'twilights-dawn',
     domId: 'page-myth-twilights-dawn',
-    title: "TWILIGHT'S DAWN",
-    titleClass: 'is-title-medium',
+    titleVI: 'ĐÊM TÀN HỬNG SÁNG',
+    titleLinesVI: ['ĐÊM TÀN', 'HỬNG SÁNG'],
+    titleEN: "TWILIGHT'S DAWN",
+    titleClassVI: '',
+    titleClassEN: 'is-title-medium',
     spineLabel: 'LUMIERE 01-09',
     ghostSrc:
       'https://res.cloudinary.com/trangsoidamtruong/image/upload/v1797562321/myth2-comp.webp',
@@ -191,8 +204,11 @@ const MYTH_POSTER_CONFIGS: Record<MythPosterId, MythPosterConfig> = {
   'where-stars-scatter': {
     id: 'where-stars-scatter',
     domId: 'page-myth-where-stars-scatter',
-    title: 'WHERE STARS SCATTER',
-    titleClass: 'is-title-long',
+    titleVI: 'NƠI MUÔN SAO THẤT LẠC',
+    titleLinesVI: ['NƠI MUÔN SAO', 'THẤT LẠC'],
+    titleEN: 'WHERE STARS SCATTER',
+    titleClassVI: 'is-title-medium',
+    titleClassEN: 'is-title-long',
     spineLabel: 'KING OF DARKNIGHT 01-09',
     ghostSrc:
       'https://res.cloudinary.com/trangsoidamtruong/image/upload/v1797562323/myth3-comp.webp',
@@ -255,8 +271,10 @@ const MYTH_POSTER_CONFIGS: Record<MythPosterId, MythPosterConfig> = {
   'all-to-dust': {
     id: 'all-to-dust',
     domId: 'page-myth-all-to-dust',
-    title: 'ALL TO DUST',
-    titleClass: '',
+    titleVI: 'ALL TO DUST',
+    titleEN: 'ALL TO DUST',
+    titleClassVI: '',
+    titleClassEN: '',
     spineLabel: 'KING OF ELVENLUME 01-09',
     ghostSrc:
       'https://res.cloudinary.com/trangsoidamtruong/image/upload/v1797562321/myth4-comp.webp',
@@ -342,6 +360,9 @@ export const MythPosterPage: React.FC<MythPosterPageProps> = ({
 }) => {
   const isVI = lang === 'VI';
   const config = MYTH_POSTER_CONFIGS[mythId] ?? MYTH_POSTER_CONFIGS['all-to-dust'];
+  const displayTitle = isVI ? config.titleVI : config.titleEN;
+  const displayTitleLines = isVI ? config.titleLinesVI : undefined;
+  const displayTitleClass = isVI ? config.titleClassVI : config.titleClassEN;
 
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [hoveredSlot, setHoveredSlot] = useState<string | null>(null);
@@ -407,7 +428,7 @@ export const MythPosterPage: React.FC<MythPosterPageProps> = ({
             onClick: onBackToMyths,
           },
           {
-            label: config.title,
+            label: displayTitle,
           },
         ]}
         langLabel={onToggleLang ? lang : undefined}
@@ -446,7 +467,7 @@ export const MythPosterPage: React.FC<MythPosterPageProps> = ({
               key={config.ghostSrc}
               src={config.ghostSrc}
               alt=""
-              className="m4p-ghost-img"
+              className={`m4p-ghost-img${config.ghostFlipX ? ' is-flipped' : ''}`}
               decoding="async"
               referrerPolicy="no-referrer"
               onError={() => setGhostFailed(true)}
@@ -491,16 +512,18 @@ export const MythPosterPage: React.FC<MythPosterPageProps> = ({
               <div className="m4p-title-wrap">
                 <h1
                   className={`m4p-title${
-                    config.titleClass ? ` ${config.titleClass}` : ''
+                    displayTitleClass ? ` ${displayTitleClass}` : ''
                   }`}
-                  aria-label={config.title}
+                  aria-label={displayTitle}
                 >
-                  {config.title}
+                  {displayTitleLines
+                    ? displayTitleLines.map((line) => (
+                        <span key={line} className="m4p-title-line">
+                          {line}
+                        </span>
+                      ))
+                    : displayTitle}
                 </h1>
-                {/* Crisp Diagonal Graphic Slashes slicing across the headline */}
-                <span className="m4p-slash m4p-slash-1" aria-hidden="true" />
-                <span className="m4p-slash m4p-slash-2" aria-hidden="true" />
-                <span className="m4p-slash m4p-slash-3" aria-hidden="true" />
               </div>
             </div>
           </section>
