@@ -46,6 +46,11 @@ const MythChapterIndexPage = lazy(() =>
   loadMythChapterIndexPage().then((m) => ({ default: m.MythChapterIndexPage }))
 );
 
+const loadMythChapterReaderPage = () => import('./MythChapterReaderPage');
+const MythChapterReaderPage = lazy(() =>
+  loadMythChapterReaderPage().then((m) => ({ default: m.MythChapterReaderPage }))
+);
+
 import { AnecdoteReaderPage } from './AnecdoteReaderPage';
 
 interface DatingPageProps {
@@ -224,7 +229,9 @@ const MYTH_BG_VIDEO_SRC =
 const MYTH_LUMIERE_VIDEO_SRC =
   'https://res.cloudinary.com/trangsoidamtruong/video/upload/v1796908265/myth2-vid.mp4';
 const MYTH_KING_VIDEO_SRC =
-  'https://res.cloudinary.com/trangsoidamtruong/video/upload/v1795876571/myth-king.mp4';
+  'https://res.cloudinary.com/trangsoidamtruong/video/upload/ac_none,f_mp4,vc_h264:high,q_auto:good/v1797739509/myth3-vid.mp4';
+const MYTH_KING_VIDEO_FALLBACK_SRC =
+  'https://res.cloudinary.com/trangsoidamtruong/video/upload/v1797739509/myth3-vid.webm';
 const MYTH4_VIDEO_SRC =
   'https://res.cloudinary.com/trangsoidamtruong/video/upload/ac_none,f_mp4,vc_h264:high,q_auto:good/v1797587667/myth4-vid.mp4';
 const MYTH4_VIDEO_FALLBACK_SRC =
@@ -736,6 +743,7 @@ export const DatingPage: React.FC<DatingPageProps> = ({
       }
       loadMythPosterPage();
       loadMythChapterIndexPage();
+      loadMythChapterReaderPage();
       const elfPreload = new Image();
       elfPreload.decoding = 'async';
       elfPreload.src = '/assets/media/myth4-elf.webp';
@@ -1471,6 +1479,21 @@ export const DatingPage: React.FC<DatingPageProps> = ({
                   }
                 : undefined
             }
+            availableChapterIndices={
+              currentMythId === 'all-to-dust' ? new Set([0]) : undefined
+            }
+            onOpenChapter={
+              currentMythId === 'all-to-dust'
+                ? (chapterIdx) => {
+                    if (chapterIdx === 0) {
+                      setInternalMythId('all-to-dust-01');
+                      if (onNavigate) {
+                        onNavigate('dating/falling-for-you/ffy3/all-to-dust/01');
+                      }
+                    }
+                  }
+                : undefined
+            }
           />
         </Suspense>
       </div>
@@ -1509,6 +1532,64 @@ export const DatingPage: React.FC<DatingPageProps> = ({
               setInternalMythId('all-to-dust');
               if (onNavigate) {
                 onNavigate('dating/falling-for-you/ffy3/all-to-dust');
+              }
+            }}
+            onOpenChapter={(chapterNum) => {
+              if (chapterNum === 1) {
+                setInternalMythId('all-to-dust-01');
+                if (onNavigate) {
+                  onNavigate('dating/falling-for-you/ffy3/all-to-dust/01');
+                }
+              }
+            }}
+          />
+        </Suspense>
+      </div>
+    );
+  }
+
+  const myth4ChapterMatch = currentMythId?.match(/^all-to-dust-(\d+)$/);
+  if (myth4ChapterMatch) {
+    const activeChapterNum = Number(myth4ChapterMatch[1]) || 1;
+    return (
+      <div className="relative z-20 h-full w-full overflow-hidden bg-[var(--void)]">
+        <Suspense fallback={<div className="h-full w-full bg-[var(--void)]" />}>
+          <MythChapterReaderPage
+            chapterNum={activeChapterNum}
+            lang={lang}
+            isPhone={isPhone}
+            onToggleLang={onToggleLang}
+            onBackHome={onBackHome}
+            onBackToDating={() => {
+              mythReturnIndexRef.current = null;
+              setInternalMythId(null);
+              setInternalCardId(null);
+              setInternalSubTab('FALLING FOR YOU');
+              if (onNavigate) {
+                onNavigate('dating/falling-for-you');
+              }
+            }}
+            onBackToMyths={() => {
+              mythReturnIndexRef.current = 3;
+              setInternalMythId(null);
+              setInternalCardId('ffy-3');
+              if (onNavigate) {
+                onNavigate('dating/falling-for-you/ffy3', {
+                  skipRouterTransition: true,
+                });
+              }
+            }}
+            onBackToAllToDust={() => {
+              setInternalMythId('all-to-dust');
+              if (onNavigate) {
+                onNavigate('dating/falling-for-you/ffy3/all-to-dust');
+              }
+            }}
+            onSelectChapter={(num) => {
+              const pad = String(num).padStart(2, '0');
+              setInternalMythId(`all-to-dust-${pad}`);
+              if (onNavigate) {
+                onNavigate(`dating/falling-for-you/ffy3/all-to-dust/${pad}`);
               }
             }}
           />
@@ -1846,12 +1927,14 @@ export const DatingPage: React.FC<DatingPageProps> = ({
               if (!v || !fallbackUrl) return;
               if (v.src.startsWith('blob:')) {
                 v.src = fallbackUrl;
-              } else if (
-                fallbackUrl === MYTH4_VIDEO_SRC &&
-                v.dataset.mythFallbackTried !== '1'
-              ) {
-                v.dataset.mythFallbackTried = '1';
-                v.src = MYTH4_VIDEO_FALLBACK_SRC;
+              } else if (v.dataset.mythFallbackTried !== '1') {
+                if (fallbackUrl === MYTH4_VIDEO_SRC) {
+                  v.dataset.mythFallbackTried = '1';
+                  v.src = MYTH4_VIDEO_FALLBACK_SRC;
+                } else if (fallbackUrl === MYTH_KING_VIDEO_SRC) {
+                  v.dataset.mythFallbackTried = '1';
+                  v.src = MYTH_KING_VIDEO_FALLBACK_SRC;
+                }
               }
             }}
           />
@@ -1909,6 +1992,7 @@ export const DatingPage: React.FC<DatingPageProps> = ({
                 loadMythPosterPage();
                 if (mythCurRef.current === 3) {
                   loadMythChapterIndexPage();
+                  loadMythChapterReaderPage();
                 }
               }}
               onClick={() => {

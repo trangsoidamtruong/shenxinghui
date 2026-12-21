@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { soundFx } from '../utils/soundFx';
 import { isSiteLang, getSiteLangSwitchTitle } from '../utils/lang';
 
@@ -47,11 +47,166 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({
     ? getSiteLangSwitchTitle(langLabel)
     : langAriaLabel;
 
+  const crumbNavRef = useRef<HTMLElement>(null);
+  const dragStateRef = useRef<{
+    active: boolean;
+    startX: number;
+    startScrollLeft: number;
+    dragged: boolean;
+  }>({
+    active: false,
+    startX: 0,
+    startScrollLeft: 0,
+    dragged: false,
+  });
+  const suppressClickRef = useRef(false);
+
+  const [isDragging, setIsDragging] = useState(false);
+  const [scrollFlags, setScrollFlags] = useState({
+    overflow: false,
+    left: false,
+    right: false,
+  });
+
+  const updateScrollFlags = useCallback(() => {
+    const el = crumbNavRef.current;
+    if (!el) return;
+    const maxScroll = Math.max(0, el.scrollWidth - el.clientWidth);
+    const overflow = maxScroll > 2;
+    const left = overflow && el.scrollLeft > 2;
+    const right = overflow && el.scrollLeft < maxScroll - 2;
+    setScrollFlags((prev) =>
+      prev.overflow === overflow && prev.left === left && prev.right === right
+        ? prev
+        : { overflow, left, right }
+    );
+  }, []);
+
+  const breadcrumbKey = breadcrumbs.map((b) => b.label).join('\u0000');
+
+  useEffect(() => {
+    const el = crumbNavRef.current;
+    if (!el) return;
+    const raf = requestAnimationFrame(() => {
+      const maxScroll = Math.max(0, el.scrollWidth - el.clientWidth);
+      if (maxScroll > 2) {
+        el.scrollLeft = maxScroll;
+      } else {
+        el.scrollLeft = 0;
+      }
+      updateScrollFlags();
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [breadcrumbKey, updateScrollFlags]);
+
+  useEffect(() => {
+    const el = crumbNavRef.current;
+    if (!el) return;
+    updateScrollFlags();
+
+    const ro =
+      typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver(() => updateScrollFlags())
+        : null;
+    ro?.observe(el);
+    window.addEventListener('resize', updateScrollFlags);
+
+    return () => {
+      ro?.disconnect();
+      window.removeEventListener('resize', updateScrollFlags);
+    };
+  }, [updateScrollFlags]);
+
+  useEffect(() => {
+    const handlePointerMove = (e: PointerEvent) => {
+      const drag = dragStateRef.current;
+      const el = crumbNavRef.current;
+      if (!drag.active || !el) return;
+      const dx = e.clientX - drag.startX;
+      if (!drag.dragged && Math.abs(dx) >= 5) {
+        drag.dragged = true;
+        setIsDragging(true);
+      }
+      if (drag.dragged) {
+        el.scrollLeft = drag.startScrollLeft - dx;
+      }
+    };
+
+    const handlePointerEnd = () => {
+      const drag = dragStateRef.current;
+      if (!drag.active) return;
+      if (drag.dragged) {
+        suppressClickRef.current = true;
+        window.setTimeout(() => {
+          suppressClickRef.current = false;
+        }, 0);
+      }
+      drag.active = false;
+      drag.dragged = false;
+      setIsDragging(false);
+    };
+
+    window.addEventListener('pointermove', handlePointerMove);
+    window.addEventListener('pointerup', handlePointerEnd);
+    window.addEventListener('pointercancel', handlePointerEnd);
+    return () => {
+      window.removeEventListener('pointermove', handlePointerMove);
+      window.removeEventListener('pointerup', handlePointerEnd);
+      window.removeEventListener('pointercancel', handlePointerEnd);
+    };
+  }, []);
+
+  const handleCrumbPointerDown = (e: React.PointerEvent<HTMLElement>) => {
+    if (e.pointerType === 'touch' || e.button !== 0) return;
+    const el = crumbNavRef.current;
+    if (!el || el.scrollWidth <= el.clientWidth + 2) return;
+    dragStateRef.current = {
+      active: true,
+      startX: e.clientX,
+      startScrollLeft: el.scrollLeft,
+      dragged: false,
+    };
+  };
+
+  const handleCrumbClickCapture = (e: React.MouseEvent<HTMLElement>) => {
+    if (suppressClickRef.current) {
+      e.preventDefault();
+      e.stopPropagation();
+      suppressClickRef.current = false;
+    }
+  };
+
+  const handleCrumbWheel = (e: React.WheelEvent<HTMLElement>) => {
+    const el = crumbNavRef.current;
+    if (!el || el.scrollWidth <= el.clientWidth + 2) return;
+    if (e.deltaX === 0 && e.deltaY !== 0) {
+      el.scrollLeft += e.deltaY;
+    }
+  };
+
+  const crumbClasses = [
+    'site-crumb',
+    scrollFlags.overflow ? 'is-overflowing' : '',
+    scrollFlags.left ? 'is-can-scroll-left' : '',
+    scrollFlags.right ? 'is-can-scroll-right' : '',
+    isDragging ? 'is-dragging' : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
+
   return (
     <>
       <header className="site-header">
         <div className="wrap site-header-inner">
-          <nav aria-label="Breadcrumb" className="site-crumb">
+          <nav
+            ref={crumbNavRef}
+            aria-label="Breadcrumb"
+            className={crumbClasses}
+            onScroll={updateScrollFlags}
+            onPointerDown={handleCrumbPointerDown}
+            onClickCapture={handleCrumbClickCapture}
+            onWheel={handleCrumbWheel}
+          >
             {breadcrumbs.map((item, idx) => {
               const isCurrent = idx === lastIndex;
               const isRoot = idx === 0;

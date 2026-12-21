@@ -103,6 +103,7 @@ interface MythChapterIndexPageProps {
   onBackToDating: () => void;
   onBackToMyths: () => void;
   onBackToAllToDust?: () => void;
+  onOpenChapter?: (chapterNum: number) => void;
 }
 
 export const MythChapterIndexPage: React.FC<MythChapterIndexPageProps> = ({
@@ -112,6 +113,7 @@ export const MythChapterIndexPage: React.FC<MythChapterIndexPageProps> = ({
   onBackToDating,
   onBackToMyths,
   onBackToAllToDust,
+  onOpenChapter,
 }) => {
   const [selectedChapter, setSelectedChapter] = useState<MythChapterNode | null>(
     null
@@ -325,23 +327,42 @@ export const MythChapterIndexPage: React.FC<MythChapterIndexPageProps> = ({
                   : selectedChapter.titleEN}
               </div>
               <p className="mt-0.5 font-[var(--font-sans)] text-xs text-white/75">
-                {lang === 'VI'
-                  ? 'Nội dung chương đang được cập nhật.'
-                  : 'Chapter story content is coming soon.'}
+                {selectedChapter.id === 1 && onOpenChapter
+                  ? lang === 'VI'
+                    ? 'Đã có bản dịch Chương 01.'
+                    : 'Chapter 01 story text is available.'
+                  : lang === 'VI'
+                    ? 'Nội dung chương đang được cập nhật.'
+                    : 'Chapter story content is coming soon.'}
               </p>
             </div>
-            <button
-              type="button"
-              onMouseEnter={() => soundFx.playHover()}
-              onClick={() => {
-                soundFx.playBack();
-                setSelectedChapter(null);
-              }}
-              aria-label={lang === 'VI' ? 'Đóng thông báo' : 'Close notice'}
-              className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center border border-white/20 bg-white/5 text-white/80 transition-colors hover:border-white/50 hover:text-white focus-visible:outline-2 focus-visible:outline-white"
-            >
-              <X className="h-4 w-4" />
-            </button>
+            <div className="flex shrink-0 items-center gap-2">
+              {selectedChapter.id === 1 && onOpenChapter && (
+                <button
+                  type="button"
+                  onMouseEnter={() => soundFx.playHover()}
+                  onClick={() => {
+                    soundFx.playSelect();
+                    onOpenChapter(selectedChapter.id);
+                  }}
+                  className="cursor-pointer whitespace-nowrap border border-[var(--lilac)]/70 bg-[var(--indigo-tint)]/85 px-3 py-1.5 font-[var(--font-mono)] text-[11px] uppercase tracking-[0.14em] text-white transition-colors hover:border-white hover:bg-[var(--violet)]/40"
+                >
+                  {lang === 'VI' ? 'Đọc chương' : 'Read'}
+                </button>
+              )}
+              <button
+                type="button"
+                onMouseEnter={() => soundFx.playHover()}
+                onClick={() => {
+                  soundFx.playBack();
+                  setSelectedChapter(null);
+                }}
+                aria-label={lang === 'VI' ? 'Đóng thông báo' : 'Close notice'}
+                className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center border border-white/20 bg-white/5 text-white/80 transition-colors hover:border-white/50 hover:text-white focus-visible:outline-2 focus-visible:outline-white"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
           </div>
         )}
       </main>

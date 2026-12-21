@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { ChevronRight, X } from 'lucide-react';
 import { SiteHeader } from './SiteHeader';
 import { soundFx } from '../utils/soundFx';
 import { type SiteLang } from '../utils/lang';
@@ -48,6 +49,17 @@ interface MythChapterData {
 
 type MythTitleSizeClass = '' | 'is-title-medium' | 'is-title-long' | 'is-title-xl';
 
+interface MythEventMeta {
+  badgeVI: string;
+  badgeEN: string;
+  titleVI: string;
+  titleEN: string;
+  subtitleVI: string;
+  subtitleEN: string;
+  summaryVI: string;
+  summaryEN: string;
+}
+
 interface MythPosterConfig {
   id: MythPosterId;
   domId: string;
@@ -61,6 +73,7 @@ interface MythPosterConfig {
   ghostFlipX?: boolean;
   showcaseAriaVI: string;
   showcaseAriaEN: string;
+  eventMeta: MythEventMeta;
   panels: ReadonlyArray<MythPanelAsset>;
   chapters: ReadonlyArray<MythChapterData>;
 }
@@ -80,6 +93,18 @@ const MYTH_POSTER_CONFIGS: Record<MythPosterId, MythPosterConfig> = {
     ghostFlipX: true,
     showcaseAriaVI: 'Năm khung cảnh Shooting Stars',
     showcaseAriaEN: 'Shooting Stars Five Scenes',
+    eventMeta: {
+      badgeVI: 'SỰ KIỆN · KIẾP I',
+      badgeEN: 'EVENT · MYTH I',
+      titleVI: 'Ánh Sao Truy Quang',
+      titleEN: 'Lightseeker',
+      subtitleVI: 'Sự kiện Truyền Thuyết · Sao Băng Nơi Đầu Ngón Tay',
+      subtitleEN: 'Companion Myth Event · Shooting Stars',
+      summaryVI:
+        'Hồ sơ sự kiện đồng hành của Thẩm Tinh Hồi trong hình thái Hiệp Sĩ Truy Quang, ghi lại chặng đường cùng lời thề trở về cố hương khi hoa Tinh Thần nở rộ.',
+      summaryEN:
+        'Companion event archive featuring Xavier as Lightseeker, chronicling the journey across Philos and the vow to return when starlight blossoms.',
+    },
     panels: [
       {
         id: 0,
@@ -147,6 +172,18 @@ const MYTH_POSTER_CONFIGS: Record<MythPosterId, MythPosterConfig> = {
       'https://res.cloudinary.com/trangsoidamtruong/image/upload/v1797562321/myth2-comp.webp',
     showcaseAriaVI: "Năm khung cảnh Twilight's Dawn",
     showcaseAriaEN: "Twilight's Dawn Five Scenes",
+    eventMeta: {
+      badgeVI: 'SỰ KIỆN · KIẾP II',
+      badgeEN: 'EVENT · MYTH II',
+      titleVI: 'Ánh Trăng Lumiere',
+      titleEN: 'Lumiere',
+      subtitleVI: 'Sự kiện Truyền Thuyết · Đêm Tàn Hửng Sáng',
+      subtitleEN: "Companion Myth Event · Twilight's Dawn",
+      summaryVI:
+        'Hồ sơ sự kiện đồng hành của Thẩm Tinh Hồi dưới danh tính Lumiere giữa màn đêm Linkon, tái hiện trận chiến bên dưới ánh trăng rực sáng.',
+      summaryEN:
+        'Companion event archive featuring Xavier as Lumiere in Linkon nocturne, revisiting the moonlit battle beneath gathering clouds.',
+    },
     panels: [
       {
         id: 0,
@@ -214,6 +251,18 @@ const MYTH_POSTER_CONFIGS: Record<MythPosterId, MythPosterConfig> = {
       'https://res.cloudinary.com/trangsoidamtruong/image/upload/v1797562323/myth3-comp.webp',
     showcaseAriaVI: 'Năm khung cảnh Where Stars Scatter',
     showcaseAriaEN: 'Where Stars Scatter Five Scenes',
+    eventMeta: {
+      badgeVI: 'SỰ KIỆN · KIẾP III',
+      badgeEN: 'EVENT · MYTH III',
+      titleVI: 'Vị Vua Bóng Đêm',
+      titleEN: 'King of Darknight',
+      subtitleVI: 'Sự kiện Truyền Thuyết · Nơi Muôn Sao Thất Lạc',
+      subtitleEN: 'Companion Myth Event · Where Stars Scatter',
+      summaryVI:
+        'Hồ sơ sự kiện đồng hành của Thẩm Tinh Hồi trong hình thái King of Darknight, lưu giữ chương cuối cùng của Philos và quỹ đạo muôn sao.',
+      summaryEN:
+        'Companion event archive featuring Xavier as King of Darknight, preserving the final chapter of Philos and scattered orbits.',
+    },
     panels: [
       {
         id: 0,
@@ -280,6 +329,18 @@ const MYTH_POSTER_CONFIGS: Record<MythPosterId, MythPosterConfig> = {
       'https://res.cloudinary.com/trangsoidamtruong/image/upload/v1797562321/myth4-comp.webp',
     showcaseAriaVI: 'Năm khung cảnh All To Dust',
     showcaseAriaEN: 'All To Dust Five Scenes',
+    eventMeta: {
+      badgeVI: 'SỰ KIỆN · KIẾP IV',
+      badgeEN: 'EVENT · MYTH IV',
+      titleVI: 'Vương Quốc Elvenlume',
+      titleEN: 'King of Elvenlume',
+      subtitleVI: 'Sự kiện Truyền Thuyết · All To Dust',
+      subtitleEN: 'Companion Myth Event · All To Dust',
+      summaryVI:
+        'Hồ sơ sự kiện đồng hành của Thẩm Tinh Hồi trong hình thái King of Elvenlume, nơi vạn vật hóa tro bụi nhưng lời thề vẫn vang vọng.',
+      summaryEN:
+        'Companion event archive featuring Xavier as King of Elvenlume, where kingdoms fade to dust yet an eternal vow endures.',
+    },
     panels: [
       {
         id: 0,
@@ -323,7 +384,7 @@ const MYTH_POSTER_CONFIGS: Record<MythPosterId, MythPosterConfig> = {
       },
     ],
     chapters: [
-      { id: 0, panelId: 0, titleVI: 'Lời mở đầu', titleEN: 'Prologue' },
+      { id: 0, panelId: 0, titleVI: 'Chương 01', titleEN: 'Chapter 01' },
       { id: 1, panelId: 0, titleVI: 'Cánh cổng phía Bắc', titleEN: 'The Northern Gate' },
       { id: 2, panelId: 1, titleVI: 'Tiếng vọng', titleEN: 'Echoes' },
       { id: 3, panelId: 1, titleVI: 'Thác nước im lặng', titleEN: 'Silent Waterfall' },
@@ -347,6 +408,9 @@ export interface MythPosterPageProps {
   onBackToDating: () => void;
   onBackToMyths: () => void;
   onOpenChapters?: () => void;
+  onOpenChapter?: (chapterIdx: number) => void;
+  availableChapterIndices?: ReadonlySet<number>;
+  onOpenEvent?: () => void;
 }
 
 export const MythPosterPage: React.FC<MythPosterPageProps> = ({
@@ -357,6 +421,9 @@ export const MythPosterPage: React.FC<MythPosterPageProps> = ({
   onBackHome,
   onBackToDating,
   onBackToMyths,
+  onOpenChapter,
+  availableChapterIndices,
+  onOpenEvent,
 }) => {
   const isVI = lang === 'VI';
   const config = MYTH_POSTER_CONFIGS[mythId] ?? MYTH_POSTER_CONFIGS['all-to-dust'];
@@ -369,6 +436,7 @@ export const MythPosterPage: React.FC<MythPosterPageProps> = ({
   const [readIndices, setReadIndices] = useState<Set<number>>(() => new Set([0, 1, 2]));
   const [ghostFailed, setGhostFailed] = useState(false);
   const [failedPanels, setFailedPanels] = useState<Set<number>>(() => new Set());
+  const [isEventOpen, setIsEventOpen] = useState(false);
 
   // Reset transient hover & error tracking when switching between Myths
   useEffect(() => {
@@ -376,24 +444,46 @@ export const MythPosterPage: React.FC<MythPosterPageProps> = ({
     setHoveredSlot(null);
     setGhostFailed(false);
     setFailedPanels(new Set());
+    setIsEventOpen(false);
   }, [mythId]);
 
-  // Escape returns to Myths menu
+  // Escape closes Event modal first, otherwise returns to Myths menu
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         e.stopPropagation();
         e.preventDefault();
         soundFx.playBack();
-        onBackToMyths();
+        if (isEventOpen) {
+          setIsEventOpen(false);
+        } else {
+          onBackToMyths();
+        }
       }
     };
     window.addEventListener('keydown', onKeyDown, { capture: true });
     return () =>
       window.removeEventListener('keydown', onKeyDown, { capture: true });
-  }, [onBackToMyths]);
+  }, [isEventOpen, onBackToMyths]);
+
+  const handleOpenEvent = () => {
+    soundFx.playSelect();
+    if (onOpenEvent) {
+      onOpenEvent();
+      return;
+    }
+    setIsEventOpen(true);
+  };
 
   const handleToggleChapterRead = (idx: number) => {
+    if (
+      onOpenChapter &&
+      (!availableChapterIndices || availableChapterIndices.has(idx))
+    ) {
+      soundFx.playSelect();
+      onOpenChapter(idx);
+      return;
+    }
     soundFx.playSelect();
     setReadIndices((prev) => {
       const next = new Set(prev);
@@ -496,16 +586,24 @@ export const MythPosterPage: React.FC<MythPosterPageProps> = ({
           {/* LEFT HERO */}
           <section className="m4p-left-col">
             <div className="m4p-top-row">
-              {/* 8-Pointed Star Poster Emblem */}
-              <div className="m4p-emblem" aria-hidden="true">
-                <svg viewBox="0 0 36 36">
-                  <polygon points="18,1.5 19.6,14.1 26.6,9.4 21.9,16.4 34.5,18 21.9,19.6 26.6,26.6 19.6,21.9 18,34.5 16.4,21.9 9.4,26.6 14.1,19.6 1.5,18 14.1,16.4 9.4,9.4 16.4,14.1" />
-                  <circle cx="18" cy="18" r="1.8" className="m4p-emblem-cut" />
-                </svg>
-              </div>
-              <span className="m4p-micro-coord tabular-nums">
-                {isVI ? 'MỤC LỤC CHƯƠNG' : 'CHAPTER INDEX'}
-              </span>
+              <button
+                type="button"
+                className="m4p-event-btn"
+                onMouseEnter={() => soundFx.playHover()}
+                onClick={handleOpenEvent}
+              >
+                {/* 8-Pointed Star Poster Emblem */}
+                <span className="m4p-emblem" aria-hidden="true">
+                  <svg viewBox="0 0 36 36">
+                    <polygon points="18,1.5 19.6,14.1 26.6,9.4 21.9,16.4 34.5,18 21.9,19.6 26.6,26.6 19.6,21.9 18,34.5 16.4,21.9 9.4,26.6 14.1,19.6 1.5,18 14.1,16.4 9.4,9.4 16.4,14.1" />
+                    <circle cx="18" cy="18" r="1.8" className="m4p-emblem-cut" />
+                  </svg>
+                </span>
+                <span className="m4p-micro-coord tabular-nums">
+                  {isVI ? 'SỰ KIỆN' : 'EVENT'}
+                </span>
+                <ChevronRight className="m4p-event-arrow" aria-hidden="true" />
+              </button>
             </div>
 
             <div className="m4p-hero-block">
@@ -528,30 +626,32 @@ export const MythPosterPage: React.FC<MythPosterPageProps> = ({
             </div>
           </section>
 
-          {/* RIGHT SHOWCASE: 5 VERTICAL CHAMFERED ARTWORK STRIPS */}
+          {/* RIGHT SHOWCASE: 5 TOP ARTWORK CELLS (01-05) + 4 BOTTOM ARTWORK CELLS (06-09) */}
           <section
             className="m4p-strips-col"
             aria-label={isVI ? config.showcaseAriaVI : config.showcaseAriaEN}
           >
             {config.panels.map((panel) => {
               const isImgFailed = failedPanels.has(panel.id);
-              const isEventStrip = panel.id === 4;
+              const isFifthStrip = panel.id === 4;
               const topChapterId = panel.chapterIndices[0] ?? 0;
               const botChapterId = panel.chapterIndices[1] ?? topChapterId;
-              const botLabel = !isEventStrip ? p2(panel.id + 6) : 'EVENT';
+              const botLabel = !isFifthStrip ? p2(panel.id + 6) : '';
 
-              const halves = [
-                { key: `${panel.id}-top`, pos: 'top' as const, chId: topChapterId },
-                { key: `${panel.id}-bot`, pos: 'bot' as const, chId: botChapterId },
-              ];
+              const halves = isFifthStrip
+                ? [{ key: `${panel.id}-top`, pos: 'top' as const, chId: topChapterId }]
+                : [
+                    { key: `${panel.id}-top`, pos: 'top' as const, chId: topChapterId },
+                    { key: `${panel.id}-bot`, pos: 'bot' as const, chId: botChapterId },
+                  ];
               const isTopCapActive = hoveredSlot
                 ? hoveredSlot === `${panel.id}-top`
                 : hoveredIndex !== null && hoveredIndex === topChapterId;
-              const isBotCapActive = hoveredSlot
-                ? hoveredSlot === `${panel.id}-bot`
-                : hoveredIndex !== null &&
-                  hoveredIndex === botChapterId &&
-                  !isEventStrip;
+              const isBotCapActive =
+                !isFifthStrip &&
+                (hoveredSlot
+                  ? hoveredSlot === `${panel.id}-bot`
+                  : hoveredIndex !== null && hoveredIndex === botChapterId);
 
               return (
                 <div key={panel.id} className="m4p-strip">
@@ -567,38 +667,27 @@ export const MythPosterPage: React.FC<MythPosterPageProps> = ({
                     </span>
                   </span>
 
-                  {/* Vertically Split Half-Frames (2 clickable cells per strip = 10 total) */}
+                  {/* Vertically Split Half-Frames (5 top + 4 bottom = 9 chapters total) */}
                   <div className="m4p-strip-frame">
                     {halves.map((half) => {
-                      const isEventHalf = isEventStrip && half.pos === 'bot';
                       const chData = config.chapters[half.chId] ?? config.chapters[0];
                       const isHalfRead = readIndices.has(half.chId);
                       const isHalfActive = hoveredSlot
                         ? hoveredSlot === half.key
-                        : hoveredIndex !== null &&
-                          hoveredIndex === half.chId &&
-                          (!isEventStrip || half.pos === 'top');
+                        : hoveredIndex !== null && hoveredIndex === half.chId;
 
                       return (
                         <button
                           key={half.key}
                           type="button"
                           className={`m4p-strip-half is-${half.pos}${
-                            isEventHalf ? ' is-event' : ''
-                          }${isHalfActive ? ' is-active' : ''}${
-                            isHalfRead ? ' is-read' : ''
-                          }`}
-                          aria-label={
-                            isEventHalf
-                              ? `${isVI ? 'Sự kiện' : 'Event'}: ${
-                                  isVI ? panel.labelVI : panel.labelEN
-                                }`
-                              : `${isVI ? 'Chương' : 'Chapter'} ${p2(
-                                  half.chId + 1
-                                )}: ${isVI ? chData.titleVI : chData.titleEN} (${
-                                  isVI ? panel.labelVI : panel.labelEN
-                                })`
-                          }
+                            isHalfActive ? ' is-active' : ''
+                          }${isHalfRead ? ' is-read' : ''}`}
+                          aria-label={`${isVI ? 'Chương' : 'Chapter'} ${p2(
+                            half.chId + 1
+                          )}: ${isVI ? chData.titleVI : chData.titleEN} (${
+                            isVI ? panel.labelVI : panel.labelEN
+                          })`}
                           aria-pressed={isHalfRead}
                           onMouseEnter={() => {
                             soundFx.playHover();
@@ -623,11 +712,7 @@ export const MythPosterPage: React.FC<MythPosterPageProps> = ({
                             <img
                               src={panel.src}
                               alt={`${isVI ? panel.labelVI : panel.labelEN} — ${
-                                isEventHalf
-                                  ? 'EVENT'
-                                  : isVI
-                                    ? chData.titleVI
-                                    : chData.titleEN
+                                isVI ? chData.titleVI : chData.titleEN
                               }`}
                               className="m4p-strip-img"
                               style={{ objectPosition: panel.objectPosition }}
@@ -647,28 +732,91 @@ export const MythPosterPage: React.FC<MythPosterPageProps> = ({
                         </button>
                       );
                     })}
+                    {isFifthStrip && (
+                      <span className="m4p-strip-half-spacer" aria-hidden="true" />
+                    )}
                   </div>
 
-                  {/* Bottom Chamfered Bevel Cap */}
-                  <span
-                    className={`m4p-strip-cap m4p-strip-cap-bot${
-                      isEventStrip ? ' is-event' : ''
-                    }${isBotCapActive ? ' is-active' : ''}`}
-                    aria-hidden="true"
-                  >
-                    <span className="m4p-strip-cap-ch tabular-nums">
-                      {botLabel}
-                    </span>
-                  </span>
-
-                  {/* Soft Ground Shadow Beneath Chamfer Totem */}
-                  <span className="m4p-strip-shadow" aria-hidden="true" />
+                  {/* Bottom Chamfered Bevel Cap (only columns 1-4: 06-09) */}
+                  {!isFifthStrip ? (
+                    <>
+                      <span
+                        className={`m4p-strip-cap m4p-strip-cap-bot${
+                          isBotCapActive ? ' is-active' : ''
+                        }`}
+                        aria-hidden="true"
+                      >
+                        <span className="m4p-strip-cap-ch tabular-nums">
+                          {botLabel}
+                        </span>
+                      </span>
+                      <span className="m4p-strip-shadow" aria-hidden="true" />
+                    </>
+                  ) : (
+                    <span
+                      className="m4p-strip-cap m4p-strip-cap-bot is-spacer"
+                      aria-hidden="true"
+                    />
+                  )}
                 </div>
               );
             })}
           </section>
         </div>
       </main>
+
+      {isEventOpen && (
+        <div
+          className="m4p-event-overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-label={isVI ? config.eventMeta.titleVI : config.eventMeta.titleEN}
+          onClick={() => {
+            soundFx.playBack();
+            setIsEventOpen(false);
+          }}
+        >
+          <div
+            className="m4p-event-dialog"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="m4p-event-dialog-head">
+              <div className="m4p-event-dialog-badge-row">
+                <span className="m4p-emblem is-sm" aria-hidden="true">
+                  <svg viewBox="0 0 36 36">
+                    <polygon points="18,1.5 19.6,14.1 26.6,9.4 21.9,16.4 34.5,18 21.9,19.6 26.6,26.6 19.6,21.9 18,34.5 16.4,21.9 9.4,26.6 14.1,19.6 1.5,18 14.1,16.4 9.4,9.4 16.4,14.1" />
+                    <circle cx="18" cy="18" r="1.8" className="m4p-emblem-cut" />
+                  </svg>
+                </span>
+                <span className="m4p-event-dialog-badge">
+                  {isVI ? config.eventMeta.badgeVI : config.eventMeta.badgeEN}
+                </span>
+              </div>
+              <button
+                type="button"
+                className="m4p-event-close"
+                aria-label={isVI ? 'Đóng sự kiện' : 'Close event'}
+                onClick={() => {
+                  soundFx.playBack();
+                  setIsEventOpen(false);
+                }}
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <h2 className="m4p-event-dialog-title">
+              {isVI ? config.eventMeta.titleVI : config.eventMeta.titleEN}
+            </h2>
+            <p className="m4p-event-dialog-sub">
+              {isVI ? config.eventMeta.subtitleVI : config.eventMeta.subtitleEN}
+            </p>
+            <p className="m4p-event-dialog-desc">
+              {isVI ? config.eventMeta.summaryVI : config.eventMeta.summaryEN}
+            </p>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
