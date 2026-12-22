@@ -122,8 +122,8 @@ const YEAR_ARCHIVE_META: Omit<YearArchiveData, 'events'>[] = [
     descEN:
       'Crossing dimensions to continue writing a love story beyond all time and space.',
     coverImg: '/assets/media/2026-0_2827aa15.webp',
-    badgeTextVI: '20 SỰ KIỆN',
-    badgeTextEN: '20 EVENTS',
+    badgeTextVI: '22 SỰ KIỆN',
+    badgeTextEN: '22 EVENTS',
     glowClass: 'from-pink-500/35 via-indigo-900/45 to-[#090414]/95',
     borderClass: 'border-pink-400/55 hover:border-cyan-300',
     accentHex: '#f472b6',

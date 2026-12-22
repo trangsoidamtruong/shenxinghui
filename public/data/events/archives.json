@@ -99,8 +99,8 @@
     {
       "id": "2024-6",
       "date": "17/3/2024 - 14/5/2024",
-      "typeVI": "Secret Promise",
-      "typeEN": "Secret Promise",
+      "typeVI": "PROMISE",
+      "typeEN": "PROMISE",
       "titleVI": "Đốn Ngã",
       "titleEN": "Succumb",
       "summaryVI": "Mùa Khế Ước Bí Mật (Secret Promise) hoàn thành nhiệm vụ định kỳ để mở khóa ký ức 4 sao giới hạn của Xavier cùng vé Ước Nguyện Vàng và tài nguyên giá trị.",
@@ -111,8 +111,8 @@
     {
       "id": "2024-7",
       "date": "20/3/2024 - 3/4/2024",
-      "typeVI": "Heartfelt Gift",
-      "typeEN": "Heartfelt Gift",
+      "typeVI": "HEARTFELT",
+      "typeEN": "HEARTFELT",
       "titleVI": "Dư Vị Đặc Biệt",
       "titleEN": "Unique Aftertaste",
       "summaryVI": "Sự kiện Quà Tặng Chân Thành (Heartfelt Gift) đăng nhập tích lũy nhận hoàn toàn miễn phí ký ức 5 sao Xavier: Unique Aftertaste cùng lượng lớn Kim Cương Đỏ.",
@@ -199,8 +199,8 @@
     {
       "id": "2026-0",
       "date": "18/12/2025 - 2/1/2026",
-      "typeVI": "Heartfelt Gift",
-      "typeEN": "Heartfelt Gift",
+      "typeVI": "HEARTFELT",
+      "typeEN": "HEARTFELT",
       "titleVI": "Khoảnh Khắc Trân Quý",
       "titleEN": "Precious Moment",
       "summaryVI": "Sự kiện phúc lợi Quà Tặng Chân Thành (Heartfelt Gift) mở đầu mùa lễ hội cuối năm, đăng nhập nhận miễn phí ký ức 5 sao Xavier: Precious Moment cùng nhiều phần thưởng kỷ niệm.",
@@ -223,8 +223,8 @@
     {
       "id": "2026-2",
       "date": "31/12/2025 - 21/1/2026",
-      "typeVI": "Collaboration",
-      "typeEN": "Collaboration",
+      "typeVI": "COLLAB",
+      "typeEN": "COLLAB",
       "titleVI": "Hình Tượng Thi Ca",
       "titleEN": "Poetic Figures",
       "summaryVI": "Sự kiện hợp tác di sản văn hóa phi vật thể, khắc họa hình ảnh Xavier và bạn qua những tác phẩm nghệ thuật cắt giấy thủ công tinh xảo.",
@@ -247,8 +247,8 @@
     {
       "id": "2026-4",
       "date": "31/12/2025 - 27/2/2026",
-      "typeVI": "Secret Promise",
-      "typeEN": "Secret Promise",
+      "typeVI": "PROMISE",
+      "typeEN": "PROMISE",
       "titleVI": "Vòng Tay Ánh Lửa",
       "titleEN": "Firelit Embrace",
       "summaryVI": "Mùa Khế Ước Bí Mật (Secret Promise) đầu năm 2026 với ký ức 4 sao giới hạn Xavier: Firelit Embrace — hơi ấm dịu dàng sưởi ấm đêm đông.",
@@ -379,8 +379,8 @@
     {
       "id": "2026-15",
       "date": "17/9/2026 - 1/10/2026",
-      "typeVI": "Collaboration",
-      "typeEN": "Collaboration",
+      "typeVI": "COLLAB",
+      "typeEN": "COLLAB",
       "titleVI": "Túi Gấm Đơm Hương",
       "titleEN": "A Scented Sachet",
       "summaryVI": "Sự kiện hợp tác văn hóa truyền thống chế tác túi thơm thêu tay, gửi gắm lời chúc bình an và tình cảm gắn bó dài lâu bên Xavier.",
@@ -403,8 +403,8 @@
     {
       "id": "2026-17",
       "date": "11/10/2026 - 18/10/2026",
-      "typeVI": "Sinh nhật",
-      "typeEN": "Birthday",
+      "typeVI": "BIRTHDAY",
+      "typeEN": "BIRTHDAY",
       "titleVI": "Vệt Sáng Vấn Vương",
       "titleEN": "Lingering Light",
       "summaryVI": "Sự kiện đặc biệt mừng sinh nhật Xavier (16/10) với ký ức 5 sao giới hạn Lingering Light, cốt truyện hẹn hò sinh nhật và không gian trang trí ngập tràn ánh sao.",
@@ -415,8 +415,8 @@
     {
       "id": "2026-18",
       "date": "19/10/2026 - 5/11/2026",
-      "typeVI": "Collaboration",
-      "typeEN": "Collaboration",
+      "typeVI": "COLLAB",
+      "typeEN": "COLLAB",
       "titleVI": "Tình Là Thật",
       "titleEN": "Love Is Real",
       "summaryVI": "Sự kiện hợp tác bom tấn giữa Love and Deepspace và tuyệt tác Cyberpunk Blade Runner 2049 với thông điệp \"Love is real. All for you.\" giữa ánh đèn neon tím rực rỡ.",
@@ -435,6 +435,30 @@
       "summaryVI": "Đại sự kiện Ước Nguyện Giới Hạn chủ đề Cyberpunk viễn tưởng, nơi Xavier xuất hiện trong tạo hình chiến thuật tương lai sắc lạnh giữa thế giới công nghệ tái sinh.",
       "summaryEN": "Futuristic Cyberpunk Limited Wish Pool featuring Xavier in a sleek cyber-tactical persona amidst a world of rebooted dreams.",
       "bannerImg": "/assets/media/2026-20_df313ead.webp",
+      "accentColor": "fuchsia"
+    },
+    {
+      "id": "2026-21",
+      "date": "3/12/2026 - 17/12/2026",
+      "typeVI": "MYTH",
+      "typeEN": "MYTH",
+      "titleVI": "Khúc Ru Bất Tử",
+      "titleEN": "Immortal's Lullaby",
+      "summaryVI": "Sự kiện Ước Nguyện Giới Hạn Truyền Thuyết mới của Xavier (All To Dust), ra mắt cặp thẻ Nhật Vị 5 sao Everlight Firstcall & Everlight Wilting cùng hình thái đồng hành King of Elvenlume tại vương quốc Erelor.",
+      "summaryEN": "Xavier's new Myth Limited Wish Pool (All To Dust), debuting the 5-Star Solar-Slot Memory pair Everlight Firstcall & Everlight Wilting alongside the Xavier: King of Elvenlume companion in the realm of Erelor.",
+      "bannerImg": "https://res.cloudinary.com/trangsoidamtruong/image/upload/v1797939304/2026-immortals-lullaby.webp",
+      "accentColor": "cyan"
+    },
+    {
+      "id": "2026-22",
+      "date": "19/12/2026 - 24/12/2026",
+      "typeVI": "CALL",
+      "typeEN": "CALL",
+      "titleVI": "Lời Hẹn Đính Ước",
+      "titleEN": "Betrothal Promise",
+      "summaryVI": "Sự kiện đặc biệt mở màn kỷ niệm 3 năm ra mắt: chọn lịch hẹn để nhận cuộc gọi tỏ tình ngọt ngào mang chủ đề hôn lễ truyền thống từ Xavier.",
+      "summaryEN": "Special 3rd Anniversary prelude event: schedule an appointment to receive a heartfelt, traditional wedding-themed voice call confession from Xavier.",
+      "bannerImg": "https://res.cloudinary.com/trangsoidamtruong/image/upload/v1797940048/2026-betrothal-promise.webp",
       "accentColor": "fuchsia"
     }
   ]

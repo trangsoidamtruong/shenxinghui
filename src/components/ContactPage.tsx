@@ -1,13 +1,16 @@
 import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
+import { ChevronLeft } from 'lucide-react';
 import { SiteHeader, type BreadcrumbItem } from './SiteHeader';
 import {
   CONTACT_APPS,
   resolveLocalizedText,
-  resolveLocalizedParagraphs,
   type ContactAppId,
   type ContactIconType,
 } from '../data/contactData';
 import { soundFx } from '../utils/soundFx';
+import { ContactSnsFeed } from './ContactSnsFeed';
+import { ContactPublicArticle } from './ContactPublicArticle';
+import { SNS_POSTS } from '../data/snsPosts';
 import '../styles/contactPage.css';
 
 interface ContactPageProps {
@@ -538,7 +541,15 @@ export const ContactPage: React.FC<ContactPageProps> = ({
         onToggleLang={onToggleLang}
       />
 
-      <main className="wrap ct-wrap flex-1">
+      <main
+        className={`wrap ct-wrap flex-1 ${
+          lockState === 'unlocked' &&
+          !isBootingDevice &&
+          (currentApp?.key === 'SNS' || currentApp?.key === 'PUB')
+            ? 'ct-wrap-sns'
+            : ''
+        }`}
+      >
         {lockState === 'denied' && (
           <div id="denied">
             <h1 className="ct-t">{T.pageTitle}</h1>
@@ -561,7 +572,10 @@ export const ContactPage: React.FC<ContactPageProps> = ({
           <div id="con" className="ct-con">
             <div className="ct-wpm" aria-hidden="true" />
 
-            <h1 className="ct-t">{T.pageTitle}</h1>
+            {(isBootingDevice ||
+              (currentApp?.key !== 'SNS' && currentApp?.key !== 'PUB')) && (
+              <h1 className="ct-t">{T.pageTitle}</h1>
+            )}
 
             <div id="sc">
               {isBootingDevice ? (
@@ -579,6 +593,8 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                   <div className="ct-apps">
                     {CONTACT_APPS.map((app) => {
                       const isAppDisabled = Boolean(app.disabled);
+                      const badgeCount =
+                        app.key === 'SNS' ? SNS_POSTS.length : app.items.length;
                       return (
                         <button
                           key={app.id}
@@ -599,7 +615,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                             onNavigate(`contact/${app.id}`);
                           }}
                         >
-                          <span className="ct-bd">{pad2(app.items.length)}</span>
+                          <span className="ct-bd">{pad2(badgeCount)}</span>
                           {renderAppIcon(app.icon)}
                           <span className="ct-lab">{app.name}</span>
                         </button>
@@ -607,34 +623,77 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                     })}
                   </div>
                 </>
-              ) : !currentItem ? (
-                <>
-                  <div className="ct-ab">
-                    <b>{currentApp.name}</b>
-                    <span className="ct-pill">{pad2(currentApp.items.length)}</span>
+              ) : currentApp.key === 'SNS' ? (
+                <ContactSnsFeed
+                  lang={lang}
+                  highlightedPostId={activeItemId}
+                />
+              ) : currentApp.key === 'PUB' ? (
+                <section
+                  className="ct-pub-shell"
+                  aria-label="Public Account"
+                >
+                  <div className="ct-pub-bg-wave" aria-hidden="true" />
+
+                  <div className="ct-pub-topbar">
+                    <button
+                      type="button"
+                      className="ct-pub-back-btn"
+                      aria-label={
+                        currentItem
+                          ? lang === 'VI'
+                            ? 'Quay lại Public Account'
+                            : 'Back to Public Account'
+                          : lang === 'VI'
+                          ? 'Quay lại Liên lạc'
+                          : 'Back to Contact'
+                      }
+                      onMouseEnter={() => soundFx.playHover()}
+                      onClick={() => {
+                        soundFx.playBack();
+                        onNavigate(
+                          currentItem ? `contact/${currentApp.id}` : 'contact'
+                        );
+                      }}
+                    >
+                      <ChevronLeft size={19} aria-hidden="true" />
+                    </button>
+
+                    {!currentItem && (
+                      <div className="ct-pub-heading-wrap">
+                        <h2 className="ct-pub-heading">Public Account</h2>
+                      </div>
+                    )}
                   </div>
 
-                  {currentApp.key === 'PUB' ? (
-                    <div className="ct-ls0">
+                  {!currentItem ? (
+                    <div className="ct-pub-list">
                       {currentApp.items.map((item) => {
                         const titleText = resolveLocalizedText(item.title, lang);
-                        const accountName = resolveLocalizedText(item.account, lang);
-                        const initialChar = accountName ? accountName.charAt(0).toUpperCase() : 'P';
+                        const accountName = resolveLocalizedText(
+                          item.account,
+                          lang
+                        );
+                        const initialChar = accountName
+                          ? accountName.charAt(0).toUpperCase()
+                          : 'P';
 
                         return (
                           <button
                             key={item.id}
                             type="button"
-                            className="ct-po"
+                            className="ct-pub-card"
                             onMouseEnter={() => soundFx.playHover()}
                             onClick={() => {
                               soundFx.playSelect();
                               onNavigate(`contact/${currentApp.id}/${item.id}`);
                             }}
                           >
-                            <div className="ct-pa">
+                            <div className="ct-pub-card-head">
                               <span
-                                className={`ct-av ${item.avatar ? 'has-img' : ''}`}
+                                className={`ct-pub-avatar ${
+                                  item.avatar ? 'has-img' : 'is-emblem'
+                                }`}
                                 aria-hidden="true"
                               >
                                 {item.avatar ? (
@@ -643,154 +702,103 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                                     alt=""
                                     loading="lazy"
                                     decoding="async"
+                                    referrerPolicy="no-referrer"
                                   />
                                 ) : (
-                                  initialChar
+                                  <span className="ct-pub-avatar-glyph">
+                                    {initialChar}
+                                  </span>
                                 )}
                               </span>
-                              <b>{accountName}</b>
-                              <span className="ct-lab">{item.date}</span>
+                              <span className="ct-pub-account-name">
+                                {accountName}
+                              </span>
                             </div>
 
-                            <div className="ct-pb">
+                            <div className="ct-pub-banner">
                               {item.banner && (
                                 <img
                                   src={item.banner}
-                                  alt=""
-                                  width={700}
-                                  height={267}
+                                  alt={titleText}
                                   loading="lazy"
                                   decoding="async"
+                                  referrerPolicy="no-referrer"
                                 />
                               )}
-                              <div className="ct-cp">{titleText}</div>
-                              {item.unread && (
-                                <i
-                                  className="ct-dt"
-                                  aria-label={lang === 'VI' ? 'Chưa đọc' : 'Unread'}
-                                />
-                              )}
+                              <div className="ct-pub-banner-caption">
+                                <span>{titleText}</span>
+                              </div>
                             </div>
                           </button>
                         );
                       })}
                     </div>
                   ) : (
-                    /* 4B) SNS, MESSAGE, VIDEO CALL, PHONE CALL */
-                    <div className="ct-ls ct-tk">
-                      {currentApp.items.map((item, j) => {
-                        const titleText = resolveLocalizedText(item.title, lang);
-                        const metaText = resolveLocalizedText(item.meta, lang);
-                        const showCodeLabel = currentApp.key === 'SNS';
-
-                        return (
-                          <button
-                            key={item.id}
-                            type="button"
-                            className="ct-rw"
-                            onMouseEnter={() => soundFx.playHover()}
-                            onClick={() => {
-                              soundFx.playSelect();
-                              onNavigate(`contact/${currentApp.id}/${item.id}`);
-                            }}
-                          >
-                            <i
-                              className="ct-mn"
-                              style={{ '--sh': MOON_PHASES[j % 6] } as React.CSSProperties}
-                              aria-hidden="true"
-                            />
-                            <span className="ct-tx">
-                              {showCodeLabel && (
-                                <span className="ct-lab">
-                                  {currentApp.key} // {pad3(j + 1)}
-                                </span>
-                              )}
-                              <b>{titleText}</b>
-                            </span>
-                            <span className="ct-mt">
-                              <span>{item.date}</span>
-                              {metaText && <span>{metaText}</span>}
-                            </span>
-                          </button>
-                        );
-                      })}
-                    </div>
+                    <ContactPublicArticle item={currentItem} lang={lang} />
                   )}
+                </section>
+              ) : !currentItem ? (
+                <>
+                  <div className="ct-ab">
+                    <b>{currentApp.name}</b>
+                    <span className="ct-pill">{pad2(currentApp.items.length)}</span>
+                  </div>
+
+                  {/* MESSAGE, VIDEO CALL, PHONE CALL */}
+                  <div className="ct-ls ct-tk">
+                    {currentApp.items.map((item, j) => {
+                      const titleText = resolveLocalizedText(item.title, lang);
+                      const metaText = resolveLocalizedText(item.meta, lang);
+
+                      return (
+                        <button
+                          key={item.id}
+                          type="button"
+                          className="ct-rw"
+                          onMouseEnter={() => soundFx.playHover()}
+                          onClick={() => {
+                            soundFx.playSelect();
+                            onNavigate(`contact/${currentApp.id}/${item.id}`);
+                          }}
+                        >
+                          <i
+                            className="ct-mn"
+                            style={{ '--sh': MOON_PHASES[j % 6] } as React.CSSProperties}
+                            aria-hidden="true"
+                          />
+                          <span className="ct-tx">
+                            <b>{titleText}</b>
+                          </span>
+                          <span className="ct-mt">
+                            <span>{item.date}</span>
+                            {metaText && <span>{metaText}</span>}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
                 </>
               ) : (
-                <>
-                  {currentApp.key === 'PUB' ? (
-                    (() => {
-                      const titleText = resolveLocalizedText(currentItem.title, lang);
-                      const accountName = resolveLocalizedText(currentItem.account, lang);
-                      const initialChar = accountName ? accountName.charAt(0).toUpperCase() : 'P';
-                      const paragraphs = resolveLocalizedParagraphs(currentItem.body, lang);
-                      const comments = currentItem.comments ?? [];
-
-                      return (
-                        <article className="ct-pst">
-                          <h2>{titleText}</h2>
-                          <div className="ct-by">
-                            <span
-                              className={`ct-av ${currentItem.avatar ? 'has-img' : ''}`}
-                              aria-hidden="true"
-                            >
-                              {currentItem.avatar ? (
-                                <img
-                                  src={currentItem.avatar}
-                                  alt=""
-                                  loading="lazy"
-                                  decoding="async"
-                                />
-                              ) : (
-                                initialChar
-                              )}
-                            </span>
-                            <b>{accountName}</b>
-                            <span>{currentItem.date}</span>
-                          </div>
-
-                          <div className="ct-bd2">
-                            {paragraphs.map((p, idx) => (
-                              <p key={idx}>{p}</p>
-                            ))}
-                          </div>
-
-                          <div className="ct-fc">
-                            <h3>{T.featuredComments}</h3>
-                            {comments.map((cm, idx) => (
-                              <div key={idx} className="ct-cm">
-                                <div className="ct-u">{cm.user}</div>
-                                <p>{resolveLocalizedText(cm.text, lang)}</p>
-                              </div>
-                            ))}
-                          </div>
-                        </article>
-                      );
-                    })()
-                  ) : (
-                    (() => {
-                      const titleText = resolveLocalizedText(currentItem.title, lang);
-                      const metaText = resolveLocalizedText(currentItem.meta, lang);
-                      return (
-                        <div className="ct-rpv">
-                          <h2>{titleText}</h2>
-                          <div className="ct-m">
-                            {currentItem.date}
-                            {metaText ? ` · ${metaText}` : ''}
-                          </div>
-                          <div className="ct-rpb">
-                            <div>
-                              {T.replayTitle}
-                              <br />
-                              {T.replaySub}
-                            </div>
-                          </div>
+                (() => {
+                  const titleText = resolveLocalizedText(currentItem.title, lang);
+                  const metaText = resolveLocalizedText(currentItem.meta, lang);
+                  return (
+                    <div className="ct-rpv">
+                      <h2>{titleText}</h2>
+                      <div className="ct-m">
+                        {currentItem.date}
+                        {metaText ? ` · ${metaText}` : ''}
+                      </div>
+                      <div className="ct-rpb">
+                        <div>
+                          {T.replayTitle}
+                          <br />
+                          {T.replaySub}
                         </div>
-                      );
-                    })()
-                  )}
-                </>
+                      </div>
+                    </div>
+                  );
+                })()
               )}
             </div>
           </div>

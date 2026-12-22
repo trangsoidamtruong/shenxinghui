@@ -1,4 +1,4 @@
-export type LocalizedText = string | { vi: string; en: string };
+export type LocalizedText = string | { vi: string; en: string; scn?: string };
 
 export type ContactAppId =
   | 'public-account'
@@ -25,34 +25,23 @@ export function resolveLocalizedText(
 ): string {
   if (!value) return '';
   if (typeof value === 'string') return value;
-  return lang === 'VI' ? value.vi : value.en;
+  if (lang === 'VI') return value.vi;
+  if (lang === 'SCN') return value.scn ?? value.en;
+  return value.en;
 }
 
 export const CONTACT_ROUTE_APPS: ContactRouteAppMeta[] = [
   {
     id: 'public-account',
     name: 'PUBLIC ACCOUNT',
-    disabled: true,
+    disabled: false,
     items: [
       {
         id: 'pub-01',
         title: {
-          vi: 'Mùa quan sát sao băng đã bắt đầu! Đã đến lúc bứt phá ...',
-          en: 'Meteor shower observation season has begun! Time to break through...',
-        },
-      },
-      {
-        id: 'pub-02',
-        title: {
-          vi: 'Một hồ sơ nhiệm vụ mới vừa được mở khoá ngay hôm nay',
-          en: 'A new mission dossier has just been unlocked today',
-        },
-      },
-      {
-        id: 'pub-03',
-        title: {
-          vi: 'Săn ánh hoàng hôn trên đỉnh Greensprings',
-          en: 'Chasing sunset glow atop Greensprings peak',
+          vi: 'Phiêu Lưu Trên Tầng Mây | Chuyến Thám Hiểm Kỳ Bí Kết Hợp Giữa Giấc Mộng Và Sáng Tạo Phóng Khoáng',
+          en: 'Adventure Above Clouds ┃ An Enigmatic Adventure Combining Fantasy and Wild Creativity',
+          scn: '云上历险记|一场集梦幻与脑洞大开于一身的奇境冒险',
         },
       },
     ],
@@ -60,27 +49,13 @@ export const CONTACT_ROUTE_APPS: ContactRouteAppMeta[] = [
   {
     id: 'sns',
     name: 'SNS',
-    disabled: true,
+    disabled: false,
     items: [
       {
         id: 'sns-01',
         title: {
-          vi: 'Bầu trời sao hôm nay',
-          en: 'Tonight’s starry sky',
-        },
-      },
-      {
-        id: 'sns-02',
-        title: {
-          vi: 'Nhiệm vụ mới bắt đầu',
-          en: 'A new mission begins',
-        },
-      },
-      {
-        id: 'sns-03',
-        title: {
-          vi: 'Con phố về đêm',
-          en: 'Streets at night',
+          vi: 'Cuối cùng cũng điểm danh liên tục đủ 99 ngày rồi',
+          en: 'Finally did 99 days of consecutive check-ins',
         },
       },
     ],
